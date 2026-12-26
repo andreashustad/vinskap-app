@@ -2,13 +2,18 @@
 
 A wine cabinet inventory that takes almost no effort. Photograph the label to put a bottle in. Photograph it again to take it out. A vision model reads the label, and the app finds the right bottle.
 
+<p align="center">
+  <img src="docs/pictures/clip.gif" width="300" alt="A bottle is put in: a photo of the label, a tap on shelf 4, done. Then one is taken out: a photo of the label, and the app removes the right bottle by itself.">
+</p>
+
 It is made for a phone, and the pages are in Norwegian. The code and the documents are in English.
 
-| Put a bottle in | What is in the cabinet | Wine for tonight | The lexicon |
+| What is in the cabinet | Wine for tonight | Everything else | The lexicon |
 |---|---|---|---|
-| ![A label that has been read, and buttons for the shelves](docs/pictures/in.png) | ![The list of wines, with type, vintage and shelf](docs/pictures/home.png) | ![Three wines that suit a dish](docs/pictures/food.png) | ![The page about the grape Syrah, with a painting](docs/pictures/grape.png) |
+| ![The list of wines, with a photo, the vintage and the shelf of each](docs/pictures/home.png) | ![Three wines that suit a dish, with the reason for each](docs/pictures/food.png) | ![The list of spirits, with a bar that has a colour for each kind](docs/pictures/annet.png) | ![The page about the grape Syrah, with a painting](docs/pictures/grape.png) |
+| Every wine, how many there are and on which shelf. Tap a type, such as "Rød", to see only that. | The dish is leg of lamb. The app picks from the bottles in the cabinet, and shows what you thought of them last time. | Spirits and boxes of wine: where they stand, and which are nearly empty ("Snart tom"). | Grapes, areas and spirits, with pictures and short stories. |
 
-The wines, labels and people in the pictures are invented.
+The wines, labels and people in the pictures are invented, and a stand-in for the model gave the answers. The clip leaves out the waiting, and the OK in the camera.
 
 ## Why
 
@@ -32,6 +37,14 @@ A list of wines is only right as long as somebody keeps it up to date, and typin
 - **Keeps track of the rest:** spirits and boxes of wine, where they stand and how much is left.
 - **Serves several homes,** each with its own database file and its own people. No home can see what is in another.
 
+## Good to know
+
+- **The language:** the pages are only in Norwegian.
+- **The phone:** it is in daily use on Android. It has been installed on an iPhone, but taking photos is not tried there yet.
+- **The model:** reading labels needs a model on your own machine, with a graphics card to be quick, or a hosted service that costs a little for each photo. Without one, you type the names yourself.
+- **The login:** the app only listens on the machine it runs on, and has no login there. To open it to the internet, the only login it knows is Cloudflare Access.
+- **Questions and faults:** the issues here are open. This is a hobby project, so an answer can take time, or not come.
+
 ## Try it
 
 You need git and Go 1.27.5 or newer. There is no database server to set up, and no Node.
@@ -53,6 +66,8 @@ To have labels read, start a model on your own machine or use a hosted one. [doc
 ## Where the photos go
 
 Everything is in SQLite files on your machine, photos too. With a model on your own machine, no photo leaves it. With a hosted model, the photos of the labels go to that service, without the place and time that the phone writes in the file. The name of a new wine is sent once more, to ask what type it is. For wine to a dish, the service gets the dish and the names, vintages and types of the wines. Names of people, shelves and history are not sent.
+
+When you open the app to the internet through Cloudflare, everything passes through their servers on the way, and they can technically read it.
 
 ## How it is built
 
@@ -82,7 +97,7 @@ Run the tests like this. They never call a real model. The race detector needs a
 
 ## About this repository
 
-This is a personal project, shared as it is. It is a snapshot from December 2026 of an app in daily use. The notes about how that one is run are left out. The code and the texts are written with Claude Code.
+This is a personal project, shared as it is. The app is in daily use at home, and this copy is updated now and then. The notes about how that one is run are left out. The code and the texts are written with Claude Code.
 
 ## Licence
 

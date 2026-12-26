@@ -69,4 +69,4 @@ The paintings by Troncy and Kreÿder are from "Ampélographie" by Viala and Verm
 
 ## Made for the app
 
-The icon of the app, and the screenshots in `docs/pictures`. The labels in the screenshots are invented. The one of the lexicon shows the painting of Syrah from the table.
+The icon of the app, and the screenshots and the clip in `docs/pictures`. The bottles and labels in them are drawn for this, and the producers are invented. The one of the lexicon shows the painting of Syrah from the table.
