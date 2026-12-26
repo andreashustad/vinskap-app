@@ -1,0 +1,956 @@
+Facts about wine areas and types, checked against their sources on 2026-12-23 and 2026-12-24 by independent agents. The articles in guide/areas.go are written from them.
+
+FACT CHECK of Italy, Rioja and Rhône, and of Loire, Burgundy, Languedoc, Pfalz and Australia
+Checked 23 Dec 2026. Every source below was downloaded and read raw (curl, pdftotext); search results were used only to find pages.
+Format: verdict | safe sentence | best source URL | reason (only when the verdict is not OK)
+"OK" means: the quote is in the source, it says what the fact claims, and nothing I found contradicts it. Where a fact rests on one interested source, the sentence names that source.
+
+Short keys for long URLs
+[L238]  https://nu.camcom.it/.galleries/doc-camera/LEGGE238.PDF
+[BAROLO] https://aisitalia.it/Disciplinari/Piemonte/DOCG/Barolo.pdf
+[BDA]   https://aisitalia.it/Disciplinari/Piemonte/DOCG/Barbera%20d'Asti.pdf
+[VITT]  https://aisitalia.it/Disciplinari/Sicilia/DOC/Vittoria.pdf
+[U1390] https://whc.unesco.org/en/list/1390
+[RIOJA] https://www.mapa.gob.es/dam/mapa/contenido/alimentacion/temas/calidad-agroalimentaria/2017-calidad-diferenciada/nuevo_denominaciones/htm/pliego-de-condiciones-doca-rioja.pdf (ministry's consolidated text, header "Última modificación: Resolución de 7 de octubre de 2026")
+[CDR]   https://info.agriculture.gouv.fr/boagri/document_administratif-0a35319f-f582-456a-bc41-dad3dd4ceb28/telechargement
+[VIL]   https://info.agriculture.gouv.fr/boagri/document_administratif-4d6e5152-08b2-47c6-adf7-4578a78bfe78/telechargement
+[CDP]   https://info.agriculture.gouv.fr/boagri/document_administratif-dc972687-14a5-4be7-96fd-a01742f70956/telechargement
+[CH9]   https://www.chateauneuf.com/wp-content/uploads/2025/01/CH9_2025_cahier-01_EN.pdf
+[CDRS]  https://www.cotesdurhone.com/en/terroir-and-grape-varieties
+[VR]    https://www.vins-rhone.com/en/territory-and-terroir
+[MSM]   https://info.agriculture.gouv.fr/boagri/document_administratif-7e913c79-1202-4697-b5ed-a01af13ee5f8/telechargement
+[MUS19] https://info.agriculture.gouv.fr/boagri/document_administratif-700bfc77-91e7-46a4-9d50-0617becbef1f/telechargement
+[CREM]  https://info.agriculture.gouv.fr/boagri/document_administratif-1b3b9a59-474d-4e1d-b3a3-46e7c83846ea/telechargement
+[EU33]  http://publications.europa.eu/resource/celex/02019R0033-20250118 (EU consolidated text of Regulation 2019/33, version of 18 Jan 2025)
+[PF]    https://api.edoweb-rlp.de/resource/edoweb:5424627/data
+[STCH]  https://info.agriculture.gouv.fr/boagri/document_administratif-7814466a-acd3-408c-b277-b5f50c54e624/telechargement
+[WABL]  https://wineaustralia.com/labelling/further-information/the-blending-rules
+
+
+=====================================================================
+FILE 1: ITALY
+=====================================================================
+
+## DOC / DOCG / IGT
+OK | DOCG and DOC are Italy's two levels of protected origin (the EU's DOP). | [L238] |
+OK | IGT is Italy's traditional name for the EU's IGP level. | [L238] |
+OK | For a DOP wine all the grapes come from the named zone; for an IGP wine at least 85% do. | https://aisitalia.it/wp-content/uploads/2022/04/Testo_Unico_del_Vino.pdf |
+OK | A wine must have been a DOC for at least seven years before it can become a DOCG. | [L238] |
+OK | Every DOCG bottle carries a numbered seal, printed by the state mint or an authorised printer. | [L238] |
+
+## PIEMONTE (Langhe, Asti/Monferrato, Roero)
+OK | The UNESCO wine landscape lies in southern Piedmont, between the river Po and the Ligurian Apennines. | [U1390] |
+OK | Langhe soils are mostly limestone and tufa, left by a sea that drew back about seven million years ago. | [BAROLO] |
+OK | The Asti and Monferrato hills are low, mostly 150 to 400 m, with a temperate climate and about 700 mm of rain a year. | [BDA] |
+OK | In Asti's "white soils" it is easy to find fossil shells. | [BDA] |
+OK | Roero lies north of Alba, on the left bank of the river Tanaro. | https://www.consorziodelroero.it/il-territorio/ |
+OK | Roero counts as a semi-arid zone: its thin marl and sand layers hold almost no water. | https://www.consorziodelroero.it/geologia-e-clima/ |
+OK | The most widespread traditional grapes of the Langhe are Nebbiolo, Dolcetto, Barbera and Moscato; Arneis is the white grape of Roero. | https://www.langhevini.it/i-vitigni-del-territorio/ |
+OK | A Barolo label may name one of the official vineyard areas (MGA), and after it "vigna" with the name of a single plot. | [BAROLO] |
+OK | Story: on the UNESCO World Heritage list since 2014, as five wine-growing areas plus the Castle of Cavour at Grinzane. | [U1390] |
+OK | Story: vine pollen from the 5th century BC has been found in the area, according to UNESCO. | [U1390] |
+OK | Story: under Canelli run kilometres of brick-vaulted tunnels, called the "Underground Cathedrals", where Asti sparkling wine has been made since the later 1800s. | https://www.paesaggivitivinicoliunesco.it/en/unesco-site-vineyard-landscape/the-components/canelli-and-asti-spumante |
+OK | Story: the infernot are small cellars hand-carved in the local sandstone (Pietra da Cantoni) beneath the houses of nine hilltop villages in Lower Monferrato. | https://www.paesaggivitivinicoliunesco.it/en/unesco-site-vineyard-landscape/the-components/the-infernot-of-monferrato |
+OK | Story: in the 19th century Count Cavour made Grinzane castle the centre of the first modern winemaking experiments in the Langhe, says the association that manages the UNESCO site. | https://www.paesaggivitivinicoliunesco.it/en/unesco-site-vineyard-landscape/the-components/grinzane-cavour-castle |
+
+## BAROLO
+OK | Barolo is 100% Nebbiolo. | [BAROLO] |
+OK | Barolo ages at least 38 months, 18 of them in wood; Riserva at least 62 months. | [BAROLO] |
+CORRECTED | The yield limit is 8 tonnes per hectare, also when a named area (MGA) is on the label; 7.2 applies only when a single vineyard ("vigna") is named too; Langhe Nebbiolo may yield 10. | [BAROLO] | The file gave 7.2 for "a named area"; the table gives 8 for MGA and 7.2 for MGA plus vigna.
+OK | Barolo grows on hillsides only, between 170 and 540 m; valley floors are excluded outright. | [BAROLO] |
+OK | Taste, in the consortium's words: cherries in spirit, rose, wilted violet, cinnamon and pepper, sometimes liquorice, tobacco and leather, with elegant tannins. | https://www.langhevini.it/le-denominazioni-tutelate-dal-consorzio/barolo-docg/ |
+OK | Barolo's nickname is "the king of wines, the wine of kings". | https://www.langhevini.it/le-denominazioni-tutelate-dal-consorzio/barolo-docg/ |
+OK | Story, as the consortium tells it: Barolo was born in the mid-1800s thanks to Count Cavour and Giulia Colbert Falletti, the last marchioness of Barolo. | https://www.langhevini.it/le-denominazioni-tutelate-dal-consorzio/barolo-docg/ |
+UNSURE | Who first made Barolo dry is disputed: the old story names the Frenchman Louis Oudart, while the wine writer Kerin O'Keefe credits General Paolo Francesco Staglieno, who worked in Cavour's cellar at Grinzane. | https://en.wikipedia.org/wiki/Barolo | Only Wikipedia (English and Italian, both citing O'Keefe) states the Staglieno version; I could not open O'Keefe's own text (jancisrobinson.com refused). The winery Castello di Neive, where Oudart worked, says both men worked at Grinzane and credits Oudart. An academic article confirms only that General Staglieno wrote a winemaking manual. Tell it as a dispute, never as a settled fact.
+
+## NIZZA
+OK | Nizza is 100% Barbera; Barbera d'Asti allows up to 10% other black grapes. | https://ilnizza.net/it/vino |
+OK | Nizza ages at least 18 months, 6 in wood; Riserva 30 months, 12 in wood; the yield limit is 7 tonnes per hectare (6.3 with a named vineyard); 18 communes may make it. | https://ilnizza.net/it/disciplinare |
+OK | Nizza has been a DOCG of its own since the 2014 harvest; before that it was a sub-zone of Barbera d'Asti. | https://ilnizza.net/it/chi-siamo |
+OK | Taste, in the consortium's words: enveloping fruit, lively acidity, pungent spice, supple tannin and a mineral finish. | https://ilnizza.net/it/vino |
+OK | Story: about five million years ago a warm sea covered these hills, with molluscs, crustaceans, whales and sharks; the fossils are still in the soil. | https://ilnizza.net/it/terroir |
+CORRECTED | Story: a document of 1609 from Nizza, quoted by the consortium, appoints tasters to try the wine of these vineyards, "and in particular the Barbera wine", for the duke's table, and to pay a fair price for it. | https://ilnizza.net/it/origini | The document orders tasting and buying; it does not praise the wine. One source only (the consortium, citing a 1971 publication).
+
+## BARBERA D'ASTI
+OK | Barbera d'Asti is at least 90% Barbera. | [BDA] |
+OK | It ages at least 4 months; Superiore at least 14 months, 6 of them in wood; the yield limit is 9 tonnes per hectare. | [BDA] |
+OK | The "white soils" give full, deeply coloured, long-lived wines; the Asti sands give perfumed wines with lower acidity that mature faster. | [BDA] |
+OK | Barbera gives wine with lively acidity and little tannin. | https://ilnizza.net/it/origini |
+CORRECTED | Story: the name "barbera" stands in the land register of Chieri in 1514; some point to 13th-century leases from Casale Monferrato that mention "barbexinis" vines as older still. | https://ilnizza.net/it/origini | "First appears in 1514" is contradicted by Wikipedia (English: leases of 1246 to 1277; Italian: 1249). Say "appears", not "first appears".
+CORRECTED | Story: in 1819 the Marquis of San Marzano, foreign minister of the Kingdom of Sardinia, sent casks of Barbera and Nebbiolo to sea to test whether Asti wine survives a long voyage; in 1820 some sailed on a royal frigate from Lisbon to Rio de Janeiro and came home "in excellent condition, as if they had never left the house". | https://www.storiamediterranea.it/wp-content/uploads/2021/08/6.Luca-Lavarino.pdf | The file said "a count" and "to Brazil in 1819". The academic article (Lavarino 2021, from the Gazzetta Piemontese of 1819 and 1838) says marquis and minister, eight casks sent to Lisbon in 1819, the Brazil leg in 1820, and the wine was not opened in Brazil. The consortium's "two plus two casks" and the French-rumour detail are not in the article.
+
+## LANGHE NEBBIOLO
+OK | Langhe Nebbiolo comes from vineyards with at least 85% Nebbiolo, at up to 10 tonnes per hectare. | https://aisitalia.it/Disciplinari/Piemonte/DOC/Langhe.pdf |
+OK | Taste by the rules: ruby red, a delicate scent, dry or off-dry, good body, velvety. | https://aisitalia.it/Disciplinari/Piemonte/DOC/Langhe.pdf |
+OK | Story: growers pick one and the same Nebbiolo vineyard in two lots, the best grapes for Barolo, Barbaresco or Roero and the rest for Langhe Nebbiolo. | https://www.langhevini.it/le-denominazioni-tutelate-dal-consorzio/langhe-doc/ |
+OK | The Langhe DOC dates from 1994. | https://www.langhevini.it/le-denominazioni-tutelate-dal-consorzio/langhe-doc/ |
+
+## ROERO ARNEIS
+OK | Roero Arneis is at least 95% Arneis, at up to 10 tonnes per hectare. | https://consorziodelroero.it/wp-content/uploads/2021/03/DISCIPLINARE-DOCG_Roero__Decreto_del_13_luglio2018_di_autorizzazione_all__etichettatura_transitoria.pdf |
+OK | Taste by the rules: straw to golden yellow, a delicate scent, dry, elegant. | same Roero PDF |
+OK | Story: in the 1900s Arneis was grown as a table grape and planted beside Nebbiolo to lure the birds away, hence the nickname "white Nebbiolo". | https://www.consorziodelroero.it/vitigni/ |
+OK | Story: when growers replanted Arneis vineyards in the 1970s, little more than ten hectares were left, says the Roero consortium. | https://www.consorziodelroero.it/vitigni/ |
+OK | The name probably goes back to Renesio, a place in Canale named in documents around 1500. | https://www.consorziodelroero.it/vitigni/ |
+
+## SICILY (Vittoria, Terre Siciliane)
+OK | Vittoria lies in south-east Sicily, with the Iblei mountains to the east and the sea to the south. | [VITT] |
+OK | The climate is hot, dry Mediterranean, with little rain in summer. | [VITT] |
+OK | Half the soils are red earth over calcarenite. | [VITT] |
+OK | The Vittoria grapes are Frappato, Nero d'Avola and the white Inzolia. | [VITT] |
+OK | Terre Siciliane covers the whole of Sicily. | https://www.irvos.it/wp-content/uploads/2021/08/Decreto_modifica_IGT_Terre_Siciliane__GURI_158_del_10.07.2025_-1.pdf |
+OK | A grape named on a Terre Siciliane label makes up at least 85%; Grillo and Nero d'Avola (Calabrese) may not be named. | same irvos PDF |
+OK | Cerasuolo di Vittoria is the red blend of 50 to 70% Nero d'Avola and 30 to 50% Frappato. | https://aisitalia.it/Disciplinari/Sicilia/DOCG/Cerasuolo%20di%20Vittoria.pdf |
+CORRECTED | Story: the Vittoria wine rules tell that Countess Vittoria Colonna Henriquez, who founded the town in the first years of the 1600s, gave each of the first 75 settlers a hectare of land on condition that a second hectare was planted with vines. | [VITT] | The rule text says 1606; Italian Wikipedia gives the founding as 2 May 1607. Leave the year out. The 75 settlers rest on the rule text alone.
+UNSURE | Story: the Vittoria wine rules tell of a rolled lead sheet from the 3rd century BC, a deed of sale for vineyard land bought by a woman who kept a wine shop. | [VITT] | The quote is there, but I found no second source. Oxford's inscription database lists lead sale contracts from Kamarina; its pages would not open, so the woman wine seller is unconfirmed.
+OK | Story: the Vittoria wine rules cite the travel notes of Abbot Paolo Balsamo (1808), who judged Vittoria's wine the best table wine in all Sicily. | [VITT] |
+
+## FRAPPATO
+OK | Vittoria Frappato is at least 85% Frappato, with at least 12% alcohol. | [VITT] |
+OK | Taste by the rules: ruby red, an intense fruity to floral scent, dry, moderately tannic. | [VITT] |
+OK | Frappato gives light-bodied wine with a distinctly grapey scent. | https://en.wikipedia.org/wiki/Frappato |
+OK | Story: DNA shows that Sangiovese is one parent of Frappato; the other is unknown. | https://www.vivc.de/index.php?r=passport%2Fview&id=4225 |
+
+
+=====================================================================
+FILE 2: RIOJA AND RHÔNE
+=====================================================================
+
+## RIOJA
+OK | Rioja lies in northern Spain, on both banks of the river Ebro. | [RIOJA] |
+OK | It is a hundred kilometres from Haro in the west to Alfaro in the east. | [RIOJA] |
+OK | Atlantic and Mediterranean climates meet here. | [RIOJA] |
+OK | Rioja Alavesa is sheltered from cold and damp by the Sierra de Cantabria. | https://riojawine.com/es/zona-de-produccion/rioja-alavesa/ |
+OK | Rioja Alavesa: Atlantic climate, clay-limestone soils, terraces and small plots. | [RIOJA] |
+OK | Rioja Alta: Atlantic climate; clay-limestone, iron-rich clay and alluvial soils. | [RIOJA] |
+OK | Rioja Oriental: drier and warmer through Mediterranean influence; alluvial and iron-rich clay soils. | [RIOJA] |
+OK | Reds from destemmed grapes are at least 95% Tempranillo, Garnacha, Graciano, Mazuelo and Maturana Tinta (85% for whole-bunch reds). | [RIOJA] |
+OK | Whites come only from Viura, Garnacha Blanca, Malvasía, Maturana Blanca, Tempranillo Blanco, Turruntés, Chardonnay, Sauvignon Blanc and Verdejo. | [RIOJA] |
+OK | A zone name on the label means the grapes come from that zone, with a narrow exception of up to 15% from bordering municipalities. | [RIOJA] |
+OK | "Viñedo singular" on a label is a named single site, smaller than a municipality. | [RIOJA] |
+OK | Story: Rioja became Spain's first DOCa on 3 April 1991. | [RIOJA] |
+OK | Story: Rioja Oriental used to be called Rioja Baja. | https://riojawine.com/es/zona-de-produccion/rioja-oriental/ |
+CORRECTED | Story: Rioja wines "made by the Champagne method" were shown in Madrid in 1857, and in 1890 the French firm Savignon Frères et Cie in Haro hired a cellar master from Reims to make sparkling wine. | [RIOJA] | The file said the firm made sparkling wine in the station district from 1857. The spec says the firm was founded in 1857 and began sparkling wine with the 1890 hire. The founding year is itself shaky: Spanish Wine Lover gives 1859, and Spain's trade office dates the railway through Haro to 1863.
+CORRECTED | Story: at the monasteries of San Millán, in the La Rioja region, a monk wrote the first known words of Spanish in the margin of a Latin book, according to UNESCO. | https://whc.unesco.org/en/list/805/ | "In Rioja Alta" is not supported: San Millán de la Cogolla is not in the wine area's list of municipalities (neighbours Berceo and Estollo are). UNESCO places the monasteries in the La Rioja region.
+
+## TYPES: RIOJA
+OK | Generic Rioja, with no completed ageing category, may not mention "barrel" or "wood" on the label. | [RIOJA] |
+OK | Crianza: at least two years of ageing for reds, 18 months for whites and rosés. | [RIOJA] |
+OK | Crianza spends at least one year (reds) or six months (whites, rosés) in oak barrels of about 225 litres. | [RIOJA] |
+OK | Red Reserva: at least 36 months, of which 12 in oak and 6 in bottle. | [RIOJA] |
+OK | Red Gran Reserva: at least 60 months, of which 24 in oak and 24 in bottle. | [RIOJA] |
+OK | White and rosé Reserva: 24 months; Gran Reserva: 48 months; both at least 6 in oak. | [RIOJA] |
+OK | Official taste of red Crianza: good body, with soft and tasty tannins. | [RIOJA] |
+OK | Official scent of red Reserva: ripe fruit with spice (vanilla, roasted notes, tobacco). | [RIOJA] |
+OK | Official look of Gran Reserva: ruby red with brick tones. | [RIOJA] |
+OK | The amendment of 7 October 2026 left the ageing times unchanged; it lowered the minimum stock of an ageing cellar from 225 hl and 50 barrels to one barrel, and changed control methods. | [RIOJA] and https://www.boe.es/boe/dias/2026/10/19/pdfs/BOE-A-2026-21760.pdf |
+
+## RHÔNE VALLEY (both)
+OK | The Rhône wines grow in France between Vienne and Avignon, bordered by the Massif Central, the Alps and the Mediterranean. | [VR] |
+OK | Story: Roman legionaries planted vines here and favoured the steep slopes. | [CDR] |
+OK | Story: "la Côte du Rhône" was the name of a district set up in the 15th century on the borders of the old diocese of Uzès, named for the river beside it. | [CDR] |
+OK | Story: in 1737 a royal council ruling ordered the letters "CDR" and the vintage branded on the casks of some ten villages around Roquemaure, to stop poor wine passing as good. | [CDR] |
+OK | The cold, dry mistral wind protects the vines against fungus. | [CDR] |
+
+## NORTHERN RHÔNE
+OK | The climate is continental: hot summers and cold winters. | [CDRS] |
+OK | Vineyards cling to steep, narrow terraces, from Lyon down to Valence. | [CDRS] |
+OK | Main soils in the north: clay, rocky and granite soils. | [VR] |
+OK | Grapes: Syrah for red; Viognier, Marsanne and Roussanne for white. | [CDRS] |
+OK | The northern part mostly makes the named crus. | [CDR] |
+OK | Story (legend): the knight de Stérimberg, back from the crusade against the Albigensians, withdrew to the hill at Tain-l'Hermitage. | [CDRS], also https://en.wikipedia.org/wiki/Hermitage_AOC |
+OK | Story: DNA shows that Syrah is a cross of Dureza and Mondeuse Blanche, grapes from Ardèche and Savoie. | https://www.vivc.de/index.php?r=passport/view&id=11748 |
+OK | Story: at Côte-Rôtie "Brune" is dark mica schist and "Blonde" pale gneiss; legend names the two slopes after a lord's dark-haired and fair-haired daughters. | https://www.decanter.com/premium/walls-brune-and-blonde-soils-in-cote-rotie-do-they-really-make-all-the-difference-464946/ (soils), https://en.wikipedia.org/wiki/C%C3%B4te-R%C3%B4tie_AOC (legend) |
+
+## SOUTHERN RHÔNE
+OK | Mediterranean land of garrigue, lavender fields, truffle oaks and olive groves. | [VR] |
+OK | Main soils in the south: clay, rocky, limestone and sandy soils. | [VR] |
+OK | Grenache and Mourvèdre, both of Spanish origin, lead in the south, with Syrah beside them. | [CDRS] |
+
+## CÔTES DU RHÔNE / VILLAGES
+OK | Côtes du Rhône spreads over 172 communes in six departments. | [CDRS] |
+OK | The main red grapes are Grenache, Mourvèdre and Syrah. | [CDR] |
+OK | South of Montélimar, Grenache must be at least 30% of a grower's red plantings. | [CDR] |
+OK | The Côtes du Rhône yield limit is 51 hl per hectare. | [CDR] |
+OK | Villages: 44 hl per hectare, and 41 with a village name. | [VIL] |
+OK | Villages: Grenache is at least 40% of the plantings. | [VIL] |
+OK | Villages reds: at least 66% main grapes in the blend, and Grenache is compulsory. | [VIL] |
+OK | The three main grapes together give wines that are structured, aromatic and fit for ageing. | [CDRS] |
+
+## CHÂTEAUNEUF-DU-PAPE
+OK | Grapes are picked by hand; harvesting machines are banned. | [CDP] |
+OK | Sorting the grapes is compulsory; what is sorted out is thrown away or made into "râpé", a wine with no right to any place name, at 2% or more of the volume. | [CDP] |
+OK | The minimum natural alcohol is 12.5%. | [CDP] |
+OK | The yield limit is 35 hl per hectare. | [CDP] |
+OK | Thirteen grapes are allowed, eighteen when the colour variants are counted, in any proportions. | [CH9], list in [CDP] |
+OK | Reds are powerful, structured and keep well; whites are full, expressive and fresh. | [CDP] |
+OK | The rounded stones give back at night the heat stored during the day. | [CDP] |
+OK | Story: Pope John XXII (1316 to 1334) built the castle here as a second residence. | [CDP] |
+CORRECTED | Story: in 1923 the growers, with Baron Le Roy, founded the first union to defend the name; on 15 May 1936 Châteauneuf-du-Pape became one of France's very first AOCs. | [CDP] | "One of the first six wine regions" is the federation's wording. French Wikipedia lists five wines on that day (Arbois, Châteauneuf-du-Pape, Tavel, Cassis, Monbazillac) plus Cognac. Say "one of the very first". Do not say "France's first".
+OK | Story: in October 1954 the mayor, Lucien Jeune, signed a by-law that banned flying saucers and "flying cigars" from flying over, landing in or taking off from the commune; it was a joke to advertise the wine, and in 2016 the mayor of the day refused to lift it. | [CH9]; https://ufologie.patrickgross.org/press/meridional29oct1954.htm (Le Méridional, 29 Oct 1954); https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos |
+OK | Story: the embossed bottle with the coat of arms was created in 1937, says the growers' federation. | [CH9] |
+
+## LABEL TERMS
+OK | A Spanish region must have used "denominación de origen" for at least ten years before it can become a DOCa. | https://www.boe.es/buscar/act.php?id=BOE-A-2015-5288 |
+OK | DOCa wine must be sold bottled, from registered wineries inside the area. | same BOE URL |
+OK | DOQ is the Catalan form of DOCa (Denominació d'Origen Qualificada), used by Priorat. | https://www.doqpriorat.org/en/ |
+OK | AOP is the EU's protected name; it was extended to wine in 2009. | https://www.inao.gouv.fr/sites/default/files/2025-01/INAO%20-%20fiches%20signes%20-%20UK%20-%20AOC%20AOP%20-%20BD.pdf |
+OK | AOC is the French term; only wines may still carry it on the label. | same INAO URL |
+
+
+=====================================================================
+FILE 3: LOIRE, BURGUNDY, LANGUEDOC, PFALZ, AUSTRALIA
+=====================================================================
+
+## LOIRE / NANTES (Muscadet)
+OK | The vineyards lie south and east of Nantes, close to the Atlantic coast. | [MUS19] |
+OK | The soils are mostly brown, sandy and full of stones. | [MUS19] |
+OK | Muscadet Sèvre et Maine is made from Melon alone. | [MSM] |
+OK | Plain Muscadet may also hold a little Chardonnay, at most 10% of a grower's plantings. | https://info.agriculture.gouv.fr/boagri/document_administratif-7f89900b-3f0e-4f8d-b028-4066234091f5/telechargement |
+OK | The label may say "sur lie" or name a cru: Clisson, Gorges, Le Pallet, Goulaine, Château-Thébaud, Monnières-Saint-Fiacre or Mouzillon-Tillières. | [MSM] |
+OK | Story: the hard winter of 1709 destroyed most of the Nantes vineyard, and the frost-hardier Melon was replanted. | [MUS19] |
+OK | Story: the name "Muscadet" first appears in 1635, on a lease kept at Gorges. | [MSM] |
+OK | Story: Melon has the same parents as Chardonnay: Gouais Blanc and Pinot. | https://www.vivc.de/index.php?r=passport%2Fview&id=7615 and https://www.vivc.de/index.php?r=passport%2Fview&id=2455 |
+
+## MUSCADET SÈVRE ET MAINE and SUR LIE
+OK | Muscadet Sèvre et Maine has been an AOC since 1936. | [MSM] |
+OK | All of it stays on its fine lees at least until 1 March after the harvest. | [MSM] |
+OK | "Sur lie" wine spends only one winter in tank or barrel and is still on its lees when bottled. | [MSM] |
+OK | "Sur lie" is bottled in the cellar where it was made, between 1 March and 31 December of the year after the harvest. | [MSM] |
+OK | It holds at most 3 g/l of fermentable sugar. | [MSM] |
+OK | The crus age longer: Goulaine and Le Pallet until 1 April of the second year, the other five until 1 October of the second year. | [MSM] |
+OK | Compared with plain Muscadet, "sur lie" is rounder and more complex and may show a light prickle. | [MUS19] |
+OK | Story: the method grew from the growers' habit of keeping one barrel of the best wine on its lees for the family celebrations of the next spring. | [MUS19] |
+
+## BURGUNDY
+OK | The vineyards lie in Yonne, Côte-d'Or, Saône-et-Loire and Rhône, over about 250 km from north to south. | [CREM] |
+OK | The climate is cool, with a yearly mean of 11°C. | [CREM] |
+OK | The two great grapes are Pinot Noir and Chardonnay; Gamay and Aligoté also grow here. | https://whc.unesco.org/en/list/1425/ |
+OK | The label ladder has four steps: Bourgogne, village, premier cru and grand cru. | https://en.wikipedia.org/wiki/Burgundy_wine |
+OK | Story: 1,247 "climats", precisely bounded vineyard plots, are on UNESCO's World Heritage list. | https://whc.unesco.org/en/list/1425/ |
+OK | Story: in 1395 Duke Philip the Bold outlawed the Gamay grape by decree and called it "vile and disloyal". | https://en.wikipedia.org/wiki/Burgundy_wine, also https://en.wikipedia.org/wiki/Gamay |
+
+## CRÉMANT DE BOURGOGNE, TRADITIONAL METHOD
+OK | Crémant de Bourgogne is white or rosé sparkling wine, an AOC since 1975. | [CREM] |
+OK | Grapes: Pinot Noir, Pinot Gris and Gamay; Chardonnay, Aligoté, Pinot Blanc, Melon and Sacy. | [CREM] |
+OK | Chardonnay and the Pinots make up at least 30% of the blend, Gamay at most 30%. | [CREM] |
+OK | Grapes are picked by hand, whites are pressed as whole bunches, and 150 kg of grapes may give at most 100 litres of juice. | [CREM] |
+OK | Traditional method: the second fermentation takes place in the bottle. | [CREM] |
+OK | At least 9 months on the lees in bottle; on sale 12 months after bottling at the earliest. | [CREM] |
+OK | Taste: fine, lasting bubbles; when young, fruity, floral and mineral notes. | [CREM] |
+OK | Story: early in the 1800s Burgundy took up Champagne's technique, at Rully from 1820. | [CREM] |
+OK | Story: under Australian wine law a label may not even say "Champagne method" unless the wine is Champagne. | [WABL] |
+
+## BLANC DE BLANCS / BLANC DE NOIRS
+OK | Blanc de blancs is made from white grapes only. | https://www.decanter.com/learn/blanc-de-noirs-champagne-vs-blanc-de-blancs-44916/ |
+OK | Blanc de noirs means "white from blacks": white wine from dark-skinned grapes. | same Decanter URL |
+
+## SWEETNESS WORDS, SPARKLING (g/l sugar)
+OK | Brut nature: under 3 g/l, with no sugar added after the second fermentation. | [EU33] |
+OK | Extra brut: 0 to 6 g/l. | [EU33] |
+OK | Brut: under 12 g/l. | [EU33] |
+OK | Extra dry: 12 to 17; sec or trocken: 17 to 32; demi-sec: 32 to 50; doux: over 50 g/l. | [EU33] |
+OK | Story: "extra dry" is sweeter than "brut". | [EU33] |
+OK | The sugar in the bottle may differ from the label by at most 3 g/l. | [EU33] |
+(The limits are still in force: the EU's consolidated text of 18 Jan 2025 has the same table, and the EU Publications Office database lists Regulation 2019/33 as in force with no later consolidated version, queried 23 Dec 2026.)
+
+## PFALZ
+OK | The Pfalz lies in Germany between the Haardt hills and the Rhine, and reaches south to Schweigen on the border with Alsace. | https://www.vdp.de/en/the-wines/vineyardonline/region/pfalz |
+OK | The yearly mean is about 10°C, with about 655 mm of rain. | [PF] |
+OK | A large part of the vines stands on loess or loess loam; limestone, marl and sandstone are also found. | [PF] |
+OK | Riesling leads in the Mittelhaardt; south of Neustadt the Pinot grapes are strong too. | VDP URL above |
+UNSURE | A Pfalz label shows grape, Prädikat, "trocken" and village plus vineyard, such as Forster Ungeheuer. | VDP URL above | The quote only shows that Ungeheuer is a vineyard in Forst. No source read states what a label carries.
+CORRECTED | Story: the Pfalz is warm enough for figs to ripen outdoors, and almond trees line the Wine Route. | https://en.wikipedia.org/wiki/German_Wine_Route | Lemons stand only in English Wikipedia; German Wikipedia lists figs, kiwis, palms and almonds, no lemons. Drop the lemons.
+OK | Story: in 1832 the citizens of Dürkheim marched to the Hambach festival behind a black flag with the words "the winegrowers must mourn", in protest at the high duty on wine. | https://rlp.museum-digital.de/object/39266 |
+OK | Story: between 20,000 and 30,000 people gathered at Hambach Castle on 26 and 27 May 1832. | https://www.bpb.de/kurz-knapp/hintergrund-aktuell/508682/vor-190-jahren-hambacher-fest/ |
+CORRECTED | Story: the German Wine Route was opened in October 1935 by the Nazi Gauleiter Josef Bürckel to lift wine sales after the huge 1934 harvest had sent prices down; the name "Weinstraße" had been proposed some years earlier by the estate owner Friedrich von Bassermann-Jordan. | https://de.wikipedia.org/wiki/Deutsche_Weinstra%C3%9Fe | The idea was not the Gauleiter's own: German Wikipedia says the Gauleiter took up an existing proposal in July 1935. Both sources are Wikipedia.
+
+## GERMAN TROCKEN, KABINETT, SPÄTLESE (Riesling)
+OK | Still wine may be called "trocken" with at most 4 g/l sugar, or up to 9 g/l when the acidity is no more than 2 g/l below the sugar. | [EU33] |
+OK | So "trocken" on a still wine and "trocken" on a sparkling wine (17 to 32 g/l) mean different things. | [EU33] |
+OK | Kabinett: the must may not be enriched with sugar. | https://www.gesetze-im-internet.de/weing_1994/__20.html |
+OK | Spätlese: only fully ripe grapes, picked in a late harvest. | same law URL |
+OK | Pfalz Riesling needs at least 73° Oechsle for Kabinett and 85° for Spätlese. | [PF] |
+OK | A Prädikat measures how ripe the grapes were, not how sweet the wine is in the glass. | [PF] and the law URL |
+OK | Story (legend): in 1775 the rider with the permission to pick at Schloss Johannisberg in the Rheingau came weeks late; the grapes had begun to rot, and the wine turned out surprisingly good. | https://www.winesofgermany.com/our-regions/highlight-of-wine-culture/308/schloss-johannisberg, also https://en.wikipedia.org/wiki/Sp%C3%A4tlese |
+
+## LANGUEDOC / SAINT-CHINIAN
+OK | Saint-Chinian lies in the Hérault, between the Montagne Noire and the plain of Béziers. | [STCH] |
+OK | The climate is Mediterranean: a yearly mean above 14°C, under 700 mm of rain, sheltered from the north winds. | [STCH] |
+OK | Two soils: schist over two thirds of the area (with Berlou and Roquebrun), and clay-limestone. | [STCH] |
+OK | It makes red, rosé and white wine; the main red grapes are Carignan, Cinsault, Grenache, Lledoner Pelut, Mourvèdre and Syrah. | [STCH] |
+OK | The main white grapes are Grenache Blanc, Marsanne, Roussanne and Vermentino. | [STCH] |
+OK | The main grapes are at least 60% of a grower's red and rosé plantings. | [STCH] |
+OK | AOC since 5 May 1982; Berlou and Roquebrun were added as named villages on 2 February 2005. | [STCH] |
+OK | Berlou and Roquebrun are red only and age at least twelve months. | [STCH] |
+OK | The label may add "Languedoc", in letters at most half the size of the name. | [STCH] |
+OK | Reds from schist are dark, low in acidity and often smoky; reds from limestone are brighter, with small red fruits when young. | [STCH] |
+OK | Story: mimosa grows wild at Berlou, and orange trees stand in open ground at Roquebrun. | [STCH] |
+OK | Story: the name comes from the monastery of Saint-Anian, founded in 826. | [STCH] |
+OK | Story: from 1946 the local-born economics professor Jules Milhau led the growers back up to the stony slopes. | [STCH] |
+
+## SOUTH EASTERN AUSTRALIA
+CORRECTED | South Eastern Australia covers all of New South Wales, Victoria, Tasmania and the Australian Capital Territory, plus the parts of Queensland and South Australia south and east of a line from the Tropic of Capricorn on the east coast to the coast at Ceduna. | https://wineaustralia.com/australias-wine-sector/geographical-indications/south-eastern-australia-geographical-indication | The file's "parts where grapes are grown" is a wine writer's paraphrase. The register's legal text draws a line, and adds the Capital Territory.
+OK | The name was entered in the register on 1 May 1996. | same Wine Australia URL |
+OK | The largest volume of Australian wine comes from the warm Murray-Darling zones. | https://en.wikipedia.org/wiki/Australian_wine |
+OK | Australia's main grapes are Shiraz, Cabernet Sauvignon, Chardonnay, Merlot, Sémillon, Pinot Noir, Riesling and Sauvignon Blanc. | same Wikipedia URL |
+OK | A grape named on the label must make up at least 85% of the wine. | same Wikipedia URL |
+OK | Story: grapes picked from 1 September to 31 December count as the next year's vintage. | [WABL] |
+UNSURE | Story: at the Vienna Exhibition of 1873, French judges are said to have praised wines from Victoria in a blind tasting and to have walked out when told where the wines came from. | https://en.wikipedia.org/wiki/Australian_wine | Wikipedia quotes one modern book (Phillips, A Short History of Wine, 2000, p. 265), which I could not open. Three searches found no report from the 1870s. Not safe to tell as fact.
+
+
+=====================================================================
+NOT CHECKED
+=====================================================================
+Facts and details I did not check
+- All picture lines in the three files (file pages, authors, licences, what the pictures show).
+- Loire: "oceanic climate, mild winters, cool summers, sea breezes"; the rock types under the Muscadet soils (granite, gabbro, gneiss, schist).
+- Burgundy: "mostly limestone and marl"; Dijon as a main city.
+- Saint-Chinian: Grenache Blanc at least 20%; white main grapes 70%; the rivers Orb and Vernazobre.
+- Vittoria: the cities Ragusa and Gela; "big summer day/night swings".
+- Northern Rhône: the stone walls of the terraces.
+- Langhe Nebbiolo: "zone far wider than Barolo".
+- Rioja: Logroño as nearest city; vineyard altitude (the file already says to leave it out).
+- The notes under "Uncertain / not done", "NOT FOUND / UNCHECKED" and "CAUTIONS" in the three files.
+
+Versions I did not chase
+- French rule texts: I read the versions the files cite (Châteauneuf-du-Pape 2011, Muscadet and Sèvre et Maine 2019, Muscadet 2021, Crémant de Bourgogne 2021, Côtes du Rhône and Villages and Saint-Chinian 2024). I did not search for later versions.
+- Italian rule texts: the copies on aisitalia.it and the Roero PDF of 2018 may not be the latest; the Nizza numbers come from the consortium's summary, not the ministry text.
+- Pfalz specification: undated copy.
+- Italian law 238/2016: the copy read may be the original text without later changes.
+- Only for Rioja and for EU Regulation 2019/33 did I confirm the current consolidated text.
+
+Sources that refused to open
+- jancisrobinson.com and worldoffinewine.com (Barolo history), paperspast.natlib.govt.nz, collections.museumsvictoria.com.au, isicily.classics.ox.ac.uk, eur-lex.europa.eu (read through publications.europa.eu instead).
+
+
+=====================================================================
+PART 2: BORDEAUX, CHAMPAGNE, LOIRE, ALSACE, BEAUJOLAIS
+Checked 24 Dec 2026 by an independent agent, after another agent had collected the facts. Rules change: check again before a text is reused.
+=====================================================================
+
+Bottom line: most quotes are in their sources. Do not print as collected: the 1911 Aube story (wrong order of events), Madame Clicquot "invented riddling", Vouvray sparkling ageing (new rule) and "reds in Alsace are Pinot Noir only" (now has an exception). Six of the rule texts used have been replaced: Saint-Émilion Grand Cru (2015 to 2023), Sauternes (2021 to 25 Mar 2026), Savennières (2019 to 12 Jan 2024), Beaujolais (2022 to 5 Aug 2026), Champagne (2025 to 24 Nov 2026), Vouvray (2023 to 27 Nov 2026). Links below are to the new ones. Sancerre 2011 is still the text INAO lists.
+
+Format: verdict | safe sentence | URL | reason. "BO/x" = https://info.agriculture.gouv.fr/boagri/document_administratif-x/telechargement . All pages were read raw (curl, pdftotext) unless stated.
+
+Keys
+[BDX] BO/da23107d-25a7-43c7-b809-a0d7b3031e5e (Dec 2025)
+[BDXS] BO/c21441ef-7d2d-4a6d-9ac6-7c777d6b592e (Dec 2025)
+[MED] BO/215c7e43-3794-4aea-b062-4ed370573b8c (Médoc, July 2025)
+[SE] BO/0753aded-5225-43a5-a020-db1a0196e187 (2023)
+[SAUT] BO/eadb5a1d-5cbd-4817-90a8-05163683bb05 (2026)
+[CH] BO/f02f0133-1e1a-4ad1-b47f-8051af71ae8c (published 10 Dec 2026)
+[AL] BO/6fe90f2b-ac49-4fec-a13f-309ce19ef3e7
+[ALGC] BO/47631e47-a913-4910-9868-ad1c4b70bb3d
+[CREM] BO/f7042583-60cc-4be8-aeb0-3abf768df337
+[BJ] BO/587d5ea5-ef21-44d1-ad87-80a5851ec807 (2026)
+[VOU] BO/079e3681-3257-4f26-9761-9ffbb0e3edef (published 10 Dec 2026)
+[SAV] https://info.agriculture.gouv.fr/gedei/site/bo-agri/document_administratif-b6b7eb17-5cdf-4903-b920-dfe17c062148/telechargement (2024)
+[SANC] BO/c5b06e73-5c8e-40fc-81cb-26d1b8a0135a
+[CHI] BO/f563b042-a8b8-4fc3-8ea2-2af7b2bcf4e1 (June 2026)
+[PF] BO/e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d
+[COUL] https://info.agriculture.gouv.fr/gedei/site/bo-agri/document_administratif-9477ede0-2d47-454b-8ab6-d04804c978e1/telechargement (2015)
+[CHIR] BO/0aafbc7f-1531-462d-98d6-e38ad256458d
+[STAM] BO/1c62365f-4b31-4968-ae2c-015eba7aba0d
+[BROU] BO/2617e4f4-e428-45e2-b2e6-4f98c00ff528
+[EU] http://publications.europa.eu/resource/celex/02019R0033-20250118
+
+===== BORDEAUX =====
+OK | Bordeaux's vineyards lie in the Gironde department, around the Garonne, the Dordogne and the Gironde estuary. | [BDX] |
+OK | The ocean, the estuary and the two river valleys help to even out the temperature. | [BDX] |
+OK | Rain averages 700 to 800 mm a year, and the unpredictable ocean climate makes vintages differ markedly. | [BDX] |
+OK | The rivers divide the region in three: right of the Dordogne and estuary, between Dordogne and Garonne, and left of the Garonne and estuary. | [BDX] |
+OK | Warm, well-drained gravel terraces suit Cabernet Sauvignon in particular. | [BDX] |
+OK | Clay-limestone and limy marl soils, common on the slopes, suit Merlot very well. | [BDX] |
+OK | In Sauternes, humid nights where the Ciron meets the Garonne, followed by quick drying in the day, bring on noble rot. | [SAUT] |
+OK | According to the Bordeaux wine body, red Bordeaux is mainly Merlot (66%), Cabernet Sauvignon (22%) and Cabernet Franc (9%). | https://bordeaux.com/us/Bordeaux-Magazine-US/Journal/Education/The-Art-of-the-Blend | Page gives no year.
+OK | In red Médoc, Cabernet Sauvignon usually has the upper hand. | https://www.bordeaux.com/en/designations/medoc/medoc/ |
+OK | In Saint-Émilion Grand Cru, Merlot is by far the main grape. | [SE] |
+OK | Sauternes is made mainly from Sémillon. | [SAUT] |
+OK | The main white grapes of AOC Bordeaux are Sémillon, Sauvignon Blanc, Sauvignon Gris and Muscadelle. | [BDX] |
+OK | Red Bordeaux Supérieur ages at least until 15 June of the year after harvest and reaches drinkers from 1 July. | [BDXS] |
+FIXED | On a Bordeaux label, "claret" is reserved for light red wine and "clairet" for dark rosé. | [BDX] | These are mentions within AOC Bordeaux. In everyday British English "claret" means red Bordeaux in general (https://en.wikipedia.org/wiki/Claret), so do not call it a general legal definition of the word.
+OK | For the 1855 Paris exhibition, Napoleon III wanted the wines classified, and Bordeaux's brokers drew up the list. | https://www.bordeaux.com/en/classifications/classifications-1855/ | The same page says the Chamber of Commerce passed the task to the brokers.
+OK | The 1855 reds have five levels and the sweet whites of Sauternes and Barsac three. | same |
+OK | In 1855 Sauternes got one Premier Cru Supérieur (Yquem), 11 first and 15 second growths. | [SAUT] | Addition.
+FIXED | Saint-Émilion Grand Cru ages at least until 1 February of the second year after harvest and reaches drinkers from 15 May that year. | [SE] | Old 2015 text used; sale date added.
+OK | Saint-Émilion's own classification is separate from 1855: first made in 1955, completed in 1958, and meant to be revised every ten years. | [SE] |
+OK | (addition) The classification approved in September 2022 has 14 Premiers Grands Crus Classés, two of them "A" (Figeac and Pavie), and 71 Grands Crus Classés; Ausone, Cheval Blanc and Angélus are not on it. | https://inao.gouv.fr/sites/default/files/2024-10/CP_Classement%20St%20Emilion_08%2009%202022.pdf | This is the INAO committee's approval; I did not open the ministerial order.
+OK | Sauternes has at least 45 g/L of sugar and is picked by hand in successive passes. | [SAUT] |
+OK | Against phylloxera, some growers flooded low vineyards for a few weeks in autumn to drown the larvae. | [BDX] |
+OK | The 1855 list has had only two official changes: Cantemerle added on 16 September 1855 and Mouton Rothschild promoted in June 1973. | https://gcc-1855.fr/history/ | Note: bordeaux.com says it "never changes".
+OK | Mouton's 1973 promotion came by a decree signed by Jacques Chirac, then agriculture minister, says the estate. | https://www.chateau-mouton-rothschild.com/the-history/key-dates/key-date-1973 |
+OK | Merlot, today the main grape, only really began to spread after 1830. | [BDX] |
+OK | From about 1750 the "Dutch match", a sulphur wick, was among the innovations for ageing wine in barrel and then bottle. | [BDX] |
+OK | Bordeaux mixture, a copper preparation against mildew, was found by Bordeaux scientists. | [BDX] |
+OK | (addition, good story) In 1882 Millardet noticed that copper sprayed on roadside vines in the Médoc to stop grape theft also worked against mildew. | https://sante-agroecologie-vignoble.bordeaux-aquitaine.hub.inrae.fr/media/divers/annee-2020/vie-de-millardet_cd (INRAE, PDF) | The collector left this out for lack of a source.
+OK | Spraying specifically against botrytis is forbidden in Sauternes. | [SAUT] |
+FIXED | After Eleanor of Aquitaine married the future Henry II in 1152, trade grew and the English bought Bordeaux wine they called "claret" for its light colour, as the appellation's own rules tell it. | [BDX] | Attribute; it is the growers' history.
+FIXED | AOC Médoc has allowed white wine since its 2025 rules. | [MED] | Now checked against the rules. It does not mean no white was grown there before (bordeaux.com: until the 1960s some Médoc dry whites were classed as Graves).
+
+===== CHAMPAGNE =====
+OK | The Champagne area is in north-eastern France, in Aisne, Aube, Haute-Marne, Marne and Seine-et-Marne. | [CH] |
+OK | According to the Comité Champagne, 75% of the outcropping sedimentary rock is limestone (chalk, marl and limestone). | https://www.champagne.fr/en/about-champagne/the-champagne-terroir/champagne-and-its-soil |
+OK | Chalk holds 300 to 400 litres of water per cubic metre. | same |
+OK | The average annual temperature is 11°C. | https://www.champagne.fr/en/about-champagne/the-champagne-terroir/champagne-and-its-climate |
+OK | Ocean and continental influences meet; the continental side brings sometimes destructive frost and helpful summer sun. | [CH] |
+FIXED | The slopes of three escarpments mostly face east and south, sometimes north. | [CH] | North slopes exist (northern Montagne de Reims).
+OK | The best-known parts include Montagne de Reims, the Marne Valley, Côte des Blancs, Côte de Sézanne and Côte des Bar. | [CH] |
+OK | Pinot Noir is 38% of the vineyard and dominates Montagne de Reims and Côte des Bar. | https://www.champagne.fr/en/about-champagne/a-great-blended-wine/champagne-and-its-grape-varieties | Page gives no year for the shares.
+OK | Chardonnay is 31% and stars in the Côte des Blancs. | same |
+OK | Meunier is 31% and buds late, so frost hurts it less. | same |
+OK | Meunier is grown in the western Marne Valley. | soil page |
+OK | Five other grapes (Arbane, Petit Meslier, Chardonnay Rose, Pinot Blanc, Pinot Gris) together cover only 0.3%. | grape page | The new rules also admit trial varieties.
+FIXED | Sugar: brut nature under 3 g/L (nothing added after the second fermentation), extra brut 0-6, brut under 12, extra dry 12-17, sec 17-32, demi-sec 32-50, doux over 50. | [EU] Annex III A | "Nothing added" condition was missing.
+OK | Non-vintage Champagne needs at least 15 months from bottling before sale, vintage at least 36. | [CH] | This is not time on the lees.
+FIXED | (addition) Disgorgement may not happen until 12 months after bottling. | [CH] | Gives the minimum time with the yeast.
+OK | Blanc de blancs is made only from white grapes, blanc de noirs only from black. | [CH] |
+OK | "Grand cru" is reserved for grapes from 17 villages in the Marne, among them Ambonnay, Avize, Aÿ, Bouzy and Cramant. | [CH] | I counted 17.
+OK | RM means a grower making Champagne, NM a merchant, CM a cooperative. | https://champagne.education/sites/default/files/2024-05/Fiche-Comprehension-Etiquette-Champagne-FR.pdf |
+OK | The label says "Champagne" without the letters AOC. | same |
+FIXED | The claim that Dom Pérignon invented sparkling Champagne goes back to an 1821 letter; no earlier document calls Dom Pérignon the inventor, says the Champagne houses' own body. | https://maisons-champagne.com/fr/encyclopedies/personnalites-du-champagne/hommes-de-dieu/article/dom-perignon-moine-benedictin-de-l-abbaye-d | Drop the word "legend rests on"; keep it to what the body says.
+OK | The same body says Dom Pérignon's thriving business was built on still wines. | same |
+FIXED | In 1662 the English scientist Christopher Merret told the Royal Society that wine coopers added sugar and molasses to make wines brisk and sparkling. | https://en.wikipedia.org/wiki/Christopher_Merret and https://maisons-champagne.com/en/encyclopedias/champagne-guest-book/before-sparkling-champagne/effervescence/article/origins-of-sparkling-wines | Spelling is Merret (the houses' page says "Morret"). It was about wines in general, not Champagne. The Royal Society's own record (https://makingscience.royalsociety.org/items/ms_215_11/some-observations-concerning-the-ordering-of-wines-presented-to-the-royal-society-by-dr-merret) failed TLS certificate verification; I saw it only as a search result (presented 10 Dec, read 17 Dec 1662). Print "1662", no exact day, and do not call it "first".
+OK | As late as 1833, 35% of bottles broke at Épernay, on figures from Moët & Chandon. | Dom Pérignon URL above |
+OK | In the First World War the chalk cellars held schools, dormitories and chapels. | https://maisons-champagne.com/fr/encyclopedies/la-grande-histoire-des-maisons-de-champagne/chapitre-iv/article/le-champagne-dans-la-grande-guerre |
+FIXED | Legend has it that Madame Clicquot, prompted by an employee, Antoine Muller, had holes cut at an angle in a kitchen table, the start of the riddling rack (from 1818). | https://maisons-champagne.com/en/appellation/stages-in-winemaking/article/the-history-of-riddling-remuage | The "invented riddling in secret" version comes from a biography page on the same site; its technical page calls it legend, names Muller, and says a worker at another house (Thomassin, of Morzet) put it into practice.
+WRONG (rewrite) | "In 1911 Aube growers revolted after their area was made second-tier Champagne." | | Order is reversed. Use: "Left out of Champagne in 1908, Aube growers rose in protest in 1911; that June they got only a second-zone 'Champagne', while the Marne had riots of its own." Sources: https://fresques.ina.fr/panorama-grand-est/fiche-media/GRDEST00151/la-revolte-des-vignerons-aubois-en-1911.html (17 Dec 1908 decree excluded Aube) and https://maisons-champagne.com/fr/encyclopedies/histoire-du-champagne/premiere-partie-histoire-du-champagne/chapitre-5-le-xxe-siecle/article/la-revolution-vigneronne (decree of 7 June 1911). The full inclusion later (1919/1927) I did not verify; leave it out.
+OK | Grape baskets must have holes in the bottom and all sides so the juice can drain. | [CH] |
+OK | A producer may present at most 80% of a year's wine as vintage. | [CH] |
+
+===== LOIRE =====
+OK | Sancerre is on hills on the left bank in the Cher; Vouvray just upstream of Tours; Chinon along the Vienne; Savennières on the right bank about 15 km from Angers. | [SANC] [VOU] [CHI] [SAV] |
+OK | Sancerre has three soils: "terres blanches" marl full of small comma-shaped oyster shells, "caillottes" limestone and "silex" flint-clay. | [SANC] |
+OK | Some Sancerre slopes are steeper than 50%. | [SANC] |
+OK | Cellars and cave dwellings are dug into Vouvray's yellow tuffeau, a soft chalk. | [VOU] |
+OK | Chinon is warmer and drier than the rest of Touraine, with figs and palms. | [CHI] |
+OK | Savennières stands on schist and schisty sandstone with local volcanic veins; morning mists help noble rot. | [SAV] |
+OK | UNESCO's Loire Valley site runs 280 km from Sully-sur-Loire to Chalonnes. | https://whc.unesco.org/en/list/933/ |
+OK | White Sancerre is only Sauvignon Blanc; red and rosé only Pinot Noir. | [SANC] |
+OK | Vouvray is Chenin Blanc, with at most 5% Orbois in the vineyard. | [VOU] |
+OK | Red and rosé Chinon is Cabernet Franc, with at most 10% Cabernet Sauvignon in the vineyard; white is Chenin. | [CHI] |
+FIXED | Red is by far the largest part of Chinon, about 90% (rosé 8%, white 2%). | [CHI] | The figures sit beside 2009 production data; say "about" or give the age.
+OK | Savennières is only Chenin. | [SAV] |
+OK | "Blanc Fumé de Pouilly" is the same wine as Pouilly-Fumé (Sauvignon), after the grey bloom on ripe grapes. | [PF] | Neighbour of Sancerre, not Sancerre.
+FIXED | A still Vouvray labelled "sec" has at most 8 g/L sugar (with acidity no more than 2 g/L below the sugar), and the word is compulsory. | [VOU] |
+OK | Dry Savennières has at most 4 g/L, or 8 with enough acidity; sweeter ones must say demi-sec, moelleux or doux. | [SAV] |
+OK | (addition) Still wine under EU law: dry up to 4 g/L (or 9 if acidity is at most 2 g/L below the sugar); demi-sec/medium dry above that up to 12 (or 18 if acidity is at most 10 g/L below); moelleux/medium sweet above that up to 45; doux/sweet at least 45. | [EU] Annex III Part B | National rules can be stricter, as Savennières' dry limit is.
+FIXED | Sparkling and pétillant Vouvray are sold after at least 12 months from bottling, and not before 1 January of the second year after harvest. | [VOU] | New in the Nov 2026 rules.
+OK | Pétillant Vouvray has less fizz than mousseux, and its cork may be tied but not capped with a plate. | [VOU] |
+FIXED | Coulée de Serrant is an appellation of its own, hand-picked in at least two passes. | [COUL] | Its EU name changed from "Savennières Coulée de Serrant" to "Coulée de Serrant" by Regulation 2026/727 of 19 March 2026 (http://publications.europa.eu/resource/celex/32026R0727). The French text read is 2015; INAO's product page refused (403), so a newer French text is not ruled out.
+FIXED | Sancerre was known for red Pinot Noir until phylloxera destroyed the vineyard; Sauvignon Blanc was planted instead, and became AOC in 1936, red and rosé in 1959. | https://www.vins-centre-loire.com/fr/les-vins-de-sancerre/ | Wording only: the source says mainly Pinot.
+OK | Legend: Saint Martin's greedy donkey showed Vouvray growers the value of hard (short) pruning. | [VOU] |
+OK | In Chinon, Cabernet Franc is called "breton", and Rabelais wrote of this good breton wine that it does not grow in Brittany. | [CHI] |
+FIXED | The Vouvray rules quote Rabelais praising a white pineau as "vin de taffetas". | [VOU] | The quotation does not itself name Vouvray.
+FIXED | Story told in the Savennières rules: King René of Anjou called a wine from one plot a "drop of gold", and the plot is still the Clos de la Goutte d'Or. | [SAV] | Anecdote.
+FIXED | According to its own rules, Coulée de Serrant was planted by Cistercian monks in 1130; its three parts add up to under 7 hectares. | [COUL] | Attribute the 1130 date. 6.87 ha is my sum.
+OK | According to the Loire wine body, in the winter of 1709 it fell to -20°C, barrels burst and the sea froze along the coast. | https://www.vinsdeloire.fr/en/wine-encyclopedia/fabrication/loire-wines-2000-years-history |
+
+===== ALSACE =====
+OK | A strip on the eastern foothills of the Vosges, 120 km long and often under 1 km wide. | [AL] |
+OK | The Vosges shelter the vines: 500 to 650 mm of rain a year in the vineyards against about 2000 mm on the summits. | [AL] |
+OK | Colmar has about 1800 hours of sun a year. | [AL] |
+OK | The climate is semi-continental, with cold winters, hot dry summers and cool nights during ripening. | [AL] |
+OK | Rift faults have left a mosaic of very different soils. | [AL] |
+OK | Most vines grow between 200 and 400 m. | [AL] |
+OK | Rangen, the southernmost grand cru, is sedimentary volcanic rock with an average slope of 90%. | [ALGC] | 90% is a gradient, not degrees.
+OK | The traditional grapes include Chasselas, Sylvaner, Pinot Blanc, Auxerrois, Riesling, the Muscats, Gewurztraminer, Savagnin Rose, Pinot Gris and Pinot Noir. | [AL] |
+FIXED | Most Alsace wine is white; red and rosé are essentially Pinot Noir. | [AL] | The current rules admit trial varieties (Coliris, Nebbiolo, Syrah for red and rosé) under agreement, at most 5% of vineyard and 10% of a blend; they may not be named on the label. "Only Pinot Noir" is no longer exact.
+OK | The grand cru Zotzenberg allows Sylvaner. | [ALGC] | Do not say "only grand cru".
+OK | There are 51 Alsace grand cru appellations. | [ALGC] |
+OK | Vendanges Tardives needs at least 270 g/L of sugar in the must for Gewurztraminer and Pinot Gris, 244 for Riesling and Muscat; Sélection de Grains Nobles 306 and 276. | [AL] |
+FIXED | Both are hand-picked, never enriched, show the vintage, and are aged and held back until 1 June of the second year after harvest. | [AL] | The text's history section says "18 months"; the binding rule is the date.
+FIXED | An AOC Alsace Riesling may have at most 6 g/L of sugar if enriched, otherwise 9, or 12 with high acidity; the rule does not apply to VT, SGN or wines from named places. | [AL] | "6 to 12" read as a range with a minimum.
+OK | (addition) White Alsace and Alsace grand cru labels must state the sweetness, except VT and SGN. | [AL] [ALGC] chapter XII |
+OK | (addition) A grape name means the wine is only from the grapes allowed under that name; "Pinot Blanc" may include Auxerrois, and "Pinot" or "Klevner" may also include Pinot Noir made white and Pinot Gris. | [AL] | A name is not always one grape.
+OK | Crémant d'Alsace is hand-picked, stays at least 9 months on the lees and is sold no sooner than 12 months after bottling. | [CREM] |
+OK | (addition) In the EU "crémant" is reserved for white or rosé quality sparkling wine with a protected origin (or a third country's geographical indication): hand-picked, gently pressed (at most 100 L from 150 kg), under 50 g/L sugar, at least 9 months on the lees. | [EU] Art. 53 | Older trade marks are excepted.
+OK | "Edelzwicker" is a white blend, after the old Alsace word "zwicker" for a mix of grapes. | [AL] |
+OK | After 4000 growers demonstrated in Colmar, a law of 1972 required AOC Alsace wine to be bottled in Alsace. | [AL] |
+OK | A 1959 decree reserves the tall flute bottle to a small number of appellations, Alsace among them. | [AL] |
+OK | Alsace wine used to be shipped to Mainz to give strength and aroma to Rhine wines. | [AL] |
+OK | Locals call a slight prickle of carbon dioxide "spretsig". | [AL] |
+OK | The Confrérie Saint-Étienne traces itself to the 14th century, when Ammerschwihr's notables, who watched over the town's wine, feasted every 26 December; revived in 1947. | https://www.vinsalsace.com/fr/vignoble-route-des-vins/confreries/confrerie-saint-etienne-dalsace/ | Its own telling.
+OK | Pinot Gris was long sold as Tokay; since 1 April 2007 it is just Pinot Gris. | https://www.vinsalsace.com/fr/gouts-et-couleurs/cepages/puissants-et-intenses/pinot-gris-dalsace/ |
+OK | Legend: Baron Schwendi brought the vine from Tokaj around 1565; several vine experts think it likely was not the Hungarian wine grape. | same |
+
+===== BEAUJOLAIS =====
+OK | Beaujolais lies between Mâcon and Lyon above the Saône, 55 km north to south and 15 to 20 km wide. | [BJ] |
+OK | The north has old rocks (granite, porphyry, schist) giving acid sandy or clay soils; the south younger, mainly limestone rock. | [BJ] |
+OK | Northern wines tend to be fuller and deeper in colour, southern ones fruitier and lighter. | [BJ] |
+OK | The hills to the west give a foehn effect that dries the ocean air. | [BJ] |
+OK | According to Beaujolais' wine body, over 300 soil types have been identified, and the area became a UNESCO Global Geopark in April 2018. | https://www.beaujolais.com/en/2020/09/22/discovering-the-beaujolais-terroirs/ |
+OK | The vines stop at 550 m though the hills reach 1000 m. | [BJ] |
+OK | Gamay is the main grape of red and rosé. | [BJ] |
+OK | White Beaujolais is only Chardonnay. | [BJ] |
+OK | "Villages" vines grow only on acid soils in the north. | [BJ] |
+OK | "Nouveau" or "primeur" exists only for red and rosé. | [BJ] |
+OK | Nouveau must be bottled before 31 December of the harvest year. | [BJ] |
+FIXED | Nouveau goes on sale on the third Thursday of November, a date in place since 1985. | [BJ] | The current rules refer to article D645-17 of the rural code; a 2024 growers' note confirms the third Thursday (https://syndicat-cotesdurhone.com/upload/article/file/vinsprimeurspourdiffusion-66ff9ce87e2a6.pdf). I did not open the code itself.
+OK | Other red Beaujolais is sold from 15 January after the harvest. | [BJ] |
+FIXED | There are ten crus: Saint-Amour, Juliénas, Chénas, Moulin-à-Vent, Fleurie, Chiroubles, Morgon, Régnié, Brouilly and Côte de Brouilly. | https://www.beaujolais.com/en/2024/07/09/ways-to-remember-the-10-beaujolais-crus/ | Skip "12 appellations": in the rules, "Villages" is a mention within AOC Beaujolais.
+OK | Moulin-à-Vent is named after a windmill. | same |
+OK | Early sale was formally allowed by a tax administration note of 13 November 1951, the start of Nouveau as an official thing. | [BJ] | The wine was sold young already in the 19th century.
+OK | In the 19th century the young wine often finished fermenting on its way to cafés in Paris and Lyon. | [BJ] |
+OK | Beaujolais is sometimes called Lyon's third river, after the Saône and the Rhône. | [BJ] |
+OK | Victor Pulliat of Chiroubles collected 1200 grape varieties and led the fight against phylloxera; Pulliat's vines were the first grafted in the Rhône department. | [CHIR] | Never say Pulliat invented grafting.
+OK | No village is called Brouilly; the name belongs to a hill. | [BROU] |
+OK | Legend: Saint-Amour is named after Amor, a Roman soldier who escaped a massacre in 286 and became a missionary. | [STAM] |
+OK | In 1395 Philip the Bold ordered the "very bad and very disloyal" Gamay torn up in the duchy of Burgundy; Beaujolais was not part of the duchy. | https://worldoffinewine.com/news-features/by-decree-duke-burgundy-14th-century-aoc (also https://www.thedrinksbusiness.com/2016/07/31-july-1395-the-banning-of-gamay/) | The first notes it is unclear whether the order meant the whole duchy or the areas around Dijon, Beaune and Chalon.
+OK | Beaujolais became the wine of Lyon's silk weavers and was served in jugs in the bouchons. | https://www.beaujolais.com/en/2020/09/18/2000-ans-dhistoire-a-savourer/ |
+
+===== ADDITION: "MIS EN BOUTEILLE AU CHÂTEAU" =====
+OK | "Mis en bouteille au château" (or domaine etc.) may be used on protected-origin wine only if the wine has not left that estate, where it was made, before bottling. | https://fgvb.fr/chateau (quotes article 10 of the French decree 2012-655) | Read through a growers' federation; Légifrance refused (403), so check the current article there.
+OK | A "château" wine comes only from grapes of vineyards that estate farms and is made entirely on the estate. | [EU] Art. 54 |
+OK | "Mis en bouteille à la propriété" also covers bottling at the estate or the cooperative that made the wine. | https://fgvb.fr/chateau | Same caveat.
+
+===== MOST TRUSTWORTHY STORIES, BEST FIRST =====
+Bordeaux: (1) 1855 has changed only twice; (2) copper against grape thieves and Bordeaux mixture (INRAE); (3) flooding vineyards against phylloxera; (4) anti-botrytis spraying banned in Sauternes.
+Champagne: (1) Dom Pérignon and the 1821 letter; (2) bottles still bursting in 1833; (3) schools and chapels in the wartime cellars; (4) Merret and the Royal Society 1662 (or the corrected Aube revolt).
+Loire: (1) Sancerre from red to white after phylloxera; (2) Rabelais and the "breton" grape; (3) King René's drop of gold (as anecdote); (4) the donkey (as legend).
+Alsace: (1) the 1972 bottling law after the Colmar demonstration; (2) Tokay to Pinot Gris, with the Schwendi legend; (3) wine shipped to Mainz; (4) "spretsig".
+Beaujolais: (1) the 1395 Gamay ban; (2) Nouveau from 1951 to the third Thursday; (3) no village called Brouilly; (4) Pulliat of Chiroubles.
+
+===== COULD NOT CHECK =====
+- Royal Society archive record (TLS certificate failure; not bypassed).
+- UNESCO pages for Champagne (1465) and Saint-Émilion (932): 403 to me. The collector's side notes from them (cellars, King John) are unverified; do not print on this check.
+- Légifrance, DGCCRF and INAO's Coulée de Serrant page: 403. So not read: decree 2012-655 itself, rural code D645-17, the Saint-Émilion 2022 order.
+- Currency of texts: confirmed against INAO product pages for Sancerre, Saint-Émilion GC, Savennières, Beaujolais and Médoc. For Champagne, Vouvray and Sauternes I found newer texts through search and read them. For Bordeaux, Bordeaux Supérieur, Alsace, Alsace GC, Crémant, Chinon, Pouilly, Chiroubles, Saint-Amour and Brouilly I read the collector's version and did not prove nothing newer exists.
+- No independent second source for most single-source anecdotes. Alsace planting shares and grapes by area: not searched further.
+- Cru Bourgeois: not checked.
+
+
+=====================================================================
+PART 3: TOSCANA, VENETO, MOSEL, WACHAU, DOURO
+Checked 24 Dec 2026 by an independent agent, after another agent had collected the facts. Rules change: check again before a text is reused.
+=====================================================================
+
+**Answer.** The collector's quotes are in the sources (the one miss is an English gloss of Latin). The errors are about currency and scope:
+
+1. **German law.** Since 2 Sept 2026, "Grosses Gewächs" is a quality mark under WeinV §30, with a transition period. "Classic" is in a transition period too.
+2. **Prosecco.** A new DOC decree of 12 Nov 2026 (GU 27 Nov 2026) replaces the copy used. The facts checked still hold.
+3. **Port and Douro.** Regulamento 242/2010 is superseded. A trade page says 411/2026 replaced 3/2022, and a later 748/2026 carries the same title. I could read neither. The Douro Reserva and Grande Reserva facts must not be printed.
+4. **Mosel.** Riesling is now about 62 % (2025), not 60 % (2010). The Spätburgunder figure is also out of date.
+
+
+Format: verdict | safe sentence | URL | reason (when not OK)
+
+**URL keys**
+- [CC] https://www.chianticlassico.com/wp-content/uploads/2024/01/Production-Code-2023.pdf
+- [TERR] https://consorziobrunellodimontalcino.it/en/567/territory
+- [BOLG] https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri.pdf
+- [SASS] https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri%20Sassicaia.pdf
+- [NOB] https://aisitalia.it/Disciplinari/Toscana/DOCG/Vino%20Nobile%20di%20Montepulciano.pdf (2022 text)
+- [NOB25] https://www.consorziovinonobile.it/wp-content/uploads/2025/04/G.U.-n-29-del-05.02.2025_Decreto-di-mod.-ordinaria-Vino-Nobile-di-Montepulciano.pdf
+- [BR] https://aisitalia.it/Disciplinari/Toscana/DOCG/Brunello%20di%20Montalcino.pdf
+- [RDM] https://www.consorziobrunellodimontalcino.it/files/Disciplinari/disciplinare-rdm-20.pdf
+- [PR26] https://www.gazzettaufficiale.it/eli/gu/2026/11/27/277/sg/pdf
+- [MS] https://www.ble.de/SharedDocs/Downloads/DE/Ernaehrung-Lebensmittel/EU-Qualitaetskennzeichen/Wein/Antraege/Bestimmte_Anbaugebiete/01_Produktspezifiaktion_Anbaugebiete/Produktspezifikation_Mosel.pdf?__blob=publicationFile&v=3
+- [MSold] https://api.edoweb-rlp.de/resource/edoweb:5424622/data
+- [MB] https://www.weinland-mosel.de/media/File/WeinbroschuereMosel2010GB.pdf
+- [DWM] https://www.deutscheweine.de/anbaugebiet/72/mosel
+- [DH] https://www.dlr.rlp.de/Steillagenkonzept/Anbaugebiet/Historie
+- [ROT] https://www.dlr.rlp.de/Steillagenkonzept/Anbaugebiet/Rebsorten/SorteRotwein
+- [DWP] https://www.deutscheweine.de/qualitaetstandard/449/pr%C3%A4dikate
+- [W20] https://www.gesetze-im-internet.de/weing_1994/__20.html
+- [CX] https://www.vinea-wachau.at/fileadmin/Bibliothek/downloads/Vinea%20Flyer%20Adaptionen/VIWA_codex_EN_web.pdf
+- [WS] https://www.bmluk.gv.at/dam/jcr:e3bf80c9-6295-4e83-b7c1-ab830c69f76a/Wachau%20Produktspezifikation.pdf
+- [AF] https://www.austria-forum.org/af/AEIOU/D%C3%BCrnstein
+- [PCAT] https://www.ivdp.pt/pt/vinhos/vinhos-do-porto/categorias-especiais/
+- [PSC] https://www.ivdp.pt/en/wines/port-wines/special-categories/
+- [PHI] https://www.ivdp.pt/pt/vinhos/vinhos-do-porto/historia/
+- [PMA] https://www.ivdp.pt/pt/vinhos/vinhos-do-porto/marcos-historicos/
+- [REG] https://www.ivdp.pt/pt/vinha/regiao/regiao-caracteristicas/
+- [CAS] https://www.ivdp.pt/pt/vinha/castas/
+- [MBP] https://www.ivdp.pt/pt/docs/SUVIDUR/MBP_(vs_integral).pdf
+
+# TOSCANA
+
+OK | Chianti Classico lies in the heart of Tuscany, in parts of the provinces of Florence and Siena. | [CC] |
+OK | Montalcino is 40 km south of Siena. | [TERR] |
+OK | Bolgheri's zone is the part of Castagneto Carducci (province of Livorno) east of the old Aurelia road. | [BOLG] |
+OK | Vino Nobile's zone lies within the commune of Montepulciano, without the Valdichiana valley floor. | [NOB] |
+OK | Chianti Classico's hills are largely clayey marl, with limestone (albarese) and fine sand. | [CC] |
+OK | Winters are cold and summers very dry and hot, often above 35 degrees. | [CC] |
+OK | Vineyards above 700 m or on valley floors do not qualify. | [CC] |
+OK | Montalcino is roughly a square bordered by the rivers Ombrone, Asso and Orcia. | [TERR] |
+OK | Mount Amiata helps protect Montalcino from storms and hail, says the consortium. | [TERR] |
+OK | Montalcino tends to be dry, with about 700 mm of rain a year. | [TERR] |
+OK | Sandy soils are typical of Montepulciano and nearly absent in Montalcino and Chianti Classico. | [NOB] | ("In Tuscany this much sand is found only in San Gimignano too.")
+OK | In Bolgheri the hills soften the winters, and the sea and rivers temper the summer heat. | [BOLG] |
+OK | Chianti Classico and its Riserva are 80 to 100 % Sangiovese. | [CC] |
+OK | Brunello is Sangiovese only. | [BR] |
+OK | Vino Nobile is at least 70 % Sangiovese, locally called Prugnolo Gentile. | [NOB25] |
+FIXED | Bolgheri Rosso may be up to 100 % Cabernet Sauvignon, Merlot or Cabernet Franc; Syrah and Sangiovese may each be at most 50 %, other red grapes at most 30 %. | [BOLG] | "At most 50 % Sangiovese or Syrah" can be read as a combined limit.
+OK | Bolgheri also makes white wine, for example Vermentino. | [BOLG] |
+OK | Bolgheri Sassicaia has its own denomination, with at least 80 % Cabernet Sauvignon. | [SASS] |
+OK | Chianti Classico Annata is sold from 1 October of the year after harvest, at minimum 12 %. | [CC] |
+OK | Riserva ages at least 24 months, 3 of them in bottle, and has at least 12.5 %. | [CC] |
+OK | Gran Selezione ages at least 30 months, 3 in bottle, and has at least 13 %. | [CC] |
+OK | Gran Selezione comes only from vineyards run by the bottling company. | [CC] |
+FIXED | From the fifth harvest after the 2023 change, Gran Selezione needs at least 90 % Sangiovese, with at most 10 % of named native red grapes; until then 80 % still applies. | [CC] | The interim rule was missing. "2027" comes from a search summary; the code says "fifth harvest".
+OK | A Gran Selezione label may name one of 11 sub-zones, such as Panzano, Radda or Gaiole, if the grapes come from there. | [CC] | (Lamole, Montefioralle and Vagliagli have a later start date.)
+OK | Every bottle of Chianti Classico carries the black rooster (Gallo Nero). | [CC] |
+FIXED | Brunello ages at least 2 years in oak and 4 months in bottle, and is sold from 1 January of the fifth year after the harvest. | [BR] | "After five years counted from the vintage year" is easy to misread.
+FIXED | Brunello Riserva is sold one year later and needs at least 6 months in bottle. | [BR] | wording only
+OK | Rosso di Montalcino is Sangiovese from the commune of Montalcino, sold from 1 September of the year after harvest. | [RDM] |
+OK | Vino Nobile matures at least two years; Riserva at least three, including 6 months in bottle. | [NOB25] |
+FIXED | Vino Nobile "Pieve" needs at least 85 % Sangiovese, at least three years' ageing (12 months in wood and 12 in bottle) and one of 12 named sub-zones; it may be claimed from the 2021 harvest. | [NOB25] | The three years were missing. The number 12 is confirmed in the text.
+OK | Bolgheri Superiore ages at least two years, at least one in oak. | [BOLG] |
+FIXED | In 1716 Grand Duke Cosimo III set out the boundaries of the Chianti wine area by proclamation; the consortium calls it the first wine area demarcated by law. | [CC] | "First" must be attributed; Portugal claims the same for the Douro.
+OK | The black rooster race is a legend, but the rooster was the emblem of the historical League of Chianti. | https://www.visittuscany.com/en/ideas/the-gallo-nero-black-rooster-symbol-of-chianti-between-history-and-legend/ |
+OK | In the legend, the Sienese knight had ridden only 12 km when the two riders met at Fonterutoli. | https://www.chianticlassico.com/en/trademark/the-legend-of-the-black-rooster/ |
+OK | The production rules tell that during the siege of 1553 the French commander Blaise de Montluc reddened his face with strong wine to hide the hardship. | [BR] |
+OK | In The Count of Monte Cristo, a flask of Montepulciano is part of a meal of freshly killed kid and dried fruit. | https://www.gutenberg.org/cache/epub/1184/pg1184.txt | (checked in the novel itself; better than the disciplinare)
+OK | In 1685 the poet Francesco Redi wrote that Montepulciano is the king of all wines. | [NOB] | (The wine of that time, not today's DOCG.)
+OK | The first Sassicaia vines (1944) were planted high up because sea air was thought to harm the wine; the idea was soon dropped. | [SASS] |
+OK | The name Sassicaia refers to the many stones in the ground. | [SASS] |
+OK | The production rules say Sassicaia came first in a Decanter tasting of Cabernets from around the world in 1978. | [SASS] |
+FIXED | In 2008 police seized 6.5 million litres of Brunello in an adulteration inquiry; Biondi Santi and Col d'Orcia were later fully cleared. | https://www.decanter.com/wine-news/biondi-santi-col-d-orcia-cleared-of-brunello-adulteration-66645 | The claim holds. The page does not say what happened to every other firm, so do not imply guilt or name others. I would leave it out of a lexicon.
+OK | Extra: the production rules call Clemente Santi the forerunner of Brunello; a wine of the 1865 vintage won a silver medal in 1869. | [BR] |
+
+Most trusted stories: 1) Montepulciano in Monte Cristo. 2) Sassicaia and the sea air. 3) The black rooster, told as legend. 4) Cosimo III's 1716 boundaries.
+
+# VENETO
+
+OK | Valpolicella lies in the foothills of Verona province, from Lake Garda almost to Vicenza. | [AM] |
+OK | Soave lies in the Lessini hills where they dip into the Po plain. | [SO] |
+OK | Prosecco DOC covers nine provinces, including Treviso and Trieste. | [PR26] |
+OK | Valpolicella's valleys and hills run into the plain in the shape of a hand. | [AM] |
+OK | The Lessini mountains and Lake Garda help give Valpolicella a mild climate, with 850 to 1000 mm of rain a year. | [AM] |
+OK | Soave's soils are mainly volcanic, in most places from decomposed basalt. | [SO] |
+OK | Soave vineyards run from 35 to 380 m. | [SO] |
+OK | The Prosecco DOC area is mostly flat with some hills, on largely alluvial soils. | [PR26] |
+OK | The Conegliano Valdobbiadene hills have vines on narrow grass terraces called ciglioni. | https://whc.unesco.org/en/list/1571/ |
+OK | Valpolicella, Ripasso and Amarone are 45 to 95 % Corvina and/or Corvinone and 5 to 30 % Rondinella. | [AM] | (The copies include the latest change found, DM 3 Aug 2023.)
+OK | Soave is at least 70 % Garganega. | [SO] |
+FIXED | White Prosecco is made from Glera, with at most 15 % of other listed grapes; rosé is 85 to 90 % Glera and 10 to 15 % Pinot nero. | [PR26] | Rosé was missing.
+OK | Amarone grapes are dried and may not be fermented before 1 December, unless the region allows an earlier start. | [AM] |
+OK | Amarone has at least 14 % and ages at least two years, Riserva four, counted from 1 January after harvest. | [AM] |
+FIXED | Ripasso is Valpolicella fermented again on the skins left from Amarone or Recioto. | [RI] | The claim holds. The 2023 rules also count 10 to 15 % liquid from those skins, so do not say "skins only".
+OK | Ripasso has at least 12.5 % (Superiore 13 %). | [RI] |
+OK | Valpolicella Superiore has at least 12 % and ages at least a year. | [VP] | (The one year is in the link-to-territory section; I did not find it as a numbered article.)
+OK | Recioto della Valpolicella is the sweet wine from dried grapes. | [RE] |
+OK | On Soave Superiore, "Classico" means grapes from the oldest zone of origin. | [SS] |
+OK | Soave Superiore has at least 12 % and is sold from 1 April of the year after harvest; Riserva at least 12.5 %, from 1 November. | [SS] |
+OK | Prosecco spumante ranges from brut nature to demi-sec (rosé: brut nature to extra dry). | [PR26] |
+OK | On Prosecco spumante, "millesimato" means at least 85 % from the stated year. | [PR26] |
+FIXED | Cartizze is a small sub-zone of just over 100 hectares. | [CV] | The rules say 106 ha; the collector notes other figures.
+OK | "Rive" names a single commune or hamlet, and the grapes are picked by hand. | [CV] |
+FIXED | "Sui lieviti" is Conegliano Valdobbiadene bottle-fermented with the sediment left in; it is Brut Nature and may be slightly hazy. | [CV] | "Unfiltered" is not the rules' wording.
+OK | A letter by Cassiodorus, praetorian prefect, orders an official to buy Verona's dried-grape wine (acinaticium) from local landowners for the royal table, and tells of grapes hung under pergolas until December. | https://www.thelatinlibrary.com/cassiodorus/varia12.shtml |
+OK | The letter dates from the time of Cassiodorus as prefect, from 533, after Theodoric's death in 526. | https://www.gutenberg.org/files/18590/18590.txt | (Do not print "under Theodoric" or "503". The Amarone rules also call Theodoric king of the Visigoths; avoid that wording.)
+OK | The name Recioto comes from the dialect "recia", ear: only the top, best exposed part of the bunch was dried. | [RE] |
+OK | The forgotten-barrel story of 1936 is doubtful: a research project reports a cellar inventory of June 1936 that already lists Amarone 1933, 1934 and 1935. | https://winenews.it/?p=580898 | (one research project, reported by the trade press)
+OK | As the story goes, a cellar master exclaimed that this was not an "amaro" but an "amarone". | https://winenews.it/?p=580898 |
+UNSURE | First commercial Amarone bottle sold in 1953 | [AM] | The same research reports bottled exports from the 1938 vintage.
+OK | The Amarone rules cite King Rothari's edict as punishing damage to vines and theft of grapes. | [AM] | (one source; Latin text not read)
+OK | Plain Soave, with no added term, may be sold as bag-in-box (2 to 5 litres). | [SO] |
+OK | The first records of a wine called Prosecco, from the late 1600s, place its origin on the Trieste Karst, around the village of Prosecco. | [PR26] |
+FIXED | On Conegliano Valdobbiadene sparkling wine, the words "Prosecco" and "superiore" may be left off the label. | [CV] | "The top Prosecco" is our ranking, not the source's.
+OK | The Conegliano rules say Italy's first school of viticulture and oenology opened there in 1876. | [CV] | (attribute it; not checked elsewhere)
+
+Most trusted stories: 1) Cassiodorus' letter. 2) Recioto and the ear. 3) Prosecco's origin on the Karst. 4) Amarone's barrel legend against the 1936 inventory.
+
+# MOSEL
+
+OK | The region follows the Mosel and its tributaries Saar and Ruwer, from Perl to Koblenz. | [MS] |
+OK | Devonian rock, including slate, dominates by far. | [MSold] |
+OK | Dark slate stores heat, which helps on cool autumn nights. | [MB] |
+OK | The Upper Mosel has lime-rich soils, and Elbling is grown mostly there and around Cochem. | [MB] |
+FIXED | The river stores heat and helps against frost. | [MB] | "Prevents frost" is too absolute; DLR reports frost losses historically.
+OK | At 50 degrees north, the growing season is very long, April to October. | [MB] |
+OK | The specification gives a mean of 9.7 °C and 760 mm of rain a year. | [MS] | (reference period not stated)
+FIXED | Riesling covers about 62 % of the vineyards (5,156 of 8,287 ha in 2025). | [DWM] | 60 % was a 2010 figure.
+FIXED | Elbling is considered one of the oldest grapes grown in Germany and was known to the Romans. | https://www.dlr-mosel.rlp.de/Internet/global/themen.nsf/944144b6e4d75c05c1257acc00442edc/d494a981bd3ba901c1258a8c002d32a0/$FILE/historische_rebsorten.pdf | DLR says "gilt als die älteste"; the German Wine Institute says "one of the oldest" ([DWM]).
+FIXED | Spätburgunder is the main red grape, with 441 ha, and since 2023 has been ahead of Elbling as the third most planted variety. | [DWM] | 410 of 808 ha was 2020.
+OK | The German Wine Institute describes Kabinett as fine, light wine from ripe grapes with little alcohol. | [DWP] |
+FIXED | No Prädikat wine, Kabinett included, may be enriched. | [W20] | "With sugar" is narrower than the law.
+OK | On the Mosel, Riesling minimum must weights are Kabinett 73, Spätlese 80, Auslese 88, Beerenauslese 110 and Trockenbeerenauslese 150 °Oechsle. | [MS] | (checked against the BLE copy; the collector's caveat can go)
+OK | Spätlese uses only fully ripe grapes harvested late. | [W20] |
+OK | Auslese uses only fully ripe or botrytised grapes. | [W20] |
+FIXED | Trockenbeerenauslese uses largely shrivelled botrytised berries (exceptionally only overripe), picked by hand. | [W20] | The exception was missing.
+OK | Eiswein grapes must be frozen when picked and pressed, below -7 °C according to the German Wine Institute. | [DWP] | (The law says only "frozen".)
+FIXED | "Grosses Gewächs" is used by the VDP growers for dry wine from their best sites; it is not a Prädikat. | https://www.vdp.de/de/die-weine/klassifikation | "Not legal" is wrong: the term is regulated in WeinV §30 since 2 Sept 2026 (https://www.gesetze-im-internet.de/weinv_1995/__30.html), with old rules usable up to vintage 2030 (§54(23)).
+FIXED | VDP's white Grosses Gewächs is released from 1 September after about a year; it is dry, at most 9 g/l sugar. | same VDP URL | These are VDP rules and must be named as such. The 9 g appears on the page in its history section.
+FIXED | "Classic" is a single-grape wine of at least 11.5 % on the Mosel with at most 15 g/l sugar. | https://www.gesetze-im-internet.de/weinv_1995/__32a.html | The law does not say "dry-style". Old rules may be used up to vintage 2028, so keep it short or drop it.
+OK | Red grapes were banned on the Mosel from 1933 until a change of law in 1986, according to DLR. | [ROT] | (DLR mentions trial plantings at two estates.)
+OK | A 1787 decree by the last Elector of Trier required bad vines to be replaced within seven years; Riesling was preferred and became the leading grape. | [DH] |
+OK | According to legend, two bottles of Bernkastel wine cured Archbishop Boemund II in 1360, which gave the Doctor vineyard its name. | https://www.vdp.de/en/the-wines/vineyardonline/lage/4032-doctor |
+OK | The VDP says it is documented that King Edward VII drank Doctor wine as medicine. | same | (interested source)
+FIXED | Around 1900, a hectare of the Doctor vineyard sold for 240,000 marks. | [DH] | The text does not firmly give 1897 for the sale.
+OK | In 1901 a Berlin cellar charged 5 marks for a white Montrachet and 20 for a Zeltinger Auslese. | [DH] |
+OK | On 25 February 1926 several thousand winegrowers revolted in Bernkastel-Kues against the wine tax; a plan to scrap the tax followed four weeks later. | [DH] |
+OK | The Neumagen wine ship, with four big barrels, topped the grave monument of a wealthy 3rd-century wine merchant. | https://rlp.museum-digital.de/object/3638 |
+FIXED | The Calmont, between Bremm and Ediger-Eller, is often called Europe's steepest vineyard. | [DWM] / [MB] | The Engelsfelsen in Baden also claims the title (search summary only).
+
+Most trusted stories: 1) The Neumagen wine ship. 2) The 1901 price against Montrachet. 3) The 1926 revolt. 4) The red-grape ban.
+
+# WACHAU
+
+OK | The Wachau is the stretch of the Danube valley between Melk and Krems. | https://whc.unesco.org/en/list/970/ |
+OK | With about 1,350 ha, it is one of Austria's smaller wine regions, the growers say. | [CX] | (The specification says 1,344 ha.)
+OK | The Danube cut through Gföhl gneiss, leaving soils of weathered primary rock. | [WS] |
+OK | Loess often settled on the east sides of the slopes. | [WS] |
+OK | Atlantic climate from the west meets Pannonian climate from the east. | [WS] |
+OK | Cool winds from the Waldviertel give big day-night differences before harvest. | [WS] |
+FIXED | Monasteries shaped the terraced vineyards in the early Middle Ages. | [CX] | Growers say from the 10th century, UNESCO around 800.
+OK | Terraces reach about 450 m above sea level, 250 m above the Danube. | https://www.vinea-wachau.at/en/the-wine-region/the-wachau |
+OK | Grüner Veltliner and Riesling are the main grapes. | [WS] |
+OK | The rocky terraces suit Riesling; loess gives powerful Grüner Veltliner. | [WS] |
+OK | Steinfeder, the lightest, has at most 11.5 %. | [CX] |
+OK | Federspiel has 11.5 to 12.5 %. | [CX] |
+OK | Smaragd has at least 12.5 % and ripens in the best sites. | [CX] |
+OK | These three are trademarks of Vinea Wachau members, for dry white wine without added sugar or noticeable wood. | [CX] |
+OK | Wachau DAC has regional wine (17 listed entries, including Gemischter Satz), village wine (9 grapes) and single-vineyard wine (Grüner Veltliner or Riesling only). | [WS] | (Up to 15 % other quality grapes tolerated in the first two. The copy may predate later amendments.)
+OK | A single-vineyard (Ried) wine may not be enriched. | [WS] |
+OK | All Wachau DAC grapes are picked by hand. | [WS] |
+OK | Smaragd is named after a green lizard that lives among the dry stone walls. | [CX] |
+OK | A Federspiel was the lure falconers used to call the falcon back. | https://www.vinea-wachau.at/en/translate-to-englisch-vinea-wachau/vinea-wine-styles |
+OK | Steinfeder is a feather grass on the steep terraces. | same |
+OK | In 1983 Vinea members gave up the right to buy grapes or wine from other regions. | [CX] |
+OK | Vinea members deliberately use no picking machines, even where they could. | [CX] |
+OK | Richard the Lionheart was held at Dürnstein in 1192/93. | [AF] | (not a wine story)
+OK | That the minstrel Blondel found the king by singing is legend. | [AF] |
+FIXED | A 1784 patent of Emperor Joseph II let everyone sell or pour self-produced food, wine and cider at any time and price; it is called the birth of the Heuriger. | https://www.noe.gv.at/noe/Landesarchiv/Buschenschank.html | "Anyone sell their own wine" was fine; "own produce" scope added. Not Wachau-specific.
+OK | In December 1984 an unknown man brought a bottle to a federal laboratory in Vienna and said wine was being faked with it: diethylene glycol, a substance usually found in antifreeze. | https://noe.orf.at/magazin/stories/3168102/ | (National scandal; most of the wine concerned came from Wagram, not the Wachau. One account.)
+
+Most trusted stories: 1) Smaragd and the lizard. 2) Federspiel and the falcon. 3) The 1784 Heuriger patent. 4) The 1984 laboratory visit.
+
+# DOURO
+
+OK | The region follows the Douro in northern Portugal, out to the Spanish border. | https://www.ivdp.pt/pt/docs/douro_pt.pdf |
+OK | The Marão and Montemuro mountains shield the valley from Atlantic winds. | https://whc.unesco.org/en/list/1046/ |
+OK | The soils are stony schist. | [MBP] |
+OK | A local proverb speaks of nine months of winter and three of hell. | https://www.ivdp.pt/pt/docs/douro_pt.pdf |
+FIXED | Yearly rain falls from about 950 mm at Régua (Baixo Corgo) to 670 at Pinhão (Cima Corgo) and 440 at Foz Côa (Douro Superior). | [MBP] | These are single weather stations (older series), not sub-region averages.
+OK | The region covers about 250,000 ha in three sub-regions. | [REG] | (The whole region, not vineyard area.)
+FIXED | The long regular terraces date from the rebuilding after phylloxera; older ones were narrow and held by schist walls. | https://whc.unesco.org/en/list/1046/ | The collector's sentence went beyond the quote.
+OK | Leading red grapes are Touriga Franca, Tinta Roriz, Touriga Nacional and Tinta Barroca. | [CAS] |
+OK | Touriga Franca is the most planted, about a quarter of the vineyard area. | [CAS] |
+OK | Tinta Roriz is called Tempranillo in Spain. | [CAS] |
+OK | Rabigato is the most planted white grape. | [CAS] |
+OK | The IVDP page states that 116 grapes are authorised. | [CAS] | (undated page)
+OK | Port's fermentation is stopped with grape spirit; it usually has 19 to 22 %. | https://www.ivdp.pt/en/wines/port-wines/introduction/ |
+OK | Vintage Port comes from one harvest, is bottled two to three years later and develops in bottle. | [PSC] |
+OK | LBV comes from one year and is bottled after four to six years in wood. | [PSC] |
+FIXED | A 10-year-old Tawny has the character of a ten-year-old Port; the age is not the age of every drop, it is a blend. | [PSC] / [PCAT] | The quote rested on superseded 242/2010; the current IVDP pages support this.
+FIXED | Colheita is Port from a single harvest aged at least 7 years in wood; it is usually a tawny style, and white Colheita also exists. | [PCAT] / [PSC] | "Single-year tawny" is too narrow.
+FIXED | Reserva Tawny (and Reserva White) requires at least 6 years in wood. | [PCAT] | The "may also be called Tawny" wording comes from superseded 242/2010.
+OK | Crusted Port is a blend that throws a crust in bottle and is kept at least three years in bottle before sale. | [PSC] |
+WRONG | Douro Reserva: single year, at least 11.5 % white / 12 % red | https://www.ivdp.pt/pt/docs/legislacao/357.pdf | Superseded regulation. Current text not read.
+WRONG | Douro Grande Reserva, "no legal ageing time found for either" | same | False even for 242/2010: its annex table gives ageing periods (Reserva 6 months is visible there). A search summary of 411/2026 gives 12 and 18 months (unverified). Do not print numbers.
+OK | The IVDP says Port was often coloured with elderberries before the 1756 reforms. | [PHI] |
+UNSURE | Pombal ordered all elder bushes in the region removed | https://wineanorak.com/2021/08/16/the-elderberry-bag-an-interesting-chapter-in-the-history-of-port/ | One specialist writer, no primary source.
+FIXED | The first demarcation was marked with 331 granite posts bearing the word "Feitoria" and the year 1758 or 1761. | https://www.cm-pesoregua.pt/pages/570?poi_id=27 | "1756" or a single year would be wrong.
+OK | The Douro is considered in Portugal the world's first designation of origin; the company regulating it was founded on 10 September 1756. | [PHI] | (Keep the attribution.)
+FIXED | A granite rock at Cachão da Valeira blocked boats until it was removed in the reign of Queen Maria. | [REG] | "Blasted" and "huge" are not needed.
+OK | Baron Forrester, born in Hull, who published a remarkable map of the Douro in 1848, drowned in its rapids in 1861; the body was never found. | https://en.wikisource.org/wiki/Forrester,_Joseph_James_(DNB00) |
+OK | Since the mid-1970s Vintage Port has had to be bottled in Portugal. | [PMA] | (The page gives 1974 for the requirement and 1975 for the first fully Portuguese-bottled Vintage.)
+OK | Rabelo boats carried casks to Vila Nova de Gaia for centuries, until dams, trains and later tank lorries replaced them. | [PMA] |
+FIXED | Port was very probably once a dry wine fortified after fermentation, and gradually became sweet, apparently in the early 1800s. | [PHI] | Keep "very probably"; the source is not certain.
+
+Most trusted stories: 1) Forrester. 2) The granite posts. 3) The rock at Cachão da Valeira. 4) The rabelo boats.
+
+# Could not check
+
+- Regulamento 411/2026 and 748/2026: diariodarepublica.pt needs JavaScript (curl got an empty shell, WebFetch got no text). What is said about them rests on search summaries and a summary of https://www.revistapackaging.pt/index.php/etiquetas/3234-novas-regras-para-rotulagem-e-embalagem-dos-vinhos-do-douro-e-do-porto-entram-em-vigor. How 748 relates to 411 is unsure. The IVV Port specification (Feb 2026) still cites 242/2010, so the sources disagree on the face of it.
+- Wachau DAC amendments after the BMLUK copy: searches found none. RIS and ÖWM were not opened (the collector met bot checks).
+- Brunello, Bolgheri, Sassicaia, Soave, Conegliano Valdobbiadene and Rosso di Montalcino: searches found no newer change than the copies, but this was not exhaustive. Two Gazzetta Ufficiale amendment notices (17 Oct 2024, 1 Oct 2025) appeared with the denomination name cut off; I did not open them.
+- Chianti Classico: no change after the 2023 code found.
+- Latin text of Rothari's edict; the eAmbrosia register; the 107/108 ha figures for Cartizze.
+- dlr.rlp.de answered 429 once; a single retry after a pause worked.
+
+
+=====================================================================
+PART 4: RIAS BAIXAS, NAPA VALLEY, MENDOZA, MARLBOROUGH, STELLENBOSCH
+Checked 24 Dec 2026 by an independent agent, after another agent had collected the facts. Rules change: check again before a text is reused.
+=====================================================================
+
+RESULT
+
+Format: verdict | safe sentence | best URL | reason (only when not OK)
+
+Short keys
+[PLIEGO] https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf
+[ORIGEN] https://doriasbaixas.com/el-origen-de-la-uva-albarino-y-del-albarino-rias-baixas/
+[NVV] https://napavintners.com
+[RES37] https://www.argentina.gob.ar/normativa/nacional/norma-419909/texto
+[AN25] https://www.argentina.gob.ar/sites/default/files/2018/10/anuario_superficie_2025.pdf
+[MAL25] https://www.argentina.gob.ar/sites/default/files/2018/10/informe_malbec_2025.pdf (April 2026)
+[MWC] https://www.marlboroughwinenz.com/climate
+[WTL] https://www.marlboroughwinenz.com/winetimeline
+[MROV] https://static1.squarespace.com/static/61bbfc1dcf4b237f9d917b26/t/68e7043024ed1e7dc1d79483/1759970352623/25.10.09+MASTER+Marlborough+Wine+Region+Overview+Presentation.pdf
+[NZLAB] https://uploads-ssl.webflow.com/5ab44ac2e4ec3989665ed6d9/5ab44ac2e4ec3952e05ed762_labelling%20guide%20August%202016%20.pdf
+[WO] https://www.sawis.co.za/winelaw/download/Wine_of_Origin_Scheme,_updated_05_2025.pdf
+[ZAREG] https://www.sawis.co.za/winelaw/download/Regulations_consolidated_to_March_2025_Interactive.pdf
+[SA25] https://www.sawis.co.za/info/download/Book_2025_Final.pdf (statistics No. 50, table 5.8)
+[WOSA] https://www.wosa.co.za
+
+=====================================================================
+1) RÍAS BAIXAS
+=====================================================================
+OK | Rías Baixas takes in areas of Pontevedra and A Coruña in Galicia. | [PLIEGO] |
+OK | The vineyards rarely go above 300 m and lie near the sea and the lower reaches of rivers such as the Ulla, Umia and Miño. | [PLIEGO] |
+OK | The climate is Atlantic and mild, with about 1,300 mm of rain a year and much less in summer. | [PLIEGO] |
+OK | Granite soils dominate, with some schist and river deposits. | [PLIEGO] |
+OK | Most of the soils are sandy, acid, poor in nutrients and fairly thin. | [PLIEGO] |
+FIXED | Vines are traditionally trained on raised pergolas, which keep the leaves off the ground and limit fungus; newer plantings also use other raised systems. | [PLIEGO] | The specification says other systems have been introduced.
+OK | The five subzones are Val do Salnés, Condado do Tea, O Rosal, Soutomaior and Ribeira do Ulla; slope, exposure and closeness to sea or river make them differ. | [PLIEGO] |
+OK | In recent harvests Albariño has been more than 96 % of the grapes. | [PLIEGO] | (year not stated)
+OK | Caíño blanco, Loureira, Godello and Treixadura are about 2.6 %, and red grapes under 1 %. | [PLIEGO] |
+OK | A white Condado do Tea is at least 70 % Albariño and Treixadura. | [PLIEGO] |
+OK | A white Rosal is at least 70 % Albariño, Loureira and Caíño blanco. | [PLIEGO] |
+OK | A white Salnés or Ribeira do Ulla is at least 70 % Albariño, Loureira, Treixadura and Caíño blanco. | [PLIEGO] | (merged table cell, checked on the rendered page)
+OK | "Rías Baixas Albariño" is 100 % Albariño. | [PLIEGO] |
+OK | With a subzone name on the label, all grapes come from that subzone and the wine is made there. | [PLIEGO] |
+OK | A white "barrica" has been in wood vessels of at most 600 litres, and the label says for how long. | [PLIEGO] |
+OK | Every wine except sparkling must show the harvest year. | [PLIEGO] |
+OK | Every container for sale carries a numbered seal or back label from the regulatory council. | [PLIEGO] |
+OK | Sparkling Rías Baixas gets its second fermentation in the bottle. | [PLIEGO] |
+OK | Story: the old idea that monks brought Albariño from France or Germany has been disproved by science, says the regulatory council. | [ORIGEN] | (the specification still credits Cistercian monks with teaching vine care, not with bringing the grape)
+OK | Story: the grape catalogued as Albariño in France's vine collection turned out not to be Albariño, says the regulatory council. | [ORIGEN] |
+FIXED | Story: grape seeds from a Roman salt works in Vigo are similar in shape to Albariño seeds, so the grape may have been grown there since Roman times. | https://doi.org/10.1111/ajgw.12439 (Boso and others, 2020; abstract read raw through api.openalex.org) | [ORIGEN] says "Albariño seeds, 1st to 2nd century". The study measured seed shape only and says "may". Press on the study gives 2nd to 4th century by carbon dating and says DNA is still needed (https://www.vinetur.com/2020070360930/la-ciencia-identifica-en-vigo-los-primeros-indicios-del-albarino.html). Print no century.
+FIXED | In 2009 DNA tests confirmed that most of Australia's "Albariño" was in fact Savagnin Blanc, after a French vine expert had raised the doubt the year before. | https://www.decanter.com/wine-news/aussie-albarino-is-savagnin-official-71804/ | The year is good: the page's metadata says published 14 April 2009.
+OK | Story: the Albariño festival in Cambados goes back to 1953, when a meeting of friends arranged a contest between winemakers, says Galicia's tourism blog. | https://blog.turismo.gal/curiosities-of-the-albarino-festival-in-cambados/ |
+OK | The average grower has under one hectare in 4 or 5 plots (2022 data). | [PLIEGO] |
+OK | Only a few isolated vines of the Ratiño grape were left, in Barro and Cambados, says the regulatory council. | https://doriasbaixas.com/historias-con-denominacion-de-origen-origen/ | (undated; Ratiño is now an allowed grape and is being revived, so do not write "survives only")
+
+Specification version: I found no amendment after July 2024 in a web search, but did not search the DOG itself.
+
+Trust most: 1) Cambados festival 1953. 2) Australian "Albariño" 2009. 3) The French collection mistake. 4) Seeds in Vigo, only in the FIXED wording.
+
+=====================================================================
+2) NAPA VALLEY
+=====================================================================
+OK | Napa Valley is 30 miles long and at most 5 miles wide. | [NVV]/napa_valley/science/geography/ |
+OK | The valley has half of the world's 12 soil orders, says Napa Valley Vintners. | https://napavintners.com/press/docs/napa_valley_fast_facts.pdf | (interested source, not checked independently)
+OK | Valley floor soils tend to be deeper and more fertile; on the hillsides the soils are thin and rocky and the berries small. | [NVV]/napa_valley/science/soils-and-geology/ |
+OK | The Vaca Range shields the valley from Central Valley heat, and the Mayacamas separate it from the cooler sea influence in Sonoma. | [NVV]/napa_valley/science/geography/ |
+OK | Carneros in the south has the most moderate temperatures, cooled by sea air over San Pablo Bay; further up the valley summers are warmer. | [NVV]/napa_valley/science/climate/ |
+FIXED | The Howell Mountain area begins at 1,400 feet, the height where the founders saw the fog stop. | [NVV]/napa_valley/appellations/howell-mountain-ava/ | The source describes the boundary of the appellation, not where vineyards "start".
+WRONG or UNSURE | Cabernet Sauvignon is 40 % of production and 55 % of crop value. | [NVV]/napa_valley/viticulture/grape_varieties/ | No year, and the Vintners' newer page says 50 % and 68 % (https://napavalley.wine/wine/cabernet-sauvignon, also no year). Print instead: "Cabernet Sauvignon covers 54 % of Napa's vineyard acreage (county crop report 2024, quoted by the Vintners)." | replacement source: the fast facts PDF above.
+OK | Chardonnay is the second most planted grape and does especially well in cool Carneros. | grape_varieties page and fast facts PDF (13 %) |
+OK | Pinot Noir and Chardonnay thrive in Carneros. | [NVV]/napa_valley/appellations/los-carneros-ava/ |
+OK | Cabernet Sauvignon dominates in Rutherford, where Sauvignon Blanc is also plentiful. | [NVV]/napa_valley/appellations/rutherford-ava/ |
+OK | Cabernet Sauvignon dominates in Stags Leap District. | [NVV]/napa_valley/appellations/stags-leap-district-ava/ |
+OK | A wine with an AVA name is at least 85 % from grapes grown inside it. | https://www.law.cornell.edu/cfr/text/27/4.25 | (same wording in eCFR part 4 as of 7 Dec 2026)
+OK | A single grape name needs at least 75 % of that grape, all of that share grown in the named area. | https://www.law.cornell.edu/cfr/text/27/4.23 | (eCFR confirms)
+OK | A vintage on an AVA wine means at least 95 % from that year; with a wider area such as a state or county, at least 85 %. | https://www.law.cornell.edu/cfr/text/27/4.27 | (eCFR confirms)
+FIXED | "Estate bottled" means the winery lies in the AVA, grew all the grapes there on land it owns or controls, and made and bottled the wine without it leaving the premises. | https://www.law.cornell.edu/cfr/text/27/4.26 | Added "owns or controls"; the rule also covers crushing, fermenting and ageing.
+FIXED | US federal wine labelling rules do not define "Reserve" or "Old Vine". | https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-4 | Stronger than the 2010 notice: I searched the full text of part 4 (as of 7 Dec 2026, through the eCFR API) and found neither word.
+OK | By California law a wine labelled with a smaller Napa area must also say "Napa Valley". | https://california.public.law/codes/ca_bus_and_prof_code_section_25240 | (unofficial copy of the statute, marked verified 14 Dec 2026; official site not tried)
+OK | There are 17 smaller AVAs inside Napa Valley, says Napa Valley Vintners. | fast facts PDF | (the Vintners' web version says 16, and Carneros is "not technically" nested)
+OK | Story: Napa Valley was not America's first approved wine area; Augusta in Missouri came in June 1980, Napa in January 1981 (the first in California). | https://www.law.cornell.edu/cfr/text/27/9.22 and /9.23 |
+FIXED | Story: Mike Grgich and Warren Winiarski, who made the two winning wines in Paris in 1976, told Smithsonian magazine that neither man had known the wines were in the contest. | https://www.smithsonianmag.com/smithsonian-institution/that-revolutionary-may-day-1976-when-california-wines-bested-france-finest-180958971/ | Said about these two only, not about all winning winemakers.
+OK | Story: a Schramsberg sparkling wine from 1969 was served at Nixon's "Toast to Peace" with Zhou Enlai in Beijing in 1972, says the producer. | https://www.schramsberg.com/about/history/ |
+OK | Story: "and the wine is bottled poetry" on the welcome sign is from Robert Louis Stevenson's The Silverado Squatters, where the words describe the best vineyard ground still waiting to be discovered. | https://www.gutenberg.org/cache/epub/516/pg516.txt and [NVV]/about/history/history_timeline/ |
+FIXED | Story: in 1968 Napa County set up an Agricultural Preserve that Napa Valley Vintners calls the first of its kind in the United States. | fast facts PDF | "No land has ever been removed": WRONG or UNSURE, do not print. One undated advocacy page ([NVV]/about/industry_advocacy/ag_land_preservation/), with 32,000 acres; the county's own site refused me. "First" rests on Napa sources; I found no earlier one, which does not prove none.
+OK | The reporter from Time at the Paris tasting was George Taber. | Smithsonian URL above | "Only reporter" comes from a book advertisement on the page: do not print "only".
+
+Trust most: 1) Augusta before Napa (law). 2) Stevenson's bottled poetry. 3) Grgich and Winiarski did not know. 4) Schramsberg in Beijing, "says the producer".
+
+=====================================================================
+3) MENDOZA
+=====================================================================
+OK | Mendoza is a province in centre-west Argentina. | https://www.mendoza.gov.ar/prensa/vendimia-y-feriado-xl-la-geografia-del-vino-dibuja-oasis-y-varietales-para-descubrir-en-mendoza/ | ("against the Andes" is not in the quote)
+OK | Only 4 % of the province is oasis; the other 96 % is unirrigated dry land. | https://www.irrigacion.gov.ar/web/wp-content/uploads/2025/03/1-PLAN-MAESTRO-PARA-EL-SECTOR-H%C3%8DDRICO-Informe-1-MENDOZA.pdf |
+OK | That dry land has a desert climate with under 200 mm of rain a year. | same |
+OK | The rivers rise in the mountains and are fed by meltwater in spring and summer. | https://www.mendoza.gov.ar/wp-content/uploads/sites/15/2021/08/FASCICULO-02.pdf |
+OK | The Zonda is a warm, dry wind that can reach 110 km/h; hail comes between October and April. | same |
+OK | Mendoza lies between about 500 and 1,500 m, says a 2016 government report. | https://www.argentina.gob.ar/sites/default/files/sspe_cadena_de_valor_vitivinicultura.pdf | (the sentence is about the province's natural conditions)
+OK | The Uco Valley runs from about 900 to 1,250 m, with about 15 degrees between day and night and stony, poor soils on the steep high ground (2017 report, 2016 data). | https://www.argentina.gob.ar/sites/default/files/informe_valle_de_uco_terminado.pdf |
+FIXED | The Uco Valley and the upper Mendoza River (Luján de Cuyo, upper Maipú) mainly grow grapes for varietal wine and hold the most modern wineries, largely foreign-owned; the East is the oldest area and mostly makes bulk wine. | cadena_de_valor URL | The source says "modern, mostly foreign capital", not "newer, export-minded". Data from 2016.
+FIXED | Malbec is Mendoza's top grape with 28.3 % of the vineyard, then Bonarda, Cereza, Criolla Grande and Cabernet Sauvignon (2025). | [AN25] | Was 27.9 % (2024).
+FIXED | Mendoza has 84.8 % of Argentina's Malbec (2025). | [MAL25] | Was 84.7 % (2024).
+FIXED | Luján de Cuyo has the most of Mendoza's Malbec (22.3 %), and the three Uco Valley departments together have 41.7 % (2025). | [MAL25] | Newer figures; "of Mendoza's" added.
+FIXED | In San Carlos two thirds of the vineyard area is Malbec (66.5 %, 2025). | [MAL25] | "Highest share" is false as written: the same table shows 100 % in Godoy Cruz (0.7 ha). Say "highest among the large departments" at most.
+FIXED | San Martín in the East has more Bonarda than any other department: 3,435 ha in 2025. | [AN25] | The 3,758 ha on the province's press page is older. "Bonarda leads in San Martín" could be read as San Martín's top grape.
+FIXED | Cabernet Franc grew by 1,188 ha in Mendoza from 2016 to 2025. | [AN25] | Was 1,060 (2015 to 2024).
+OK | A vintage year on the label needs at least 85 % from that harvest. | [RES37] |
+OK | A single grape name needs at least 85 % of that grape. | [RES37] |
+OK | "Reserva" needs at least 135 kg of grapes per 100 litres and at least 12 months' ageing for reds, 6 for whites and rosés. | [RES37] | (only for listed grapes; ageing counts from when the wine is stable)
+OK | "Gran Reserva" needs at least 140 kg per 100 litres and 18 months for reds, 12 for whites and rosés. | [RES37] |
+OK | "Roble" (oak) can mean the wine was treated with oak staves or chips; "barrica" wording requires real oak vessels. | [RES37] |
+OK | "Viñedo Único" is for wine from a single vineyard. | [RES37] |
+FIXED | Argentina has three origin classes: IP (regional wines only), IG and DOC. | [RES37] | The 2016 report says "table and regional wines"; the rule in force says regional only.
+Currency of RES37: the official database lists one later amendment, Resolución 3/2026 (21 Sep 2026), https://www.boletinoficial.gob.ar/detalleAviso/primera/347730/20260921 . It changes the grape lists and a colour index, not the numbers above. A court action against 37/2025 is reported; I did not check its state.
+OK | Story: in the 1930s a national wine board fought overproduction by pulling up vines, pouring away wine and banning replanting; it started in 1935. | https://mundoagrario.unlp.edu.ar/article/download/v09n18a07/840/1190 |
+OK | Story: between 1962 and 1995, 83 % of Argentina's Malbec area was pulled out. | https://www.argentina.gob.ar/sites/default/files/2018/12/malbec_historia_y_presente.pdf | National figure, not Mendoza's (58,577 ha down to 9,746 ha).
+OK | Story: in 1984 Mendoza agreed with the Soviet Union on equipment and help against hail, and used radars and Russian rockets. | http://www.contingencias.mendoza.gov.ar/web1/lucha_antigranizo/historia_lucha.html | (the system ran 1985 to 1991; the page is latin-1)
+UNSURE | The 1861 earthquake killed 6,000 of 18,000 people. | https://www.argentina.gob.ar/sites/default/files/2022/10/terremotos_historicos_de_la_ra-2021.pdf | The government list says exactly this, but estimates run from about 5,000 to 12,000 (search results only, e.g. https://en.wikipedia.org/wiki/1861_Mendoza_earthquake). Safe: "In 1861 an earthquake destroyed the city and killed thousands."
+OK | Story: the irrigation channels are a legacy of the Huarpe people, says the province. | mendoza.gov.ar prensa URL above |
+OK | Torrontés Riojano and Sanjuanino are very probably crosses of Muscat of Alexandria and Criolla Chica, and attempts to link them to Spain's Torrontés have failed. | https://www.argentina.gob.ar/sites/default/files/2018/10/01-torrontes_2023.pdf |
+OK | Malbec Day, 17 April, marks the day in 1853 when a plan for a model farm and farm school was put to the Mendoza legislature. | malbec_historia URL above |
+
+Trust most: 1) 83 % of Malbec pulled out. 2) Soviet hail rockets 1984. 3) Malbec Day 1853. 4) The 1930s vine pulling.
+
+=====================================================================
+4) MARLBOROUGH
+=====================================================================
+OK | Marlborough is at the top of the South Island, with Cook Strait to the north and the Pacific to the east. | [MWC] |
+OK | On average it has 2,513 sunshine hours and 635 mm of rain a year. | [MROV] |
+OK | Days and nights differ by about 11 degrees in summer, which preserves acidity. | [MWC] |
+OK | Around Rapaura and Renwick the Wairau Valley has free-draining gravels; further east there are deep silts. | [MWC] |
+OK | The Southern Valleys have older soils with more clay than the valley floor. | [MWC] |
+OK | The Awatere is cooler, drier and windier than anywhere else in the region. | [MWC] | (said of "Awatere and South")
+OK | Wairau has about 50 % of plantings, Awatere and South Marlborough 28 %, Southern Valleys 22 %. | [MROV] |
+OK | In 2025 Sauvignon Blanc covered 25,468 ha, about 83 % of Marlborough's producing area and 89 % of New Zealand's Sauvignon Blanc. | [MROV] |
+OK | The 2025 harvest was 89.2 % Sauvignon Blanc, 3.8 % Pinot Noir, 3.5 % Pinot Gris and 2.2 % Chardonnay. | https://static1.squarespace.com/static/61bbfc1dcf4b237f9d917b26/t/68e6f2f63e215802ec81c096/1759965942609/Vintage+2025+A4+Oct+2025+.pdf | (a 2026 harvest has happened; I found no 2026 sheet)
+OK | Pinot Noir is at home on the leanest hillside soils of the Southern Valleys. | [MWC] |
+OK | The Awatere's lower yields give bright Pinot Noir and distinctive Sauvignon. | https://www.nzwine.com/en/regions/marlborough/ |
+OK | "Marlborough" has been a registered geographical indication since 2018. | https://www.iponz.govt.nz/assets/GIRegister/1830/NZGI1004-Marlborough-GI-Certificate.pdf |
+OK, with attribution | From the 2007 vintage a grape, year or area named on the label must be at least 85 % of the wine, says New Zealand Winegrowers. | [NZLAB] | THE LAW ITSELF WAS NOT READ: legislation.govt.nz answered with an empty 202, MPI with a bot wall, FAO's copy with 403, and I did not go around them. A search engine's summary says the Wine Regulations 2021 carry the same 85 % rule (https://www.legislation.govt.nz/regulation/public/2021/0401/41.0/whole.html, NOT read by me). Open that link in a browser before printing "by law". Some export markets have other limits.
+OK | In a blend, grapes are listed with the biggest share first. | [NZLAB] |
+OK | New Zealand Winegrowers' view is that "single vineyard" wine should come only from the named vineyard. | [NZLAB] | (2016)
+OK | The "Appellation Marlborough Wine" mark, from a body founded in 2018, requires 100 % Marlborough grapes, sustainably certified vineyards, a tasting panel and bottling in New Zealand. | https://www.appellationmarlboroughwine.co.nz/ |
+OK | The three subregions are Wairau Valley, Southern Valleys and Awatere (with South Marlborough). | [MROV] |
+OK | Story: in July 1972 a county council livestock instructor wrote that, with a glut of grapes, vineyards were unlikely to start in Marlborough in the foreseeable future. | [WTL] |
+OK | Story: a land agent, John Marris, has said that nine farms sold to Montana in 10 days in 1973 doubled land values overnight, from 250 to 500 dollars an acre. | [WTL] | (one person's own account)
+OK | In 1975 a record drought killed most of Montana's first planting. | [WTL] |
+FIXED | Story: in a pilot project that began in 2005, native New Zealand falcons were brought into Marlborough vineyards to keep pest birds off, with old mussel floats hung in trees as nest barrels. | https://www.nzherald.co.nz/lifestyle/winged-guardians-of-the-grape/USNI3I26C7TDYIHOZQEABU7KA4/ (31 Jan 2008) | Not "vineyard pioneers", and do not write it in the present tense: I could not establish that the project runs today. The Kārearea Falcon Trust (https://kareareafalcon.org/the-karearea-falcon-trust-our-history) says it looked like closing without funding, and dates the project to 2008.
+OK | Story: in the 2016 Kaikoura earthquake just over five million litres of wine were lost, about 2 % of Marlborough's production, and about 1,000 tanks were damaged. | https://ruralnewsgroup.co.nz/wine-grower/wg-general-news/five-million-litres-of-wine-lost-in-kaikoura-earthquake | (survey by New Zealand Winegrowers)
+OK | Story: David Herd planted Brown Muscat in 1873, one of two pioneers that year; the vines were kept until 1931. | https://www.marlboroughwinenz.com/press-releases/marlboroughs-wine-history | Do not write "the first vines".
+OK | In 1986 the government paid to have vines removed because of a wine glut, and growers used the chance to replant, among other things with Sauvignon Blanc. | [WTL] |
+
+Trust most: 1) The 1972 "no vineyards" letter. 2) David Herd 1873. 3) The 2016 earthquake. 4) Nine farms in ten days, as the agent's own words.
+
+=====================================================================
+5) STELLENBOSCH
+=====================================================================
+OK | Stellenbosch is a wine district with the Paarl district to the north. | [WOSA]/The-Industry/Winegrowing-Areas/Winelands-of-South-Africa/ | (Western Cape is not in that sentence)
+OK | The district has mountainous terrain, good rainfall and deep, well-drained soils, says Wines of South Africa. | same |
+OK | Red and yellow-brown soils on granite are found on the foot slopes of mountains such as Stellenbosch Mountain, Helderberg and Simonsberg, at 150 to 400 m. | [WOSA]/The-Industry/Terrior/Soil/ |
+OK | Sandstone soils are sandy and hold little water or nutrients; granite soils hold water well. | same |
+OK | The Cape's granite domes intruded about 600 to 500 million years ago. | [WOSA]/The-Industry/Terrior/Geology/ | ("intruded" rather than "pushed up")
+OK | The south-easter, the "Cape Doctor", cools the vineyards of the south-western Cape in spring and summer and holds back disease. | [WOSA]/The-Industry/Terroir/Climate/ |
+OK | Stellenbosch has smaller areas including Banghoek, Bottelary, Devon Valley, Jonkershoek Valley, Papegaaiberg, Polkadraai Hills, Simonsberg-Stellenbosch and Vlottenburg. | Winelands URL | Write "including", not "eight wards".
+FIXED | Cabernet Sauvignon leads with 2,294 ha of 11,478 ha (2025). | [SA25] | 2,292 of 11,653 was 2024.
+FIXED | Sauvignon Blanc is the leading white with 1,463 ha (2025). | [SA25] | Was 1,517.
+FIXED | Then come Merlot (1,360 ha), Shiraz (1,306), Chenin Blanc (1,192) and Pinotage (1,030). | [SA25] | 2024 figures replaced.
+FIXED | Stellenbosch has 382 of the country's 815 ha of Cabernet Franc (2025). | [SA25] | Was 376 of 818.
+OK | With a district or ward as Wine of Origin, all the grapes come from there. | [WO] s. 9 | (small legal exceptions, e.g. long-standing pressing cellars and sweetening)
+OK | A grape or vintage on the label means at least 85 %. | [WO] ss. 10 and 11 |
+FIXED | "Estate wine" is made only from grapes of a registered estate unit and goes through every step up to bottling on that unit; the unit may be several farms run as one. | [WO] s. 8 (bordering farms: https://www.sawis.co.za/cert/download/wineoforiginbooklet201604.pdf) | The current rule says more than "its own cellar".
+FIXED (WRONG as collected) | "Single vineyard" wine comes from one registered block of at most six hectares, planted with only white or only red grapes. | [WO] ss. 6A and 8A | NOT one grape: the May 2025 text allows several varieties, picked and fermented together. The quoted "single cultivar" wording is in an older copy (Wine and Spirit Board era). The 2026 amendment (next line) adds "field blend" for this case.
+Currency of [WO]: amended on 7 Aug 2026 (GN R.7775, https://www.gov.za/sites/default/files/gcis_document/202608/55151rg12032gon7775.pdf, read raw): Muscat/Moscato terms and "field blend". None of the lines here are reversed by it.
+FIXED | The certification seal shows that the label's claims on origin, grape and year have been checked and the wine tasted; the certification scheme dates from 1973. | https://www.sawis.co.za/cert/download/wineoforiginbooklet201604.pdf and [WO] s. 26 | The certifier is now the Wine Certification Authority, not the Wine and Spirit Board the 2016 booklet names. The booklet also says 1972 for the legislation.
+FIXED | Méthode Cap Classique gets its second fermentation in the bottle and stays on the lees at least 12 months (grapes from 2023 on; 9 months before). "Extended Lees Aging" needs 36 months and only Chardonnay, Pinot Noir and Pinot Meunier. | [ZAREG] 17A and 17B | Added the grape limit. Consolidation is to March 2025; I did not search for later amendments to the regulations.
+OK | "Cape Blend" has no legislation behind it; the custom is 30 to 70 % Pinotage, and from the 2019 vintage Pinotage should be the major part. | [WOSA]/The-Industry/Varieties-and-Styles/Wine-Styles/ |
+OK | "Steen" is Chenin Blanc. | [WO] table 1 |
+OK | Story: legend has it that Perold, who made the Pinotage cross, forgot the four seedlings in a garden on leaving the university, and that they were rescued. | [WOSA]/WOSA-News/Blogs/Cape-Chatter/How-Pinotage-got-its-name/ | Keep "legend". YEAR UNSURE: this blog says 1925; the Pinotage Association is reported to date the cross to November 1924 and first success to 1925 (search snippet only, its page gave 500). Write "in the mid-1920s".
+UNSURE, one source | In the "Crayfish Agreement" of 1935 France agreed to take South African crayfish and South Africa to stop using French place names. | same blog | A WIPO paper and 1935 newspaper reports, seen only in search results, confirm a 1935 agreement on French wine names under that nickname; I found nothing else on the crayfish import. If printed: "as Wines of South Africa tells it".
+OK, with attribution | South Africa's first Cap Classique, Simonsig's Kaapse Vonkel of 1971, cost R3 and was then the country's most expensive wine, says Wines of South Africa. | [WOSA]/The-Industry/History/Three-Centuries-of-Cape-Wine/Cape-Wines-Before-the-20th-Century/Timeline/ | (one source; a search summary says Jancis Robinson dates the release to 1973, so avoid "sold for R3 in 1971")
+OK | About 500 Indian Runner ducks patrolled the Vergenoegd Löw vineyards eating snails and bugs in 2023. | https://www.news24.com/business/climate-future/environment/army-of-pest-munching-ducks-keep-south-african-vineyard-blooming-20230116 | Still there: AFP, 12 Sep 2026, says around 890 to 1,000 (https://www.thestar.com.my/lifestyle/living/2026/09/12/quacking-down-on-pests-south-african-wine-farm-uses-ducks-for-pest-control). Better: "several hundred ducks, close to a thousand in 2026".
+FIXED | Story: the Stellenbosch wine route opened in 1971, started by Frans Malan, Niel Joubert and Spatz Sperling after Malan and Joubert saw wine routes in Burgundy in 1969. | https://winemag.co.za/wine/industry-news/stellenbosch-wine-routes-celebrates-50th-anniversary/ | "Owners could not sell under their own labels" is one magazine's wording with no legal basis checked: leave it out.
+
+Trust most: 1) The ducks. 2) The wine route and the Burgundy trip. 3) Pinotage's forgotten seedlings, told as legend. 4) Kaapse Vonkel at R3, attributed.
+
+=====================================================================
+NOT CHECKED
+=====================================================================
+- New Zealand's legal text for the 85 % rule (refused, see above). NVV, county and USDA figures for Napa's 2025 crush by grape (USDA and the county refused; CDFA table found holds prices only).
+- Official text of California § 25240 (read on an unofficial copy).
+- Whether the falcon project still runs; state of the court action against RES37; South African regulation amendments after March 2025; Rías Baixas amendments after July 2024 beyond a web search.
+- The full Vigo seed paper (Wiley gave 403; abstract only). The Pinotage Association page. A primary text of the Crayfish Agreement.
+- "Grapes by ward" in Stellenbosch and the other items the collector listed as not found: not reopened.
+- wosa.co.za and Wine Marlborough pages are promotional bodies; their "first/oldest/best" claims rest on themselves.

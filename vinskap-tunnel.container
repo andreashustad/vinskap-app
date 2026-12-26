@@ -1,0 +1,23 @@
+# Cloudflare Tunnel for Vinskap, see docs/PUBLIC.md. A Podman Quadlet: systemd makes the service vinskap-tunnel from it.
+[Unit]
+Description=Cloudflare Tunnel for Vinskap
+
+[Container]
+ContainerName=vinskap-tunnel
+Image=docker.io/cloudflare/cloudflared:latest
+# A newer version is fetched at each start.
+Pull=newer
+# Of what listens only on this PC, the container can reach this one port: the one where every request needs a login.
+Network=pasta:-T,8096
+Secret=vinskap-tunnel,type=env,target=TUNNEL_TOKEN
+Exec=tunnel --no-autoupdate run
+DropCapability=ALL
+NoNewPrivileges=true
+ReadOnly=true
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

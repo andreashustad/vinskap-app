@@ -1,0 +1,14 @@
+[Unit]
+Description=Vinskap wine cabinet inventory
+
+[Service]
+EnvironmentFile=%h/.config/vinskap.env
+# VINSKAP_FLAGS holds more flags and may be missing. Without braces, systemd splits it into words.
+ExecStart=%h/.local/bin/vinskap -host ${VINSKAP_HOST} $VINSKAP_FLAGS
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

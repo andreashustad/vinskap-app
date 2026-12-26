@@ -1,0 +1,2371 @@
+Facts about types of wine, gathered on 2026-12-25 by one group of agents and checked against the sources by another. The entries in guide/types.go and guide/more.go are written from them, and so is the list of common grapes per country in guide/guide.go.
+Where a check says WRONG, OUTDATED or UNSUPPORTED, the check counts and not the line that it is about.
+
+
+======== france: AS GATHERED ========
+
+KEY (expand to full URLs)
+BO:x = https://info.agriculture.gouv.fr/boagri/document_administratif-x/telechargement (cahier des charges, raw PDF read)
+H:x = https://www.hachette-vins.com/tout-sur-le-vin/appellations-vins/x (raw page read)
+WF:x = https://winefolly.com/grapes/x/ (raw page read)
+BW:x = https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/x%2C2458%2C9253.html?&args=... (raw page read; args: chablis-and-chablis-premier-cru Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjU5Jnw%3D, gevrey-chambertin Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA5Jnw%3D, meursault Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzQ5Jnw%3D, pouilly-fuisse Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzcxJnw%3D)
+WSB / WSR = https://www.thewinesociety.com/discover/explore/regional-guides/bordeaux-ultimate-guide / rhone-ultimate-guide
+AGEING months are my conversion of the legal date, counted from 1 October of the harvest year. "D645-17 only" = the cahier sets no own minimum and points to the general code rural article, which I did not read.
+DRINK: Hachette gives a "potentiel de garde" range, so its first number is the low end of keeping potential, not a stated ready-from year.
+BODY ACID TANNIN are Wine Folly's words for the main grape turned into 1 to 5. Tannin 1 = none.
+
+TYPE: 1 Champagne
+GRAPES: Chardonnay, Pinot Noir, Meunier (main, with Arbane, Petit Meslier, Pinot Blanc, Pinot Gris) at least 95 % of the holding's vines; Voltis at most 5 %. | https://info.agriculture.gouv.fr/gedei/site/bo-agri/document_administratif-3b36a01e-8edd-4742-ade7-fbd3251816c4/telechargement (version of 2022)
+AGEING: at least 15 months from bottling before sale, 12 of them before disgorgement; vintage 36 months. No oak rule seen. | same
+TASTE: citrus, white flowers, brioche, toast, apple, pear, peach, butter | H:253/champagne
+FOOD: aperitif, smoked salmon, foie gras, white meat | H:253/champagne
+SERVE: 8 | H:253/champagne
+DRINK: non-vintage: drink young; vintage and special cuvées: up to 10 years or more | H:253/champagne
+BODY ACID TANNIN: 1 5 1 | WF:champagne
+LABEL: champagne. Not: blanc de blancs (type 2), cremant, ratafia, coteaux champenois, fine champagne (cognac)
+STORY: none
+
+TYPE: 2 Champagne blanc de blancs
+GRAPES: white grapes only, in practice mostly Chardonnay. | same BO as type 1
+AGEING: as Champagne: 15 months, vintage 36. | same
+TASTE: citrus, white flowers, toasted bread (the page says these come from Chardonnay) | H:253/champagne
+FOOD: as Champagne; no source specific to blanc de blancs
+SERVE: 8 | H:253/champagne
+DRINK: 4 to 10 | H:253/champagne
+BODY ACID TANNIN: 1 5 1 | WF:champagne
+LABEL: champagne + blanc de blancs. Not: cremant, rose
+STORY: none
+
+TYPE: 3 red Bourgogne (Pinot Noir)
+GRAPES: Pinot Noir is the main grape; Chardonnay, Pinot Blanc, Pinot Gris, César (Yonne) as accessories; Gamay only from the Beaujolais cru areas and at most 30 % of the blend (with "gamay" on the label it is at least 85 % Gamay). No minimum share for Pinot Noir read. | BO:8ef8ee69-ebd9-41ce-b171-0c93f2b1b6f7 (2024)
+AGEING: no rule for plain Bourgogne (Hautes Côtes only: to 1 March) | same
+TASTE: strawberry, raspberry, cherry, blackcurrant, spice, liquorice, undergrowth | H:22/bourgogne
+FOOD: beef, duck with green pepper, game, époisses | H:22/bourgogne
+SERVE: 12 to 14 | H:22/bourgogne
+DRINK: 2 to 5 | H:22/bourgogne
+BODY ACID TANNIN: 3 4 2 | WF:pinot-noir
+LABEL: bourgogne. Not: blanc, chardonnay, aligote, passe-tout-grains, gamay, cremant, mousseux, coteaux bourguignons, rose
+STORY: none
+
+TYPE: 4 white Bourgogne (Chardonnay)
+GRAPES: Chardonnay and Pinot Blanc main, Pinot Gris accessory; no minimum read. | BO:8ef8ee69-ebd9-41ce-b171-0c93f2b1b6f7
+AGEING: no rule for plain Bourgogne | same
+TASTE: UVERIFISERT for Hachette (its nose text is the red). Use: hazelnut, honey, butter, white flowers, flint | https://www.bourgogne-wines.com (BW:bourgogne; args not listed, I read the page text via the sitemap URL)
+FOOD: fish, shellfish, onion tart, Comté | BW:bourgogne
+SERVE: 11 to 13 (BW); Hachette says 10 to 12 | BW:bourgogne, H:22/bourgogne
+DRINK: 2 to 5 | H:22/bourgogne
+BODY ACID TANNIN: 3 3 1 | WF:chardonnay
+LABEL: bourgogne + blanc or chardonnay. Not: aligote, cremant, pinot noir
+STORY: none
+
+TYPE: 5 Chablis and Petit Chablis
+GRAPES: 100 % Chardonnay. | BO:0af98f63-b92a-431b-9640-e1d48b921720, BO:580ac589-2817-4f2f-85ee-35292c4b5057
+AGEING: D645-17 only | same
+TASTE: flint, green apple, lemon, grapefruit, mushroom, mineral | H:169/chablis
+FOOD: oysters and shellfish, andouillette, snails, goat cheese | H:169/chablis
+SERVE: 10 | H:169/chablis
+DRINK: Chablis 3 to 5; Petit Chablis 1 to 2 (Burgundy board: 2 to 3 young) | H:169/chablis, H:168/petit-chablis, BW:chablis-and-chablis-premier-cru
+BODY ACID TANNIN: 3 3 1 (Wine Folly generic Chardonnay; it calls unoaked styles leaner) | WF:chardonnay
+LABEL: chablis, petit chablis. Not: premier cru, 1er cru, grand cru
+STORY: Cistercian monks from Pontigny abbey developed the vineyards in the 12th century. | BW:chablis-and-chablis-premier-cru
+
+TYPE: 6 Chablis Premier Cru and Grand Cru
+GRAPES: 100 % Chardonnay. | BO:0af98f63-b92a-431b-9640-e1d48b921720, BO:f26dd8c5-103a-488e-9bd8-069c6053f605
+AGEING: Grand Cru to 15 March (about 5), sale from 31 March. Premier Cru: D645-17 only. | same
+TASTE: flint, iodine, lemon, dried fruit, almond, honey, mushroom | H:170/chablis-premier-cru, H:171/chablis-grand-cru
+FOOD: shellfish, fish in sauce, poultry in cream sauce, snails | H:171/chablis-grand-cru
+SERVE: 12 to 14 (Burgundy board: Premier Cru 10 to 11) | H:170, BW:chablis-and-chablis-premier-cru
+DRINK: Premier Cru 5 to 10; Grand Cru 10 to 15 | H:170/chablis-premier-cru, H:171/chablis-grand-cru
+BODY ACID TANNIN: 3 3 1 | WF:chardonnay
+LABEL: chablis + premier cru, 1er cru or grand cru. Not: petit
+STORY: as type 5
+
+TYPE: 7 red Côte de Nuits villages
+GRAPES: Pinot Noir main; Chardonnay, Pinot Blanc, Pinot Gris at most 15 % per plot (read for Gevrey only; Vosne-Romanée and Nuits-Saint-Georges cahiers not read). | https://www.bourgogne-wines.com/our-wines-our-terroir/bourgogne-and-its-appellations/gallery_files/site/321/19990/20226.pdf
+AGEING: Gevrey: to 15 June (about 8.5), sale from 30 June. Others UVERIFISERT. | same
+TASTE: strawberry, blackcurrant, violet, rose, liquorice, leather, game | H:175/gevrey-chambertin, H:208/nuits-saint-georges
+FOOD: coq au vin, braised beef, game, époisses | H:175, H:208
+SERVE: 14 to 16 | H:175/gevrey-chambertin
+DRINK: 3 to 15 (Gevrey; Vosne and Nuits 5 to 15) | H:175, H:201/vosne-romanee, H:208
+BODY ACID TANNIN: 3 4 2 | WF:pinot-noir
+LABEL: gevrey-chambertin, vosne-romanee, nuits-saint-georges. Not: grand cru names (chambertin alone, romanee-conti etc.), blanc
+STORY: Vines at Gevrey are dated back to the year 640, says the Burgundy wine board. | BW:gevrey-chambertin
+
+TYPE: 8 red Côte de Beaune villages
+GRAPES: Pinot Noir main; Chardonnay, Pinot Blanc, Pinot Gris at most 15 % per plot (read for Volnay only). | BO:3c0ee7f6-d1d2-4a6f-b5ef-592027ddaf01 (2026)
+AGEING: Volnay: to 15 June (about 8.5), sale from 30 June. Pommard, Beaune UVERIFISERT. | same
+TASTE: cherry, blackberry, redcurrant, violet, plum, leather, spice | H:219/pommard, H:220/volnay, H:217/beaune
+FOOD: roast poultry, rib of beef, hare, game | H:217, H:219, H:220
+SERVE: 14 to 16 (Beaune page: 16 to 18) | H:219, H:220, H:217
+DRINK: 3 to 10 (Volnay 3 to 8, Pommard and Beaune 5 to 10) | same three
+BODY ACID TANNIN: 3 4 2 | WF:pinot-noir
+LABEL: pommard, volnay, beaune. Not: cote de beaune-villages, hautes cotes de beaune, savigny-les-beaune (other appellations), blanc
+STORY: Victor Hugo compared Pommard's colour to night fighting day. | https://www.bourgogne-wines.com (BW:pommard, via sitemap URL)
+
+TYPE: 9 white Côte de Beaune villages
+GRAPES: Chardonnay and Pinot Blanc (Puligny). Meursault also allows Aligoté, Melon, Sacy by agreement, at most 10 % together with César. Chassagne not read. | BO:f14f68d0-cb2a-49ca-9fa5-edd6b2828624 (2026), BO:437a4e9a-13eb-4d74-8d07-9711118e5d41 (Puligny inside bulletin)
+AGEING: Meursault to 15 March (about 5), sale 31 March; Puligny to 15 June (about 8.5), sale 30 June. | same
+TASTE: hazelnut, almond, butter, lime blossom, lemon, honey, flint | H:224/meursault, H:226/puligny-montrachet
+FOOD: lobster, veal or poultry in white sauce, fish, foie gras | BW:meursault, H:226
+SERVE: 12 to 14 | H:224/meursault, H:226
+DRINK: 5 to 15 (Meursault 8 to 15, Puligny 5 to 15, Chassagne 3 to 12) | H:224, H:226, H:233/chassagne-montrachet
+BODY ACID TANNIN: 3 3 1 | WF:chardonnay
+LABEL: meursault, puligny-montrachet, chassagne-montrachet. Not: rouge (Chassagne makes much red), batard/chevalier-montrachet (grand cru)
+STORY: Monks of Cîteaux planted vines at Meursault as early as 1098. | BW:meursault
+
+TYPE: 10 Mâcon and Pouilly-Fuissé
+GRAPES: Mâcon white: Chardonnay at least 90 % of vines (accessories at most 15 % of the blend). Pouilly-Fuissé: 100 % Chardonnay. Red and rosé Mâcon: Gamay and Pinot Noir. | BO:6dd3dd0c-592f-43d0-a6a2-baf46dd570b8 (2026), BO:4cfb89bd-e375-438d-90ff-d88fb1a54e0a
+AGEING: Pouilly-Fuissé to 1 February (about 4), premier cru to 1 July (about 9); sale 15 February / 15 July. Mâcon: no rule seen. | same
+TASTE: acacia, honeysuckle, citrus, peach, almond, hazelnut, mineral | H:245/macon-et-macon-villages, H:248/pouilly-fuisse
+FOOD: poultry or veal in cream sauce, grilled fish, goat cheese, prawns | BW:pouilly-fuisse
+SERVE: 11 to 13 | H:245, H:248
+DRINK: Mâcon white 2 to 4; Pouilly-Fuissé 5 to 10 | H:245, H:248
+BODY ACID TANNIN: 3 3 1 | WF:chardonnay
+LABEL: macon, macon-villages, pouilly-fuisse. Not: pouilly-fume (Loire), pouilly-vinzelles, pouilly-loche, rouge
+STORY: none
+
+TYPE: 11 Beaujolais and Beaujolais-Villages (red)
+GRAPES: Gamay main; other listed grapes only mixed in the vineyard, at most 15 % per plot; the two teinturier Gamays at most 10 %. | BO:fc518a15-dce5-4d62-b5f6-18cdbc38c8f2 (2022)
+AGEING: to 1 January (about 3), sale from 15 January; "nouveau/primeur" excepted. | same
+TASTE: raspberry, blackcurrant, strawberry, redcurrant, violet, banana (nouveau) | H:100/beaujolais, H:101/beaujolais-villages
+FOOD: charcuterie, gratin, white meat | H:101
+SERVE: 13 | H:101
+DRINK: Beaujolais 1 to 2; Villages red 2 to 4 | H:100, H:101
+BODY ACID TANNIN: 2 4 1 | WF:gamay
+LABEL: beaujolais, beaujolais-villages. Not: cru names (type 12), blanc, rose
+STORY: none
+
+TYPE: 12 Beaujolais cru
+GRAPES: Gamay main; Aligoté, Chardonnay, Melon only mixed in the vineyard, at most 15 % per plot (read for Morgon and Brouilly). | BO:1169e922-4ee5-4592-8f0f-27a337e58a43, BO:7b7cfac8-0f5b-419f-9076-a189dffd6bdd
+AGEING: Morgon to 15 January (about 3.5), sale 1 February; Brouilly to 1 March (about 5), sale 15 March. | same
+TASTE: cherry, raspberry, violet, iris, kirsch, stone fruit, spice | H:108/morgon, H:106/fleurie, H:109/moulin-a-vent
+FOOD: white meat or poultry, leg of lamb, game birds, cheese | H:106, H:108, H:102/brouilly
+SERVE: 13 to 15 | H:108, H:106
+DRINK: 2 to 10 (Brouilly 2 to 3, Fleurie 2 to 5, Morgon and Moulin-à-Vent 3 to 10) | H:102, H:106, H:108, H:109
+BODY ACID TANNIN: 2 4 1 | WF:gamay
+LABEL: morgon, fleurie, moulin-a-vent, brouilly, cote de brouilly, chenas, chiroubles, julienas, regnie, saint-amour. Not: beaujolais-villages
+STORY: none
+
+TYPE: 13 red Bordeaux and Bordeaux Supérieur
+GRAPES: Cabernet Sauvignon, Cabernet Franc, Merlot, Malbec, Carmenère, Petit Verdot; newer varieties (e.g. Arinarnoa, Marselan, Touriga Nacional) under agreement, under 10 % of a lot. | BO:c21441ef-7d2d-4a6d-9ac6-7c777d6b592e (Supérieur 2025), BO:da23107d-25a7-43c7-b809-a0d7b3031e5e (Bordeaux 2025)
+AGEING: Bordeaux to 31 December (about 3), sale 15 January; Supérieur to 15 June (about 8.5), sale 1 July. No oak rule seen. | same
+TASTE: blackcurrant, raspberry, violet, vanilla, spice, leather | H:117/bordeaux-superieur, H:113/bordeaux
+FOOD: beef, roast pork, rabbit, mushrooms | H:117
+SERVE: 16 | H:117
+DRINK: Bordeaux up to 2 (Hachette 1 to 2; Wine Society 2 to 7); Supérieur 2 to 5 (Hachette 3 to 5) | H:113, H:117, WSB
+BODY ACID TANNIN: 4 3 4 | WF:merlot
+LABEL: bordeaux, bordeaux superieur. Not: blanc, rose, clairet, claret, cremant, cotes de bordeaux
+STORY: none
+
+TYPE: 14 Médoc and Haut-Médoc
+GRAPES: the six Bordeaux reds; newer varieties at most 10 % of a lot; no minimum share for any one grape. | BO:215c7e43-3794-4aea-b062-4ed370573b8c, BO:f1b84e6a-7c8c-4bdb-916f-9cae0b31ba08 (both 2025)
+AGEING: to 31 March (about 6), sale 15 April. Médoc now also has a white. | same
+TASTE: red fruit, blackcurrant, coffee, spice, liquorice, chocolate, undergrowth | H:145/medoc, H:146/haut-medoc
+FOOD: red meat, game, poultry, cheese | H:145, H:146
+SERVE: 17 to 18 | H:145, H:146
+DRINK: 3 to 12 (Wine Society; Hachette 5 to 15) | WSB, H:145, H:146
+BODY ACID TANNIN: 5 4 4 | WF:cabernet-sauvignon
+LABEL: medoc, haut-medoc. Not: blanc
+STORY: none
+
+TYPE: 15 Margaux, Pauillac, Saint-Julien, Saint-Estèphe
+GRAPES: Cabernet Franc, Cabernet Sauvignon, Carmenère, Malbec, Merlot, Petit Verdot (Margaux also Castets, at most 10 % of a blend). | BO:e303df21-7cba-4e9b-9c6a-b1d80356019f, BO:6d2525a4-0869-49f7-97bf-4a489bee5499, BO:93ceee01-eb46-4a2b-a4e3-3f5a1eaf13be, BO:c17fe7fc-3afa-439b-9444-3f5d5fee5659 (Saint-Julien inside bulletin)
+AGEING: to 1 June (about 8), sale 1 September. No oak rule seen. | same
+TASTE: blackcurrant, cherry, violet, cedar/vanilla, spice, liquorice, coffee, leather | H:55/margaux, H:12/pauillac, H:30/saint-julien, H:19/saint-estephe
+FOOD: red meat, leg of lamb, game, mushroom fricassée | H:12, H:55
+SERVE: 17 to 18 | same four
+DRINK: 7 to 20 (Saint-Estèphe: 5 to 12 per Wine Society, 10 to 20 per Hachette) | WSB, H:12, H:19, H:30, H:55
+BODY ACID TANNIN: 5 4 4 | WF:cabernet-sauvignon
+LABEL: margaux, pauillac, saint-julien, saint-estephe. Not: pavillon blanc (white of Margaux), bordeaux superieur
+STORY: none
+
+TYPE: 16 Saint-Émilion and Pomerol
+GRAPES: Cabernet Franc, Cabernet Sauvignon, Carmenère, Malbec, Merlot; Petit Verdot (in Saint-Émilion an accessory, at most 10 %). Merlot usually leads. | BO:2208c553-2ecb-4616-8577-5b7408762f09, BO:0753aded-5225-43a5-a020-db1a0196e187 (Grand Cru), BO:458a787d-1989-4268-a537-d9dea8972ab7
+AGEING: Saint-Émilion to 31 March (about 6); Grand Cru to 1 February of the second year (about 16), sale 15 May; Pomerol to 1 November (about 13), sale 15 November. | same
+TASTE: redcurrant, wild strawberry, violet, truffle, vanilla, spice, cocoa, leather | H:129/saint-emilion, H:127/pomerol
+FOOD: red meat, lamb, game, dry cheese | H:127, H:129
+SERVE: 16 to 18 | H:127, H:129, H:50/saint-emilion-grand-cru
+DRINK: Saint-Émilion 2 to 6; Grand Cru 5 to 20; Pomerol 5 to 15 | H:129, H:50, WSB
+BODY ACID TANNIN: 4 3 4 | WF:merlot
+LABEL: saint-emilion, saint-emilion grand cru, pomerol. Not: lussac, montagne, puisseguin, saint-georges (satellites), lalande de pomerol
+STORY: none
+
+TYPE: 17 dry white Bordeaux
+GRAPES: Sémillon, Sauvignon Blanc and Gris, Muscadelle main; Colombard, Merlot Blanc, Ugni Blanc accessory, at most 30 % of the blend (Entre-Deux-Mers: no main grape over 80 %, at least two main grapes). | BO:da23107d-25a7-43c7-b809-a0d7b3031e5e, BO:00f0a856-9577-440e-aef1-9ff22d0b3383
+AGEING: Bordeaux blanc: none seen; Supérieur white to 31 December. | BO:c21441ef-7d2d-4a6d-9ac6-7c777d6b592e
+TASTE: lemon, grapefruit, mandarin, exotic fruit, flowers, toasted almond | H:115/bordeaux-blanc, H:136/entre-deux-mers
+FOOD: seafood, grilled fish, poultry, quiche | H:115, H:136
+SERVE: 7 to 12 (grape level; Hachette gives none) | WF:sauvignon-blanc
+DRINK: 2 to 5 | H:115
+BODY ACID TANNIN: 2 5 1 | WF:sauvignon-blanc
+LABEL: bordeaux + blanc or sauvignon or semillon; entre-deux-mers. Not: moelleux, liquoreux, rouge
+STORY: none
+
+TYPE: 18 Sauternes
+GRAPES: Sémillon, Sauvignon Blanc, Sauvignon Gris, Muscadelle; no minimum read. | BO:1d1c41fa-d838-4b2e-9d53-6392daff9d87 (2021)
+AGEING: to 15 June (about 8.5). | same
+TASTE: apricot, peach, quince, citrus, almond, honey, "roasted" botrytis note, sweet | H:18/sauternes
+FOOD: foie gras, roast chicken, roquefort, fruit dessert | H:18
+SERVE: 8 to 9 | H:18
+DRINK: 3 to 20 and more (Wine Society 3 to 40; Hachette 20 and more) | WSB, H:18
+BODY ACID TANNIN: 3 3 1 (grape level, ignores sweetness) | WF:semillon
+LABEL: sauternes, barsac. Not: sec, "y" d'yquem
+STORY: none
+
+TYPE: 19 Sancerre and Pouilly-Fumé (white)
+GRAPES: 100 % Sauvignon Blanc for white (red Sancerre is Pinot Noir). | BO:c5b06e73-5c8e-40fc-81cb-26d1b8a0135a, BO:e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d
+AGEING: Pouilly-Fumé on fine lees to 1 January (about 3), sale 15 January. Sancerre white: none. | same
+TASTE: citrus, grapefruit, mint, blackcurrant leaf/boxwood, acacia, gunflint | H:513/sancerre, H:509/pouilly-fume
+FOOD: goat cheese (Chavignol), seafood, fish in sauce, poultry | H:513, H:509
+SERVE: 12 | H:513, H:509
+DRINK: 1 to 5 | H:513, H:509
+BODY ACID TANNIN: 2 5 1 | WF:sauvignon-blanc
+LABEL: sancerre, pouilly-fume, blanc fume de pouilly. Not: rouge, rose, pouilly-fuisse, pouilly-sur-loire (Chasselas)
+STORY: none
+
+TYPE: 20 Vouvray and other Loire Chenin
+GRAPES: Vouvray: Chenin, Orbois at most 5 % of vines. Other Loire Chenin not checked. | BO:bf141eb3-e0b2-44aa-aea9-bfb05bdb761c (2023)
+AGEING: still to 15 January (about 3.5), sale 1 February; sparkling 12 months. | same
+TASTE: citrus, apple, peach, almond, acacia, honey, quince; dry to sweet | H:496/vouvray
+FOOD: roast chicken, pork belly with apple, salted nuts (grape level) | WF:chenin-blanc
+SERVE: 10 to 11 | H:496
+DRINK: dry 5; sweet 10 and more (upper figures only) | H:496
+BODY ACID TANNIN: 2 5 1 | WF:chenin-blanc
+LABEL: vouvray, montlouis, savennieres. Not: petillant/mousseux for the still entry
+STORY: Legend says Saint Martin brought grapes and a pruning method to Vouvray. | https://www.vinsdeloire.fr/en/loire-wines/vouvray/all-about-vouvray
+
+TYPE: 21 Chinon, Bourgueil, Saumur-Champigny (red)
+GRAPES: Cabernet Franc main; Cabernet Sauvignon at most 10 % (Chinon, Bourgueil); Saumur-Champigny also Pineau d'Aunis, accessories at most 15 %. | BO:f563b042-a8b8-4fc3-8ea2-2af7b2bcf4e1, BO:d9333665-1636-44f0-9cca-543837fcd848, BO:0e0411ee-1698-4400-9eda-5fc7e90883b0
+AGEING: Chinon to 14 December (about 2.5), sale 1 January. Others: none seen. | same
+TASTE: raspberry, cherry, blackcurrant, green pepper, liquorice, spice | H:490/bourgueil, H:491/chinon, H:483/saumur-champigny
+FOOD: charcuterie, white meat, lamb, goat cheese | H:490, H:491, H:483
+SERVE: 14 to 16 (Saumur-Champigny 12 to 14) | same
+DRINK: 5 to 10 | H:490, H:491 (Saumur-Champigny: 10, H:483)
+BODY ACID TANNIN: 3 5 4 | WF:cabernet-franc
+LABEL: chinon, bourgueil, saint-nicolas-de-bourgueil, saumur-champigny. Not: blanc, rose
+STORY: The abbey of Bourgueil, founded 990, gives the first written records of its vines. | https://www.vinsdeloire.fr/en/loire-wines/bourgueil/all-about-bourgueil
+
+TYPE: 22 Alsace Riesling
+GRAPES: 100 % of the named grape (the cahier's description says grape names are used because the wine comes exclusively from them). | BO:6fe90f2b-ac49-4fec-a13f-309ce19ef3e7 (2026)
+AGEING: none for normal wine; vendanges tardives and SGN to 1 June of the second year (about 20). | same
+TASTE: peach blossom, lime blossom, floral, mineral with age | H:93/alsace-riesling
+FOOD: seafood, fish terrine, trout, coq au riesling | H:93
+SERVE: 8 to 10 | H:93
+DRINK: 2 to 10 | H:93
+BODY ACID TANNIN: 1 5 1 | WF:riesling
+LABEL: alsace + riesling. Not: grand cru, vendanges tardives, selection de grains nobles, cremant
+STORY: none
+
+TYPE: 23 Alsace Gewurztraminer
+GRAPES: 100 % Gewurztraminer (as type 22). | BO:6fe90f2b
+AGEING: as type 22 | same
+TASTE: rose, lychee, tropical fruit, ginger, spice | H:95/alsace-gewurztraminer, WF:gewurztraminer
+FOOD: foie gras, munster, fruit tart, aperitif | H:95
+SERVE: 10 to 12 | H:95
+DRINK: 2 to 10 | H:95
+BODY ACID TANNIN: 3 1 1 | WF:gewurztraminer
+LABEL: alsace + gewurztraminer. Not: grand cru, vendanges tardives, grains nobles
+STORY: none
+
+TYPE: 24 Alsace Pinot Gris
+GRAPES: 100 % Pinot Gris (as type 22). | BO:6fe90f2b
+AGEING: as type 22 | same
+TASTE: smoke, undergrowth, mushroom, honey (Hachette, aged wine); pear, apple, peach | H:96/alsace-pinot-gris, WF:pinot-gris
+FOOD: asparagus, choucroute, goose or capon, munster | H:96
+SERVE: 10 to 14 | H:96
+DRINK: 3 to 10 | H:96
+BODY ACID TANNIN: 2 4 1 | WF:pinot-gris
+LABEL: alsace + pinot gris. Not: pinot grigio, pinot blanc, pinot noir, grand cru, vendanges tardives
+STORY: none
+
+TYPE: 25 Crémant de Loire, d'Alsace, de Limoux
+GRAPES: Loire: Chenin, Chardonnay, Orbois, Cabernet Franc and Sauvignon, Grolleau, Pineau d'Aunis, Pinot Noir (Cab. Sauvignon + Pineau d'Aunis at most 30 % of the blend). Alsace: Pinot Blanc, Auxerrois, Pinot Gris, Pinot Noir, Riesling, Chardonnay; rosé Pinot Noir only. Limoux: Chardonnay main (white blend: at least 30 %), Chenin at least 10 %, Mauzac + Pinot Noir at most 40 %. | BO:d4e2eeda-0f7e-4ca7-a67b-f23907079980, BO:66812bef-7786-448c-b312-f2d22e1c5a5b, BO:5fe43c36-3965-4cc4-ba5c-1d08597684ef
+AGEING: at least 9 months on the lees; sale 12 months after bottling. | same
+TASTE: white flowers, white and yellow fruit, citrus, brioche, toast | H:460/cremant-de-loire, H:457/cremant-d-alsace, H:27/cremant-de-limoux
+FOOD: aperitif, fish, white meat, fruit tart | same
+SERVE: 6 to 8 | same
+DRINK: Loire: drink young (H:460); Loire board: 2 to 3 years (https://www.vinsdeloire.fr/en/loire-wines/cremant-loire). Others: none read.
+BODY ACID TANNIN: 1 5 1 (sparkling, taken from Wine Folly's champagne page) | WF:champagne
+LABEL: cremant + loire, alsace or limoux. Not: bourgogne (already there), bordeaux, jura, die, blanquette, champagne
+STORY: none
+
+TYPE: 26 Côtes du Rhône Villages (red)
+GRAPES: Grenache, Syrah, Mourvèdre at least 66 % of the blend, at least two of them, Grenache obligatory. | BO:4d6e5152-08b2-47c6-adf7-4578a78bfe78 (2024)
+AGEING: D645-17 only | same
+TASTE: full, generous, deep colour, tannic on stony soils (cahier gives no fruit words; fruit words UVERIFISERT) | same
+FOOD: grilled red meat, lamb | H:324/cotes-du-rhone-villages
+SERVE: 14 to 16 | H:324
+DRINK: 2 to 8 | H:324
+BODY ACID TANNIN: 4 3 4 | WF:rhone-gsm-blend
+LABEL: cotes du rhone villages (also with a village name). Not: blanc, rose
+STORY: none
+
+TYPE: 27 Gigondas and Vacqueyras (red)
+GRAPES: Gigondas: Grenache at least 50 %; Syrah, Mourvèdre, Cinsaut complementary. Vacqueyras: mostly Grenache plus at least one of Syrah or Mourvèdre. | BO:570b68b6-48c2-415d-ab8c-e869e2ff1c54 (2024), BO:de83bacc-cb7a-47e0-8a4a-42dca6c1a17a (2020)
+AGEING: Gigondas: sale from 31 January (about 4). Vacqueyras red to 15 January, sale 31 January. | same
+TASTE: blackberry, blackcurrant, cherry, kirsch, pepper, garrigue, liquorice, leather | H:333/gigondas, H:28/vacqueyras
+FOOD: game, beef stew, grilled lamb, charcuterie | H:333, H:28
+SERVE: 14 to 16 | H:28, H:333 (15 to 16)
+DRINK: Vacqueyras 3 to 10; Gigondas 8 to 10 | H:28, H:333
+BODY ACID TANNIN: 4 3 4 | WF:rhone-gsm-blend
+LABEL: gigondas, vacqueyras. Not: blanc, rose
+STORY: none
+
+TYPE: 28 Crozes-Hermitage and Saint-Joseph (red)
+GRAPES: Syrah; white Marsanne/Roussanne allowed: vines at least 85 % Syrah (Crozes), 90 % (Saint-Joseph). | BO:7496da98-e980-4e30-8de0-2cc072fbb0fe, BO:20ed76a6-b4c3-43a1-8cfd-e8b40379c325
+AGEING: D645-17 only | same
+TASTE: red and black fruit, blackcurrant, pepper, violet/peony, smoke, liquorice | H:329/crozes-hermitage, H:328/saint-joseph
+FOOD: charcuterie, grilled red or white meat, spiced dishes, hare | H:329, H:328
+SERVE: 16 to 18 | H:329, H:328
+DRINK: Crozes 2 to 5 (Wine Society 2 to 10); Saint-Joseph 2 to 10 (Hachette 3 to 10) | H:329, H:328, WSR
+BODY ACID TANNIN: 5 3 4 | WF:syrah
+LABEL: crozes-hermitage, saint-joseph. Not: hermitage alone, blanc
+STORY: none
+
+TYPE: 29 Côte-Rôtie and Hermitage (red)
+GRAPES: Syrah. Côte-Rôtie: at least 80 % of vines, Viognier up to 20 %. Hermitage: at least 85 %, Marsanne/Roussanne up to 15 %. | BO:dceb7462-aee6-4db6-a6f7-a7d5cb91349e, BO:44a11782-ba80-4c0e-85ef-6acd35675371
+AGEING: D645-17 only | same
+TASTE: violet, red and black fruit, sweet spice, prune, undergrowth, leather | H:325/cote-rotie, H:330/hermitage
+FOOD: beef fillet, small game, lamb stew, spiced pigeon | H:325, H:330
+SERVE: 16 to 18 | H:325, H:330
+DRINK: Côte-Rôtie 5 to 15 (Hachette to 20); Hermitage 5 to 20 | H:325, H:330, WSR
+BODY ACID TANNIN: 5 3 4 | WF:syrah
+LABEL: cote-rotie, cote rotie, hermitage. Not: crozes, blanc
+STORY: Pliny the Elder and Martial praised the wines of this area 2000 years ago. | https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-cote-rotie
+
+TYPE: 30 rosé from Provence (Côtes de Provence)
+GRAPES: main Cinsaut, Grenache, Mourvèdre, Syrah, Tibouren; at least two varieties, main ones together at least 50 %; newer varieties at most 10 %. | BO:6546c7da-9efd-4feb-9dcf-cf665531a28d (2025)
+AGEING: no rule for plain rosé seen | same
+TASTE: dry, round, fresh, red fruit, fennel, thyme, citrus blossom (lime blossom, broom) | H:281/cotes-de-provence
+FOOD: charcuterie, tomato and mozzarella, bouillabaisse, soft or goat cheese | H:281
+SERVE: 10 to 12 | H:281
+DRINK: drink young (no years) | H:281
+BODY ACID TANNIN: UVERIFISERT (no source read for rosé)
+LABEL: cotes de provence, coteaux d'aix-en-provence, coteaux varois (the last two cahiers not read) + rose. Not: rouge, blanc
+STORY: none
+
+TYPE: 31 red Languedoc
+GRAPES: main Grenache, Lledoner Pelut, Mourvèdre, Syrah; at least two main grapes, main grapes the majority, none over 80 %. | BO:fd4f69dc-7f51-45a2-bfe1-e6210628c455 (2024)
+AGEING: none for plain Languedoc seen; named areas 15 May to 15 November of the following year. | same
+TASTE: raspberry, blackcurrant, pepper, spice, bay leaf, leather and dried fruit with age | H:270/languedoc
+FOOD: red meat, charcuterie, stuffed tomatoes, North African dishes | H:270
+SERVE: 15 to 17 | H:270
+DRINK: 2 to 4 (great years up to 8 to 10) | H:270
+BODY ACID TANNIN: 4 3 4 | WF:rhone-gsm-blend
+LABEL: languedoc, coteaux du languedoc. Not: pays d'oc, saint-chinian, faugeres, pic saint-loup, cremant, blanc, rose
+STORY: none
+
+TYPE: 32 Cahors
+GRAPES: Côt (Malbec) at least 70 % of vines and blend; Merlot and Tannat accessory. | BO:302391de-0e09-4b5c-95d4-ddadcaf4ebeb (bulletin with the 2011 cahier; linked from https://www.inao.gouv.fr/produit/cahors-8230)
+AGEING: to 1 March (about 5), sale from 15 March. | same
+TASTE: prune, blackberry, blackcurrant, violet, cinnamon, pepper, cocoa, truffle | H:291/cahors, https://www.inao.gouv.fr/produit/cahors-8230
+FOOD: confit de canard, cassoulet, game, roquefort | H:291
+SERVE: 17 to 18 | H:291
+DRINK: 4 to 8 (10 and more in great years) | H:291
+BODY ACID TANNIN: 5 2 3 (Wine Folly's Malbec is mostly Argentine; Cahors is likely firmer) | WF:malbec
+LABEL: cahors. Not: coteaux du quercy, cotes du lot
+STORY: INAO says traces of wine production here go back to the 7th century. | https://www.inao.gouv.fr/produit/cahors-8230
+
+MISSING PER TYPE
+1: nothing
+2: food of its own
+3: minimum Pinot Noir share
+4: taste and food are from the Burgundy board, not Hachette
+5: nothing
+6: nothing
+7: Vosne-Romanée and Nuits-Saint-Georges cahiers (grape share, ageing)
+8: Pommard and Beaune cahiers
+9: Chassagne cahier
+10: nothing major
+11: nothing
+12: cahiers for Fleurie, Moulin-à-Vent and the other crus
+13: nothing
+14: nothing
+15: nothing
+16: nothing
+17: serve temperature only at grape level
+18: nothing major; body figures ignore sweetness
+19: nothing
+20: cahiers for other Loire Chenin; drink "from"; food only at grape level
+21: nothing major
+22 to 24: nothing major
+25: drink years for Alsace and Limoux
+26: fruit words for taste
+27 to 29: nothing major
+30: body/acid/tannin; other two Provence cahiers
+31: nothing
+32: whether a cahier newer than 2011 exists (UVERIFISERT)
+1 to 32 generally: all 32 numbers are done. The cahiers are the versions I found on BO Agri, not confirmed to be the latest in force. Oak: the only oak rule I saw was for Côtes de Provence "Fréjus" reds (6 months); "no oak rule seen" rests on keyword searches of the texts. STORY lines are optional extras from trade bodies; a trade body is close to, but not strictly, the "public body" the brief asked for.
+
+
+======== france: THE CHECK ========
+
+**Result.** The grape shares and the legal dates behind AGEING mostly hold. The errors worth fixing are types 10, 9, 17 and 4, type 29's story, type 25's drink line, and label rules that mix up colours.
+
+H:x = https://www.hachette-vins.com/tout-sur-le-vin/appellations-vins/x (raw HTML, curl, today). BO:x = the author's downloaded text of https://info.agriculture.gouv.fr/boagri/document_administratif-x/telechargement (not downloaded again).
+
+**Problems**
+
+4 TASTE: WRONG - "Hachette nose text is the red" - H:22/bourgogne has a white paragraph too: white flowers, hawthorn, almond, hazelnut, butter, toast, honey (no flint). The Burgundy board words also hold.
+4 source URL: UNSUPPORTED - homepage only - use https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/bourgogne%2C2458%2C9253.html?&args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjI1Jnw%3D (flint, food and 11–13 are there).
+3/4 LABEL: WRONG - colour comes only from "blanc/chardonnay" - a white labelled just "Bourgogne ..." lands in type 3 (red). Uncovered villages whose region reads "Bourgogne" do too. Gate on the model's colour (`origin.Kind`, guide/guide.go).
+
+5 FOOD: minor - "oysters" is on H:168/petit-chablis; H:169/chablis says only seafood.
+
+8 LABEL: WRONG - `beaune` also catches Chorey-lès-Beaune and plain Côte de Beaune (and "à Beaune" if the model puts an address in wine/region). Forbid `chorey` and `cote`.
+8 source URL (STORY): UNSUPPORTED as written (homepage) - the Hugo quote holds at https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/pommard%2C2458%2C9253.html?&args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzcwJnw%3D . Name the Burgundy board.
+
+9 SERVE: WRONG - 12–14 - Chassagne white is 13–15 (H:233). Corrected: 12–15.
+9 DRINK: WRONG - "5 to 15" while listing Chassagne 3–12 - corrected: 3–15.
+9 LABEL: WRONG - "not rouge" - red Meursault, Puligny and Chassagne often lack "rouge". Require white colour.
+
+10 SERVE: WRONG - 11–13 for both - H:248 Pouilly-Fuissé is 12–14; Mâcon white 11–13.
+10 DRINK: UNSUPPORTED - Mâcon white 2–4 - H:245 gives only "Rouge : 3 à 5 ans". Corrected: no white figure.
+10 LABEL: WRONG - red Mâcon without "rouge" becomes white. Require white colour.
+
+13 LABEL: "claret" exclusion holds (a legal light-red mention, BO:da23107d).
+13 DRINK: UNSUPPORTED - Supérieur "2 to 5" - H:117 says 3–5; the Wine Society says 2–7 for Bordeaux and Supérieur together. Corrected: 3–5.
+
+15 TASTE: UNSUPPORTED - "cedar" - not in the appellation profile on the four Hachette pages (vanilla is, on some). Drop cedar.
+
+16 GRAPES: WRONG for Pomerol - Carmenère listed for both - BO:458a787d has no Carmenère. Say "Carmenère in Saint-Émilion only".
+16 DRINK: note - Pomerol "5 to 15" is the Wine Society's; H:127 says 7–20.
+
+17 LABEL: OUTDATED - `entre-deux-mers` = dry white - the cahier homologated 19 Sept 2025 reserves it for still red and dry white wines (BO:00f0a856). Require white colour for that word too. Also re-check the grape line: that text has separate red grapes.
+
+25 DRINK: WRONG - "Others: none read" - H:457/cremant-d-alsace and H:27/cremant-de-limoux both say "À boire jeune". All three: drink young.
+
+26–32 generally: the DRINK figures match the pages.
+
+28 TASTE: UNSUPPORTED - "violet" - the profiles say peony (Crozes); Saint-Joseph names neither. Corrected: peony.
+
+29 STORY: WRONG for Hermitage - "wines of this area" - the source says Martial, Pliny (and Plutarch) praised Côte-Rôtie, as "wines of Vienne". Print for Côte-Rôtie only and name Inter Rhône. https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-cote-rotie
+29 LABEL: UNSURE - `hermitage` also matches "Tain-l'Hermitage" (the single "l" is dropped), if the model puts the town in wine or region.
+
+19 TASTE: minor - "blackcurrant leaf" - H:513/509 say blackcurrant (cassis) or boxwood.
+19 LABEL: UNSURE - red Sancerre without "rouge" is caught. Require white colour.
+
+20 LABEL: WRONG - "not pétillant/mousseux" - "Vouvray Brut" or "méthode traditionnelle" carries neither. Forbid `brut` or use the colour/sparkling kind.
+
+21 STORY: minor - flat statement - source says "It appears that" the origins link to the abbey (990). Keep the hedge and name Vins de Loire.
+
+30 TASTE: WRONG - "citrus blossom (lime blossom, broom)" - H:281 says tilleul and genêt. Corrected: lime blossom, broom.
+30 LABEL: UNSURE - requires "rosé", which many labels may not print. Use colour.
+
+18 LABEL: minor - forbidding `y` does nothing: `words()` drops single letters (match/match.go).
+
+**The author's open items**
+- Ageing dates: checked and correct for 2 (as 1), 6, 7 (Gevrey, 15 June/30 June), 8 (Volnay), 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 (Chinon), 22–24, 25, 27, 32.
+- Cahors 2011: INAO's Cahors page still links that bulletin today, and the story ("7ème siècle") holds. https://www.inao.gouv.fr/produit/cahors-8230 . This does not prove no later amendment exists.
+- Vosne-Romanée, Nuits, Pommard, Beaune, Chassagne cahiers: still not read, not in the download folder. UNSURE for their grape shares and ageing. A search summary says a 2025 Vosne-Romanée text is on BO Agri; I did not open it.
+- Drinking years: they match the sources, but Hachette gives keeping potential, so the first number is not "ready from". Likely generous for ordinary bottles: 7 (Meursault-style long ranges apply in 9 too), 14, 15, 27 (Gigondas "8 to 10"), 32. That is my judgement, not a source.
+
+**OK (opened and holding)**
+1 OK: grapes, ageing, taste, food, serve, drink
+2 OK: taste, serve, drink
+3 OK: grapes, taste, food, serve, drink
+4 OK: grapes (Bourgogne cahier), drink
+5 OK: grapes (cahier list not re-grepped), taste, serve, drink, story
+6 OK: ageing, taste, food, serve, drink, story
+7 OK: ageing (Gevrey), taste, food, serve, drink, story
+8 OK: grapes and ageing (Volnay), taste, food, serve, drink
+9 OK: grapes (Meursault), ageing (Meursault), taste, story
+10 OK: grapes, ageing, taste
+11 OK: all but label (label holds too)
+12 OK: grapes, ageing, taste, food, serve, drink
+13 OK: grapes, ageing, taste, food, serve
+14 OK: grapes, ageing, taste, food, serve, drink
+15 OK: grapes, ageing, food, serve, drink
+16 OK: ageing, taste, food, serve
+17 OK: ageing, taste, food, drink
+18 OK: grapes, ageing, taste, food, serve, drink
+19 OK: grapes, ageing, food, serve, drink
+20 OK: grapes, ageing, taste, serve, drink, story
+21 OK: grapes, ageing (Chinon), taste, food, serve, drink
+22, 23, 24 OK: grapes, ageing, taste, food, serve, drink
+25 OK: grapes (Loire, Limoux blend, Alsace rosé), lees time, serve, taste (Loire page too)
+26 OK: grapes, cahier taste words, food, serve, drink
+27 OK: grapes, ageing, taste, food, serve, drink
+28 OK: grapes, food, serve, drink
+29 OK: grapes, taste, food, serve, drink
+30 OK: grapes, food, serve, drink
+31 OK: grapes, taste, food, serve, drink
+32 OK: grapes, ageing, taste, food, serve, drink, story
+
+**Not checked**
+- BODY ACID TANNIN for all 32: the meter values did not appear in the raw text I extracted from Wine Folly. All unverified.
+- The Loire board's "2 to 3 years" for Crémant (page returned HTTP 500).
+- Ginger (23) and pear/apple/peach (24) words are on Wine Folly; 20's food words are too.
+- Newer versions of other pre-2022 cahiers (Sancerre 2011, Saint-Julien 2011, Sauternes 2021, Vacqueyras 2020).
+
+The label findings come from reading `guide.For` and `match.words`; I did not run them against real labels.
+
+======== italy: AS GATHERED ========
+
+All 28 entries are done (33-55, 102, 103, 114, 116, 117). Grapes and ageing mostly come from the disciplinare PDFs. Taste, food, serving and body mostly come from winefolly.com. I read every cited page as raw text (curl or pdftotext), not as a summary.
+
+Conventions
+- BODY ACID TANNIN: converted from Wine Folly's words. Light 1, medium-light 2, medium 3, medium-full 4, full 5. For acid and tannin: low 1, medium-low 2, medium 3, medium-high 4, high 5. "-" means none or not found.
+- DRINK: mostly Wine Folly "CELLAR", which is a cellaring span. I put its lower figure as "to" and no "from".
+- Several disciplinare copies (aisitalia.it) are consolidated texts whose latest amendments are about 2014-2021. Newer changes may exist.
+
+URL keys
+- AIS = https://aisitalia.it/Disciplinari/
+- WF = https://winefolly.com/
+- ABR = https://aisitalia.it/Disciplinari/Abruzzo/DOC/Montepulciano%20d'Abruzzo.pdf
+
+TYPE: 33 Barbaresco
+GRAPES: Nebbiolo 100%. | AIS Piemonte/DOCG/Barbaresco.pdf
+AGEING: 26 months, 9 on wood. Riserva 50 months, 9 on wood. Counted from 1 November of the vintage year. | same
+TASTE: cherry, rose, leather, anise, dry, high tannins | WF grapes/nebbiolo/
+FOOD: truffle risotto, butternut ravioli, rich cheese or cream dishes | WF grapes/nebbiolo/
+SERVE: 12-15 | WF grapes/nebbiolo/
+DRINK: to 10 (page says 10+, for Nebbiolo in general) | WF grapes/nebbiolo/
+BODY ACID TANNIN: 4 4 5 | WF grapes/nebbiolo/
+LABEL: barbaresco. Not: barolo, langhe
+STORY: Recognised in 1966, at the same time as Barolo, as one of Italy's first denominations. | AIS Piemonte/DOCG/Barbaresco.pdf
+
+TYPE: 34 Dolcetto (rules for Dolcetto d'Alba)
+GRAPES: Dolcetto 100%. | AIS Piemonte/DOC/Dolcetto%20d'Alba.pdf
+AGEING: no rule for the basic wine. Superiore 12 months, no wood demanded. | same
+TASTE: plum, blackberry, cocoa, black pepper, violet, dry, slight almond bitterness | WF grapes/dolcetto/ and the disciplinare
+FOOD: dark meats, roasted tomato, aubergine, garlicky vegetable dishes | WF grapes/dolcetto/
+SERVE: 15-20 | WF grapes/dolcetto/
+DRINK: to 3 (3-5) | WF grapes/dolcetto/
+BODY ACID TANNIN: 4 2 1 | WF grapes/dolcetto/
+LABEL: dolcetto. Not: barbera, nebbiolo
+
+TYPE: 35 Barbera d'Alba
+GRAPES: Barbera at least 85%, Nebbiolo up to 15%. | AIS Piemonte/DOC/Barbera%20d'Alba.pdf
+AGEING: no rule for the basic wine. Superiore 12 months, 4 on wood. | same
+TASTE: tart cherry, liquorice, blackberry, dried herbs, black pepper, high acidity | WF grapes/barbera/
+FOOD: medium-weight dishes, flavoured with sage, cinnamon or white pepper (the page names no dishes) | WF grapes/barbera/
+SERVE: 15-20 | WF grapes/barbera/
+DRINK: to 5 (5-10) | WF grapes/barbera/
+BODY ACID TANNIN: 4 5 1 | WF grapes/barbera/
+LABEL: barbera, alba. Not: asti, nizza
+
+TYPE: 36 Gavi
+GRAPES: Cortese 100%. | AIS Piemonte/DOCG/Gavi%20o%20Cortese%20di%20Gavi.pdf
+AGEING: no rule for the basic wine. Riserva 1 year, 6 months of it in bottle. | same
+TASTE: lemon, apple, honeydew melon, sea shell, almond, dry | WF grapes/cortese/
+FOOD: pesto pasta, seafood with basil and lemon (only two named) | WF grapes/cortese/
+SERVE: 7-12 | WF grapes/cortese/
+DRINK: to 3 (3-5) | WF grapes/cortese/
+BODY ACID TANNIN: 1 4 - | WF grapes/cortese/
+LABEL: gavi (also "cortese di gavi")
+STORY: A lease of vineyards dated 972, kept in the state archive in Genoa, shows wine growing at Gavi. | AIS Gavi pdf
+
+TYPE: 37 Moscato d'Asti and Asti
+GRAPES: Moscato bianco at least 97%. | AIS Piemonte/DOCG/Asti.pdf
+AGEING: no rule found for the ordinary types (only a late-harvest subtype demands 2 years). | same
+TASTE: orange blossom, peach, lemon, pear, honeysuckle, sweet, lightly sparkling | WF deep-dive/the-magic-of-moscato-dasti/ and WF grapes/muscat-blanc/
+FOOD: almond cake, fresh fruit, cheese with quince | WF, same two pages
+SERVE: 3-10 (Moscato d'Asti article, 38-50 F). The grape page says 7-12 | WF deep-dive/the-magic-of-moscato-dasti/
+DRINK: to 1 (drink the latest vintage) | same
+BODY ACID TANNIN: 1 4 - | WF grapes/muscat-blanc/
+LABEL: asti or "moscato d asti"
+
+TYPE: 38 Chianti
+GRAPES: Sangiovese 70-100% (Colli Senesi 75%). White grapes up to 10%, Cabernet up to 15%. | https://www.consorziovinochianti.it/wp-content/uploads/2025/04/Disciplinare-Chianti-aprile-2025_corretto-apr-2025.pdf
+AGEING: no set time; sold from 1 March after the vintage (Superiore from 1 September). Riserva 2 years; wood only in some sub-zones (6 or 8 months). | same
+TASTE: cherry, plum, tomato leaf, leather, dry, firm tannins | WF wines/chianti/
+FOOD: spaghetti with meatballs, vegetable lasagne, tomato sauces | WF wines/chianti/
+SERVE: 15-20 | WF wines/chianti/
+DRINK: to 5 (5-10) | WF wines/chianti/
+BODY ACID TANNIN: 4 4 5 | WF wines/chianti/
+LABEL: chianti. Not: classico
+
+TYPE: 39 Chianti Classico
+GRAPES: Sangiovese at least 80% (Gran Selezione 90%). | https://www.chianticlassico.com/wp-content/uploads/2024/01/DOCG_Chianti_Classico_disciplinare_consolidato_con_modifiche_DM_22_giugno_2023.pdf
+AGEING: sold from 1 October after the vintage. Riserva 24 months, 3 in bottle. Gran Selezione 30 months, 3 in bottle. | same
+TASTE: cherry, flowers, tomato, fresh, savoury, light to firm tannin | disciplinare and WF grapes/sangiovese/
+FOOD: steak with black pepper, tomato dishes, herb dishes | WF deep-dive/guide-to-sangiovese-wine/
+SERVE: 15-20 | WF grapes/sangiovese/
+DRINK: to 5 (5-10, stated for Chianti) | WF wines/chianti/
+BODY ACID TANNIN: 4 4 4 (Sangiovese) | WF grapes/sangiovese/
+LABEL: chianti, classico
+STORY: In 1716 Grand Duke Cosimo III of Tuscany fixed the boundaries of the Chianti area by decree; the ministry text calls it the first wine zone defined by law. | Chianti Classico disciplinare
+
+TYPE: 40 Brunello di Montalcino
+GRAPES: Sangiovese 100%. | AIS Toscana/DOCG/Brunello%20di%20Montalcino.pdf
+AGEING: 24 months on oak and 4 months in bottle; sold from 1 January of the 5th year after the vintage year. Riserva: 6 months in bottle, one year later. | same
+TASTE: cherry, plum, leather, dried herbs, forest floor, vanilla | WF wines/brunello-di-montalcino/ and the disciplinare
+FOOD: red meat, game, mushrooms and truffle, aged cheese | AIS Brunello pdf
+SERVE: 18-20 | https://www.consorziobrunellodimontalcino.it/en/583/vini (Wine Folly says 15-20)
+DRINK: to 10 (disciplinare: keeps at least 10, up to 30) | AIS Brunello pdf
+BODY ACID TANNIN: 4 4 5 | WF wines/brunello-di-montalcino/
+LABEL: brunello, montalcino. Not: rosso
+STORY: Clemente Santi is regarded as the forerunner; his wine of the 1865 vintage won a silver medal in 1869. | AIS Brunello pdf
+
+TYPE: 41 Rosso di Montalcino
+GRAPES: Sangiovese 100% (article 2 names Sangiovese only). | https://www.consorziobrunellodimontalcino.it/files/Disciplinari/disciplinare-rdm-20.pdf
+AGEING: no set time; sold from 1 September of the year after the vintage. | same
+TASTE: cherry, intense, dry, warm, pleasantly tannic | same, and WF grapes/sangiovese/ for cherry
+FOOD: pasta with rich sauces, cured meats, cheese, lighter meat dishes | disciplinare
+SERVE: 16-18 | disciplinare
+BODY ACID TANNIN: 4 4 4 (Sangiovese) | WF grapes/sangiovese/
+LABEL: rosso, montalcino. Not: brunello
+
+TYPE: 42 Vino Nobile di Montepulciano
+GRAPES: Sangiovese (Prugnolo gentile) at least 70% (the "Pieve" type 85%). | https://www.consorziovinonobile.it/wp-content/uploads/2025/04/G.U.-n-29-del-05.02.2025_Decreto-di-mod.-ordinaria-Vino-Nobile-di-Montepulciano.pdf
+AGEING: 2 years from 1 January after the vintage: 24 months on wood, or 18 on wood, or 12 on wood plus 6 in bottle (rest elsewhere). Riserva 3 years, 6 months in bottle. Pieve 3 years. | same
+TASTE: sour cherry, violet, spice, fruit, dry, persistent | AIS Toscana/DOCG/Vino%20Nobile%20di%20Montepulciano.pdf
+FOOD: tomato dishes, grilled food, steak (Sangiovese in general) | WF grapes/sangiovese/
+SERVE: 15-20 (Sangiovese in general) | WF grapes/sangiovese/
+BODY ACID TANNIN: 4 4 4 (Sangiovese) | WF grapes/sangiovese/
+LABEL: nobile, montepulciano. Not: abruzzo
+STORY: The physician and poet Francesco Redi praised the wine in "Bacco in Toscana" (1685) as the king of all wines. | AIS Vino Nobile pdf
+
+TYPE: 43 Bolgheri and "Super Tuscans"
+GRAPES: Bolgheri rosso: Cabernet Sauvignon, Merlot, Cabernet Franc each 0-100%, Syrah and Sangiovese up to 50%, other red up to 30%. No legal rule for "Super Tuscan". | AIS Toscana/DOC/Bolgheri.pdf
+AGEING: Rosso sold from 1 September after the vintage. Superiore 2 years, at least 1 on oak. | same
+TASTE: ripe dark fruit, Mediterranean scrub, balsamic, round, supple, firm structure | https://www.bolgheridoc.com/en/wines/
+FOOD: grilled meats, peppery sauces, strongly flavoured dishes (Cabernet page) | WF grapes/cabernet-sauvignon/
+SERVE: 15-20 | WF grapes/cabernet-sauvignon/
+DRINK: to 10 (10+, Cabernet in general) | WF grapes/cabernet-sauvignon/
+BODY ACID TANNIN: 4 4 4 (my blend of the Cabernet page 5 4 4 and the Merlot page 4 3 4) | WF grapes/cabernet-sauvignon/ and grapes/merlot/
+LABEL: bolgheri. Not: vermentino, bianco. Super Tuscans are usually labelled "toscana" (see 117). Sassicaia is its own denomination (bolgheri sassicaia)
+
+TYPE: 44 Valpolicella
+GRAPES: Corvina and/or Corvinone 45-95%, Rondinella 5-30%. | AIS Veneto/DOC/Valpolicella.pdf
+AGEING: no rule for the basic wine. Superiore at least 1 year from 1 January after the vintage. | same
+TASTE: tart cherry, cinnamon, chocolate, green pepper, almond, fresh | WF wines/valpolicella/
+FOOD: burgers, roast chicken, pizza, pasta with tomato sauce | WF wines/valpolicella/ and grapes/corvina/
+SERVE: 12-15 | WF wines/valpolicella/
+DRINK: to 5 (Corvina page 5-10; the Valpolicella page says 10+, which I doubt for the basic wine) | WF grapes/corvina/
+BODY ACID TANNIN: 3 5 1 | WF wines/valpolicella/
+LABEL: valpolicella. Not: ripasso, amarone, recioto
+
+TYPE: 45 Valpolicella Ripasso
+GRAPES: as Valpolicella: Corvina/Corvinone 45-95%, Rondinella 5-30%. The wine is refermented on Amarone skins. | AIS Veneto/DOC/Valpolicella%20Ripasso.pdf
+AGEING: sold from 1 January of the second year after the vintage; no wood rule found. | same
+TASTE: fruit, vanilla, dry, soft, velvety, round, lower acidity than Valpolicella | same
+FOOD: winter pasta dishes, braised meat, salumi, medium-aged cheese | same, and WF wines/valpolicella/
+LABEL: ripasso. Not: amarone
+STORY: A wine of this kind was praised at the Vienna World Exhibition in 1873, according to the ministry text. | AIS Ripasso pdf
+
+TYPE: 46 Amarone
+GRAPES: Corvina/Corvinone 45-95%, Rondinella 5-30%; grapes are dried before pressing. | AIS Veneto/DOCG/Amarone%20della%20Valpolicella.pdf
+AGEING: 2 years from 1 January after the vintage. Riserva 4 years from 1 November of the vintage year. | same
+TASTE: dried fruit, tobacco, spice, full, warm, soft, dry | same
+FOOD: meat dishes, game, aged cheese | same
+SERVE: 12-15 (Corvina page; says slightly cooler than room temperature) | WF grapes/corvina/
+DRINK: to 20 (can exceed 20 years) | AIS Amarone pdf
+BODY ACID TANNIN: 5 - 5 (body from the disciplinare, tannin from the Corvina page) | AIS Amarone pdf and WF grapes/corvina/
+LABEL: amarone
+STORY: The first Amarone was sold in bottle in 1953. | AIS Amarone pdf
+
+TYPE: 47 Soave
+GRAPES: Garganega at least 70%; Trebbiano di Soave and Chardonnay up to 30%. | AIS Veneto/DOC/Soave.pdf
+AGEING: no set time; sold from 1 December of the vintage year (Classico from 1 February after). Superiore UVERIFISERT (separate DOCG, not opened). | same
+TASTE: peach, honeydew, citrus, marjoram, saline, almond, white flowers | WF grapes/garganega/ and the disciplinare
+FOOD: clams with gnocchi, scallops, risotto, fish with herbs | WF deep-dive/how-to-find-great-soave-wine/ and grapes/garganega/
+SERVE: 7-12 | WF grapes/garganega/
+DRINK: to 5 (5-10) | WF grapes/garganega/
+BODY ACID TANNIN: 2 4 - | WF grapes/garganega/
+LABEL: soave. Not: recioto
+
+TYPE: 48 Prosecco
+GRAPES: Glera at least 85%; up to 15% of Verdiso, Bianchetta, Perera, Glera lunga, Chardonnay or Pinot grapes. | AIS Veneto/DOC/Prosecco.pdf
+AGEING: no rule found | same
+TASTE: green apple, honeydew, pear, creamy, fresh | WF wines/prosecco/
+FOOD: antipasto, cured meats, almonds, sushi | WF wines/prosecco/
+SERVE: 3-7 | WF wines/prosecco/
+DRINK: to 1 (1-3) | WF wines/prosecco/
+BODY ACID TANNIN: 1 4 - | WF wines/prosecco/
+LABEL: prosecco
+STORY: The name is recorded in 1754 in a printed text about the wine of Monte Berico. | AIS Prosecco pdf
+
+TYPE: 49 Pinot Grigio (rules for DOC delle Venezie only)
+GRAPES: Pinot grigio at least 85%. Other places have their own rules. | AIS Trentino/Delle%20Venezie.pdf
+AGEING: no rule found
+TASTE: white peach, lemon zest, melon, green almond, fresh, dry | WF grapes/pinot-gris/
+FOOD: seafood, salads, mild cheese, oily fish | WF grapes/pinot-gris/
+SERVE: 7-12 | WF grapes/pinot-gris/
+DRINK: to 3 (3-5) | WF grapes/pinot-gris/
+BODY ACID TANNIN: 2 4 - | WF grapes/pinot-gris/
+LABEL: pinot, grigio. Not: gris (that points to Alsace style)
+Note: overlaps 112.
+
+TYPE: 50 Franciacorta
+GRAPES: Chardonnay and/or Pinot nero; Pinot bianco up to 50%, Erbamat up to 10%. Rosé: at least 35% Pinot nero. Satèn: at least 50% Chardonnay. | AIS Lombardia/DOCG/Franciacorta.pdf
+AGEING: on the lees 18 months; Rosé and Satèn 24; millesimato 30; Riserva 60. | same
+TASTE: lemon, peach, white cherry, almond, toast | WF wines/franciacorta/
+FOOD: brie, dried fruit, roasted salted nuts | WF wines/franciacorta/
+SERVE: 3-7 | WF wines/franciacorta/
+DRINK: to 5 (5-10) | WF wines/franciacorta/
+BODY ACID TANNIN: 1 5 - | WF wines/franciacorta/
+LABEL: franciacorta. Not: curtefranca
+STORY: The name Franzacurta first appears in a Brescia statute of 1277. | AIS Franciacorta pdf
+
+TYPE: 51 Montepulciano d'Abruzzo
+GRAPES: Montepulciano at least 85%. | https://www.vinidabruzzo.it/wp-content/uploads/2024/04/MONTEPULCIANO-DABRUZZO-DOC.pdf
+AGEING: basic wine sold from 1 February after the vintage. In named sub-zones: Superiore 18 months and Riserva 24, at least 9 on wood. | same and ABR
+TASTE: red plum, blackberry, thyme, baking spice, medium-firm tannin | WF grapes/montepulciano/
+FOOD: sausages, beef brisket, aged cheese, roasted winter vegetables | WF grapes/montepulciano/ and deep-dive/montepulciano-wine-guide/
+SERVE: 15-20 | WF grapes/montepulciano/
+DRINK: to 2 (ABR: the basic DOC wine is for drinking young, 1-2 years; Wine Folly says 10+) | ABR
+BODY ACID TANNIN: 4 4 4 | WF grapes/montepulciano/
+LABEL: montepulciano, abruzzo. Not: nobile, cerasuolo
+
+TYPE: 52 Primitivo (rules for Primitivo di Manduria)
+GRAPES: Primitivo at least 85%. Same grape as Zinfandel. | AIS Puglia/DOC/Primitivo%20di%20Manduria.pdf
+AGEING: basic sold after 31 March after the vintage. Riserva 24 months, at least 9 on wood. | same
+TASTE: blackberry, strawberry, peach jam, cinnamon, tobacco (Zinfandel page) | WF grapes/zinfandel/
+FOOD: barbecued ribs, roast lamb, pork chops, burgers | WF grapes/zinfandel/
+SERVE: 15-20 | WF grapes/zinfandel/
+DRINK: to 5 (5-10) | WF grapes/zinfandel/
+BODY ACID TANNIN: 4 2 4 | WF grapes/zinfandel/
+LABEL: primitivo
+
+TYPE: 53 red wine of dried grapes, "appassimento"
+GRAPES: broad type, no rules. Often Corvina in Veneto. | WF grapes/corvina/
+TASTE: cherry, plum, spice, chocolate, concentrated (Corvina page, dried grapes) | WF grapes/corvina/
+FOOD: T-bone steak, lamb stew, grilled porcini (stated for Amarone) | WF grapes/corvina/
+LABEL: appassimento. Not: amarone, ripasso
+
+TYPE: 54 Etna Rosso
+GRAPES: Nerello Mascalese at least 80%, Nerello Cappuccio up to 20%, up to 10% other (the text says white grapes) | AIS Sicilia/DOC/Etna.pdf
+AGEING: no rule for the basic wine. Riserva 4 years, at least 12 months on wood. | same
+TASTE: dried cherry, orange zest, thyme, allspice, mineral, fresh | WF grapes/nerello-mascalese/
+FOOD: poultry, pork with roasted tomato or red pepper, herb dishes | WF grapes/nerello-mascalese/
+SERVE: 12-15 (grape page). An article says about 17 | WF grapes/nerello-mascalese/ and deep-dive/amazing-red-nerello-mascalese/
+DRINK: to 10 (10+; article: improves over 5-15) | same two pages
+BODY ACID TANNIN: 2 4 3 | WF grapes/nerello-mascalese/
+LABEL: etna, rosso. Not: bianco, rosato, spumante
+
+TYPE: 55 Nero d'Avola (rules for DOC Sicilia)
+GRAPES: Nero d'Avola at least 85% when named. | AIS Sicilia/DOC/Sicilia.pdf
+AGEING: no rule for the basic wine. Riserva at least 2 years from 1 November of the vintage year. | same
+TASTE: black cherry, black plum, liquorice, tobacco, chilli | WF grapes/nero-davola/
+FOOD: braised meat, oxtail soup, beef stew | WF grapes/nero-davola/
+SERVE: 15-20 | WF grapes/nero-davola/
+DRINK: to 10 (10+) | WF grapes/nero-davola/
+BODY ACID TANNIN: 4 3 4 | WF grapes/nero-davola/
+LABEL: nero, avola. Not: frappato
+
+TYPE: 102 Barbera from Piemonte
+GRAPES: Piemonte Barbera: Barbera at least 85%. | AIS Piemonte/DOC/Piemonte.pdf
+AGEING: no rule listed for the dry wine | same
+TASTE: tart cherry, liquorice, blackberry, dried herbs, black pepper | WF grapes/barbera/
+FOOD: medium-weight dishes with sage, cinnamon or white pepper | WF grapes/barbera/
+SERVE: 15-20 | WF grapes/barbera/
+DRINK: to 5 (5-10). The comment in entries.go cites Decanter at 2-3 for simple Barbera; if that holds, use 2 | WF grapes/barbera/
+BODY ACID TANNIN: 4 5 1 | WF grapes/barbera/
+LABEL: barbera (piemonte optional). Not: alba, asti, nizza, langhe
+
+TYPE: 103 Langhe Rosso
+GRAPES: one or more non-aromatic red grapes allowed in Piemonte; no minimum. | https://aisitalia.it/Disciplinari/Piemonte/DOC/Langhe.pdf
+AGEING: no rule found for the dry red | same
+TASTE: vinous, intense, dry, good body, ruby to garnet (the rules give no fruit words) | same
+BODY ACID TANNIN: none, depends on the grapes
+LABEL: langhe, rosso. Not: nebbiolo, barbera, dolcetto, freisa
+
+TYPE: 114 red from Veneto (Veneto Rosso, Corvina)
+GRAPES: broad type; typically Corvina. | WF grapes/corvina/
+TASTE: tart cherry, plum, herbs, pepper, almond | WF grapes/corvina/
+FOOD: pizza, antipasti, bruschetta, pasta with red sauce | WF grapes/corvina/
+SERVE: 12-15 | WF grapes/corvina/
+DRINK: to 5 (5-10) | WF grapes/corvina/
+BODY ACID TANNIN: 3 4 1 | WF grapes/corvina/
+LABEL: veneto or corvina. Not: valpolicella, ripasso, amarone
+
+TYPE: 116 red from Puglia (Negroamaro, Salice Salentino)
+GRAPES: Salice Salentino rosso: Negroamaro at least 75% (named "Negroamaro" 90%). | AIS Puglia/DOC/Salice%20Salentino.pdf
+AGEING: no rule for the basic red. Riserva 24 months, at least 6 on wood. | same
+TASTE: black cherry, black plum, blackberry, prune, dried thyme | WF grapes/negroamaro/
+FOOD: barbecue chicken pizza, pulled pork, meatballs, pizza | WF grapes/negroamaro/ and WF tips/italian-value-wine-secret-puglia-wine/
+SERVE: 15-20 | WF grapes/negroamaro/
+DRINK: to 5 (5-10) | WF grapes/negroamaro/
+BODY ACID TANNIN: 4 3 4 | WF grapes/negroamaro/
+LABEL: negroamaro or "salice salentino" or salento. Not: primitivo
+
+TYPE: 117 red from Toscana, IGT
+GRAPES: broad type. Grapes authorised in Toscana; often Sangiovese, also Cabernet, Merlot, Syrah. Minimum shares UVERIFISERT. | https://www.gob.mx/cms/uploads/attachment/file/245687/IT_Toscana__Toscano.pdf and WF tips/super-tuscan-wines/
+AGEING: UVERIFISERT
+TASTE: cherry, plum, herbs, savoury; varies widely with the grapes | WF tips/super-tuscan-wines/ and grapes/sangiovese/
+FOOD: steak, tomato dishes, grilled food (Sangiovese) | WF grapes/sangiovese/
+SERVE: 15-20 (Sangiovese) | WF grapes/sangiovese/
+BODY ACID TANNIN: 4 4 4 (Sangiovese) | WF grapes/sangiovese/
+LABEL: toscana or toscano. Not: chianti, brunello, montalcino, nobile, bolgheri
+
+Missing per type
+33: nothing
+34: story
+35: story; named dishes
+36: story found; only two dishes
+37: story
+38: story (use the 1716 one only for Classico)
+39: nothing
+40: nothing
+41: drink, story; Art. 2 percentage read from a two-column PDF
+42: drink, story found; food and serving are for Sangiovese
+43: story; Super Tuscan has no rules
+44: story
+45: serve, drink, body/acid/tannin
+46: acid
+47: story; Superiore ageing
+48: story found
+49: ageing, story; rules cover only delle Venezie
+50: nothing
+51: story
+52: story
+53: ageing, serve, drink, body/acid/tannin
+54: story
+55: story
+102: story
+103: food, serve, drink, body/acid/tannin, fruit words
+114: ageing, story
+116: story
+117: grape minimum, ageing, drink, story; the gob.mx file is a registration summary, not the disciplinare
+
+Skipped or not checked: I did not check MASAF for versions newer than the copies cited. LABEL lines are my own judgement, not sourced.
+
+======== italy: THE CHECK ========
+
+**Result.** No grape share, DOC/DOCG ageing month or story year was wrong in what I checked, with one exception: the sub-zone ageing for Montepulciano d'Abruzzo (51). The serious problems are LABEL rules that catch the wrong wine (37, 41, 114, 116, 117). I read sources as raw text (curl, then pdftotext or tag stripping), mostly as targeted excerpts. LABEL findings are my own reasoning from real label wording.
+
+AIS = https://aisitalia.it/Disciplinari/ ; WF = https://winefolly.com/
+
+**Fix before printing**
+37 LABEL: WRONG - "asti" or "moscato d asti" - "asti" also matches Barbera, Dolcetto, Grignolino and Freisa d'Asti, which would be shown as sweet white - own check - forbid barbera, dolcetto, grignolino, freisa, ruche, nebbiolo, nizza, rosso.
+114 LABEL: WRONG - veneto or corvina - "veneto" also matches Pinot Grigio, bianco, rosato and Prosecco labelled Veneto - own check - require "veneto, rosso" or "corvina"; forbid bianco, rosato.
+116 LABEL: WRONG - negroamaro / salice salentino / salento - also matches white and rosé Salento and Salice Salentino (the rules include Chardonnay, Pinot bianco, rosato) - AIS Puglia/DOC/Salice%20Salentino.pdf - forbid bianco, rosato, rose, chardonnay, fiano, pinot.
+117 LABEL: WRONG - toscana or toscano - IGT Toscana includes white and rosé (summary says "White wine, rosé and red") - gob.mx file - require rosso, or forbid bianco, rosato, rose, vermentino, chardonnay.
+41 LABEL: WRONG - rosso, montalcino - a "Toscana Rosso" from a producer with a Montalcino address matches, and 117 rejects it - own check - also forbid toscana, igt.
+51 AGEING: WRONG - "named sub-zones: Superiore 18 months, Riserva 24, at least 9 on wood" - it varies by sub-zone. Casauria and Terre dei Vestini: 18/9, riserva 24/9. San Martino: 12/6, riserva 24/12. Terre di Chieti and Colline Pescaresi: 24, 6 on wood. Alto Tirino: 12, riserva 30 - AIS Abruzzo/DOC/Montepulciano%20d'Abruzzo.pdf - "Sub-zones have their own rules; Riserva at least 24 months." The basic wine (from 1 February) holds. A 2023 amendment is listed on the vinidabruzzo sheet, so the sub-zone text may be OUTDATED (UNSURE).
+
+**Other findings**
+34 LABEL: UNSURE - rules are for Dolcetto d'Alba, but every Dolcetto matches (Ovada, Asti) - say so, or require alba.
+37 FOOD: UNSUPPORTED - "fresh fruit, cheese with quince" - the grape page gives fresh fruit for drier styles (almond cake is for Moscato d'Asti); quince is a sommelier's quote about one producer's wine - WF grapes/muscat-blanc/, deep-dive/the-magic-of-moscato-dasti/ - "almond cake".
+43 TASTE: UNSURE - the aromas on the page describe single-grape Bolgheri reds, not the Rosso blend - https://www.bolgheridoc.com/en/wines/
+43 BODY/DRINK: UNSUPPORTED - 4 4 4 is the gatherer's own average; "10" is the general Cabernet figure, printed for Bolgheri Rosso. The Merlot page says many age 3-7 years - WF grapes/merlot/ - drop DRINK.
+43 LABEL: WRONG - rosato is not forbidden - add rosato, rose.
+45/46 LABEL: UNSURE - a Ripasso label mentioning Amarone skins fails 45 and matches 46 - let "ripasso" win over "amarone".
+46 SERVE: UNSURE - 12-15 is the Corvina page's general box; its text says Amarone is served "slightly cooler than room temperature" - WF grapes/corvina/ - use that wording or no figure.
+48 STORY: UNSURE - "recorded in 1754" holds, but the same text says the first documents are from the late 1600s - AIS Veneto/DOC/Prosecco.pdf - do not present 1754 as the first.
+48 LABEL: UNSUPPORTED - Prosecco rosé matches - forbid rose, rosato. A Valdobbiadene Superiore label without "Prosecco" may be missed (UNSURE).
+49 LABEL: WRONG - rosato and ramato Pinot Grigio match - AIS Trentino/Delle%20Venezie.pdf - forbid rosato, rose, ramato, blush.
+52 LABEL: UNSUPPORTED - rosé Primitivo matches - forbid rosato, rose.
+53 FOOD: UNSURE - T-bone, lamb stew and porcini are Amarone pairings, printed for any cheap appassimento, including Puglian.
+55 DRINK: UNSURE - "10+" is a generic grape figure, high for everyday Sicilia Nero d'Avola - WF grapes/nero-davola/ - consider dropping. Rosato also matches LABEL.
+102 DRINK: UNSURE - "5-10" is generic Barbera; I did not open the Decanter source behind "2-3".
+STORIES 39, 40, 42, 45, 46, 50: all come from the disciplinari, which carry the producers' own promotional history. Attribute to "the production rules", not to a neutral ministry text (39: the claim is about Chianti Classico's own zone).
+
+**Holds**
+33 OK: grapes, ageing, taste, food, serve, body, story
+34 OK: grapes, ageing, taste, food, serve, drink, body
+35 OK: grapes, ageing, taste, food, serve, body
+36 OK: grapes, ageing, taste, food, serve, drink, body, story
+37 OK: grapes, serve, drink, body
+38 OK: grapes, ageing, taste, food, serve, drink, body
+39 OK: grapes, ageing, taste, food, serve, story
+40 OK: grapes, ageing, taste, food, serve, drink, body, story
+41 OK: grapes, ageing, taste, food, serve
+42 OK: grapes, ageing, taste, food, serve, story
+43 OK: grapes, ageing, food, serve
+44 OK: grapes, ageing, taste, food, serve, body
+45 OK: grapes, ageing, taste, food, story
+46 OK: grapes, ageing, taste, food, drink, story
+47 OK: grapes, ageing, taste, food, serve, body
+48 OK: grapes, taste, food, serve, drink, body
+49 OK: grapes, taste, food, serve, drink, body
+50 OK: grapes, ageing, taste, food, serve, body, story
+51 OK: grapes, taste, food, serve, drink, body
+52 OK: grapes, ageing, taste, food, serve, body
+53 OK: taste
+54 OK: grapes, ageing, taste, food, serve, drink, body
+55 OK: grapes, ageing, taste, food, serve, body
+102 OK: grapes, taste, food, serve, body
+103 OK: grapes, taste
+114 OK: taste, food, serve, body
+116 OK: grapes, ageing, taste, food, serve, body
+117 OK: taste, food, serve (grape shares remain unverified)
+
+**Not checked**
+- Newer versions on MASAF for the AIS copies.
+- The IGT Toscana disciplinare: the AIS URL I guessed gave 404, a second mirror did not return a PDF, and one search found nothing. The 85% and ageing questions for 117 stay UNSURE.
+- DRINK for 38, 39, 44, 47, 50, 52, 114 and 116 against anything beyond the WF box. These are generic figures.
+- entries.go and Decanter.
+
+
+======== iberia: AS GATHERED ========
+
+All 22 types (56-73, 107, 108, 109, 115) have entries. All sources were read as raw pages or PDFs (curl and pdftotext), not as summaries. Sherry, Cava, port and Madeira rules are solid. Dão, Alentejo, Vinho Verde and Lebanon are thin.
+
+URL prefixes: WF=https://winefolly.com ; MAPA=https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada ; SW=http://www.sherry.wine/es ; WOP=https://www.winesofportugal.com/en
+BODY ACID TANNIN: Wine Folly words mapped as light 1, medium-light 2, medium 3, medium-full/medium-high 4, full/high 5; tannin none = "-".
+
+TYPE: 56 white Rioja
+GRAPES: only Viura, Garnacha Blanca, Malvasía, Maturana Blanca, Tempranillo Blanco, Turruntés, Chardonnay, Sauvignon Blanc, Verdejo; no minimum for one grape | https://riojawine.com/wp-content/uploads/2023/07/pliego-de-condiciones-de-la-doca-rioja-en-vigor.pdf
+AGEING: none for young wine. Crianza 18 months, 6 in oak; Reserva 24, 6 in oak; Gran Reserva 48, 6 in oak | same pliego
+TASTE: fresh: lime peel, lemon verbena, honeydew melon, tarragon; aged: roasted pineapple, honey, hazelnut | WF/deep-dive/amazing-white-rioja-wines/
+DRINK: to 4 (young style; the article suggests trying it at 4-6; aged styles 7-15) | same
+LABEL: rioja + blanco (or a white wine); not: tinto, rosado
+(no FOOD, SERVE, BODY)
+
+TYPE: 57 Ribera del Duero
+GRAPES: red at least 75% Tempranillo (Tinto Fino, Tinta del País) | MAPA/ribera_del_duero_2023_07_31_tcm30-210154.pdf
+AGEING: Crianza 24 months, 12 in oak; Reserva 36, 12 in oak; Gran Reserva 60, 24 in oak; Roble/Barrica at least 3 in barrel | same
+TASTE: red and/or black fruit, oak, fresh, medium or more body when aged | same (organoleptic section)
+FOOD: steak, gourmet burger, rack of lamb, baked pasta with tomato (Tempranillo) | WF/grapes/tempranillo/
+SERVE: 15-20 | same
+DRINK: to 10 (grape page says 10+) | same
+BODY ACID TANNIN: 4 4 4 (grape) | same
+LABEL: ribera, duero; not: blanco, rosado
+
+TYPE: 58 Priorat
+GRAPES: Garnacha Tinta and Cariñena recommended; Garnacha Peluda, Cabernet Sauvignon, Cabernet Franc, Tempranillo, Pinot Noir, Merlot, Syrah also allowed; no general minimum found | https://incavi.gencat.cat/content/dam/incavi/home/normativa/plecs-de-condicions-de-les-do-catalanes/do-priorat/PRIORAT_DOQ_ETIQUETATGE_canvis_juny_2026.pdf
+AGEING: "Vino de guarda" red at least 12 months in oak. Crianza, Reserva and Gran Reserva are permitted terms, months not stated in the text I read (UVERIFISERT) | same
+TASTE: black cherry, plum, crushed stone, liquorice, chocolate | WF/wines/priorat/
+FOOD: grilled meat, grilled vegetables (avoid chilli heat) | same
+SERVE: 15-20 | same
+DRINK: to 10 (10+) | same
+BODY ACID TANNIN: 4 4 5 | same
+LABEL: priorat (also "priorato"); not: montsant
+
+TYPE: 59 Albariño from Rías Baixas
+GRAPES: "Rías Baixas Albariño" is 100% Albariño; other Rías Baixas whites can be blends (Condado do Tea, Rosal, Salnés have 70% rules) | https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf
+AGEING: no minimum found (searched for months; barrel wines state their time) | same
+TASTE: lemon zest, grapefruit, melon, nectarine, saline, high acidity | WF/grapes/albarino/
+FOOD: white fish, ceviche, seafood risotto, mussels and oysters | same
+SERVE: 3-7 | same
+DRINK: to 5 (3-5) | same
+BODY ACID TANNIN: 1 5 - | same
+LABEL: rias, baixas, albarino; not: tinto. "alvarinho" alone is Portuguese
+
+TYPE: 60 Verdejo from Rueda
+GRAPES: Rueda white at least 75% of the principal white grapes, which include Verdejo | MAPA path https://www.mapa.gob.es/images/es/rueda_2019_10_29_tcm30-211417.pdf
+AGEING: none found for ordinary white | same
+TASTE: lime, melon, grapefruit pith, fennel, white peach | WF/grapes/verdejo/
+FOOD: fish tacos, lime chicken, carnitas | same
+SERVE: 3-7 | same
+DRINK: to 5 (3-5) | same
+BODY ACID TANNIN: 1 4 - | same
+LABEL: rueda, verdejo; not: tinto, dorado, palido
+
+TYPE: 61 Cava
+GRAPES: Macabeo (Viura), Xarel-lo, Parellada, Malvasía, Chardonnay; red Garnacha, Monastrell, Pinot Noir, Trepat | MAPA/pliegodecondicionesdopcava_tcm30-564756.pdf
+AGEING: 9 months on the lees in bottle; Reserva 18; Gran Reserva 30; Paraje Calificado 36 | same
+TASTE: quince, lime, yellow apple, chamomile, almond | WF/wines/cava/
+FOOD: tapas, paella, Mexican food | same
+SERVE: 3-7 | same
+DRINK: to 5 (3-5) | same
+BODY ACID TANNIN: 1 5 - | same
+LABEL: cava; not: champagne, cremant, prosecco
+
+TYPE: 62 Garnacha from Aragón (Campo de Borja, Calatayud, Cariñena)
+GRAPES: Garnacha Tinta is one of several allowed grapes; no general minimum for a red found. A named-variety or special mention (Calatayud old-vine) asks 85% | https://www.aragon.es/documents/d/guest/pliego_condiciones_dop_calatayud ; MAPA/campo_de_borja_2023_09_28_tcm30-211462.pdf ; https://www.aragon.es/documents/d/guest/pliego_condiciones_dop_carinena
+AGEING: none for young wine; barrel wines in Borja and Calatayud red more than 90 days. Crianza/Reserva months not checked | first two above
+TASTE: stewed strawberry, grilled plum, leather, dried herbs, blood orange | WF/grapes/grenache/
+FOOD: roast meat, roast vegetables | same
+SERVE: 15-20 | same
+DRINK: to 10 (10+, grape in general; optimistic for cheap bottles) | same
+BODY ACID TANNIN: 4 3 3 | same
+LABEL: garnacha + one of borja, calatayud, carinena; not: blanca, rosado. Note "carinena" is also a grape name (Priorat, Mazuela)
+
+TYPE: 63 Monastrell from Jumilla
+GRAPES: "Jumilla Monastrell" at least 85% Monastrell (footnote in the analytic table); ordinary red 95% of a list led by Monastrell | https://mapa.gob.es/en/alimentacion/temas/calidad-diferenciada/pliego_de_condiciones_dop_jumilla_tcm38-656751.pdf
+AGEING: Crianza, Reserva, Gran Reserva are permitted terms; months not found in the pliego (UVERIFISERT) | same
+TASTE: blackberry, black pepper, cocoa, tobacco, roasted meat | WF/grapes/monastrell-mourvedre/
+FOOD: smoked meat, barbecue | same
+SERVE: 15-20 | same
+DRINK: to 10 (10+) | same
+BODY ACID TANNIN: 5 3 5 | same
+LABEL: jumilla, monastrell; not: blanco, rosado, dulce
+
+TYPE: 64 dry sherry: fino and manzanilla
+GRAPES: mainly Palomino | https://juntadeandalucia.es/sites/default/files/inline-files/2026/05/Solicitud_Jerez_modif_normal_consolidado_3.pdf
+AGEING: at least 24 months average age, under flor; manzanilla aged in Sanlúcar. Minimum alcohol now 14% | same ; https://juntadeandalucia.es/sites/default/files/inline-files/2026/05/Solicitud_Manzanilla_modif_normal_consolidado_3_0.pdf
+TASTE: green apple, almond, bread dough, dry, salty (manzanilla also chamomile) | same two ; SW/vinos-de-jerez/generosos/manzanilla
+FOOD: olives and almonds, jamón, seafood, fried fish | SW/vinos-de-jerez/generosos/fino
+SERVE: 5-7 (the manzanilla page says 6-8) | SW/gastronomia/conservacion-y-servicio
+DRINK: drink young; unopened up to one year (counted from bottling/purchase, not vintage, so leave From/To empty). Opened: one week | same
+BODY ACID TANNIN: 1 4 - (Palomino grape page) | WF/grapes/palomino-fino/
+LABEL: fino or manzanilla, with sherry/jerez/sanlucar; not: tinto (Tinto Fino is Tempranillo), amontillado, cream
+
+TYPE: 65 dark sherry: amontillado and oloroso
+GRAPES: mainly Palomino | Jerez document above
+AGEING: at least 24 months average age; amontillado starts under flor then oxidises, oloroso never has flor | Jerez document ; WF/deep-dive/dry-sherry-wine-guide/
+TASTE: nuts, noble wood, caramel, spice, dry | Jerez document
+FOOD: amontillado: white meat, oily fish, aged cheese, artichoke. Oloroso: red meat, game, oxtail stew, mushrooms | SW/vinos-de-jerez/generosos/amontillado ; .../oloroso
+SERVE: 12-14 | SW conservacion-y-servicio
+DRINK: unopened up to 3 years, opened 2 months (not from vintage; leave empty) | same
+BODY ACID TANNIN: 2 5 - (Wine Folly "sherry", all styles) | WF/wines/sherry/
+LABEL: amontillado or oloroso; not: cream, medium, pedro, dulce
+
+TYPE: 66 red Douro
+GRAPES: many native grapes, usually blended (Touriga Nacional, Touriga Franca among them); no minimum found | https://www.ivdp.pt/media/d2enomxc/pdo-pt-a1539-douro.pdf
+AGEING: 6 months from 15 Nov of the harvest year; 12 months from 1 Oct for wines judged very good or high. Reserva is a tasting grade, 6 months in the 2007 circular | same ; https://www.ivdp.pt/pt/docs/circulares/76.pdf
+TASTE: blueberry, violet, plum, mint, slate, tannic (Touriga Nacional) | WF/grapes/touriga-nacional/
+FOOD: thick-cut steak, steak with blue cheese butter | same
+SERVE: 15-20 | same
+DRINK: to 10 (10+) | same
+BODY ACID TANNIN: 5 4 5 | same
+LABEL: douro; not: porto, port, branco, rose
+STORY: The region was marked out in 1756, when a company was set up to delimit it and register its vineyards. | WOP/discover-portugal/wine-regions/porto-e-douro/
+
+TYPE: 67 Vinho Verde
+GRAPES: white mainly Alvarinho, Loureiro, Arinto, Avesso, Azal, Trajadura; only approved traditional varieties; no minimum found | WOP/discover-portugal/wine-regions/vinho-verde/ ; http://www.cvrvv.pt/pt/regiao/denominacao-de-origem-vinho-verde/
+AGEING: no source read (UVERIFISERT)
+TASTE: lemonade, pink grapefruit, lime, yellow apple, white blossom, often a light spritz | WF/wines/vinho-verde/
+FOOD: fish tacos, ceviche, California rolls, salad | same
+SERVE: 3-7 | same
+DRINK: to 3 (1-3; single-variety Alvarinho can last far longer) | same ; WF/deep-dive/vinho-verde-the-perfect-poolside-wine-from-portugal/
+BODY ACID TANNIN: 1 5 - | WF/wines/vinho-verde/
+LABEL: vinho, verde; not: tinto
+
+TYPE: 68 red Alentejo
+GRAPES: typically blends of Aragonez, Trincadeira, Castelão, Alfrocheiro, Alicante Bouschet; no minimum found for the DO as a whole | WF/deep-dive/what-wines-to-drink-from-portugal-by-region/
+AGEING: none found in the technical file (UVERIFISERT) | https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/10849
+TASTE: generous fruit, mocha, refined tannins, full-bodied | WF by-region article
+BODY ACID TANNIN: body 5, others no source
+LABEL: alentejo (also "alentejano", the regional wine); not: branco, rose
+
+TYPE: 69 red Dão
+GRAPES: Touriga Nacional, Alfrocheiro, Aragonez, Jaen, Rufete and others; no minimum for ordinary red; "Nobre" at least 15% Touriga Nacional | https://faolex.fao.org/docs/pdf/por26220.pdf
+AGEING: red 12 months; Reserva 24; Garrafeira 36 (12 in bottle); Nobre 36 | same. Warning: this is Decreto-Lei 376/93, and I could not establish that these figures are still in force. Do not use without checking
+TASTE: intense ripe fruit, elegant, full-bodied, fine acidity, velvety with age | https://www.cvrdao.pt/pt/vinhos/
+FOOD: none found
+DRINK: no years (source only says great ageing potential)
+BODY ACID TANNIN: body 4, acid 4 (from the CVR words; Wine Folly calls Dão lighter than Douro) | same ; WF by-region article
+LABEL: dao; not: branco, rose, espumante
+
+TYPE: 70 port: ruby and LBV
+GRAPES: Douro grapes; fortified, 19-22% | https://www.ivdp.pt/media/pnwe55km/pdo-pt-a1540-porto.pdf
+AGEING: LBV is one harvest, approved in the 4th year, last bottling 31 December of the 6th year. No minimum found for basic ruby | https://www.ivdp.pt/pt/docs/Regulamento%20n%C2%BA%20242%20de%202010%20-%20Protec%C3%A7%C3%A3o%20e%20apresenta%C3%A7%C3%A3o%20das%20DO%20e%20IG%20da%20RDD%20e%20das%20categorias%20especiais%20de%20vinho%20do%20Porto%20(2).pdf
+TASTE: fresh berries, dark fruit, chocolate, cinnamon | WF/deep-dive/what-is-port-wine/ ; WF/grapes/port/
+FOOD: blue cheese (Stilton), chocolate desserts, fruit tarts | WF/wines/port-white/
+SERVE: 12-16 | WF/deep-dive/what-is-port-wine/
+DRINK: ready when bottled; no years | same
+BODY ACID TANNIN: 5 4 5 | WF/grapes/port/
+LABEL: porto or port, with ruby, lbv or late bottled; not: tawny, white, branco, rose
+
+TYPE: 71 port: tawny
+GRAPES: as 70
+AGEING: aged in wood. Age statements 10, 20, 30, over 40; Colheita at least 7 years in wood; Reserva called Tawny at least 6 years in wood | Regulation 242/2010 above
+TASTE: dried fruit, nuts, caramel, spice, vanilla | WF/deep-dive/what-is-port-wine/
+FOOD: caramel desserts, salted nuts, cheese | same
+SERVE: 10-14 | same
+DRINK: ready when bottled; no years | same
+BODY ACID TANNIN: no tawny-specific source
+LABEL: porto or port + tawny (or colheita); not: ruby, vintage
+
+TYPE: 72 vintage port
+GRAPES: as 70
+AGEING: one harvest; approved in the 2nd year, bottled by 30 July of the 3rd year, sold from 1 May of the 2nd year | Regulation 242/2010
+TASTE: deep colour, full-bodied, very fine aroma; dark fruit, chocolate, plum | same ; WF/grapes/port/
+FOOD: Stilton and other blue cheese, chocolate | WF/wines/port-white/
+SERVE: 12-16 (ruby family) | WF/deep-dive/what-is-port-wine/
+DRINK: to several decades; no exact figure. WF/grapes/port/ says 10+
+BODY ACID TANNIN: 5 4 5 | WF/grapes/port/
+LABEL: porto or port + vintage; not: late, bottled, lbv
+
+TYPE: 73 Madeira
+GRAPES: a grape may be named only if it is a recommended one, one name only; class "A" wine has at least 85% of one. Sercial, Verdelho, Boal, Malvasia, Tinta Negra among them | https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202015/ISerie-028-2015-02-13sup2.pdf
+AGEING: age statements 5, 10, 15, 20, 30, 40, 50, over 50 years; Frasqueira 20 years in wood; Colheita 5; Canteiro wine not bottled before 3 years | same
+TASTE: burnt caramel, walnut, hazelnut, peach, orange peel; Sercial dry, Verdelho medium dry, Boal medium sweet, Malvasia sweet | WF/wines/madeira/ ; decree above
+FOOD: artichoke, asparagus, pea soup (Sercial also fish) | WF/wines/madeira/
+SERVE: 12-15 | same
+DRINK: keeps very long (10+, over 100 possible); no from/to | same
+BODY ACID TANNIN: 5 4 - | same
+LABEL: madeira; not: madeirense (table wine)
+
+TYPE: 107 red from Portugal (Lisboa, Tejo, Setúbal)
+GRAPES: Lisboa: Aragonez, Castelão, Touriga Nacional, Touriga Franca, Trincadeira, Alicante Bouschet, Syrah, Cabernet. Tejo: Touriga Nacional, Trincadeira, Castelão, Aragonez. Setúbal (Palmela): Castelão | WOP/discover-portugal/wine-regions/lisboa/ ; /tejo/ ; /peninsula-de-setubal/
+LABEL: lisboa, tejo, palmela, setubal; not: branco, moscatel
+(no TASTE, FOOD, SERVE, DRINK or levels: no source good enough for the group)
+
+TYPE: 108 white from Portugal
+GRAPES: typically Arinto, Fernão Pires; also Malvasia, Alvarinho, Verdelho | WOP lisboa and tejo pages
+TASTE: green apple, lime, lemon, mineral, lively acidity (Arinto); flowers, tangerine, orange (Fernão Pires) | WOP/portuguese-wines/grape-varieties-wine/arinto/ ; .../fernao-pires-maria-gomes/
+DRINK: no years (Fernão Pires best young, Arinto can age) | same
+BODY ACID TANNIN: acid 5 (Arinto only)
+LABEL: branco with lisboa, tejo, setubal, or a named Portuguese region; not: verde, porto, madeira, tinto
+
+TYPE: 109 red from Lebanon (Bekaa)
+GRAPES: typically Cabernet Sauvignon, Cinsault, Carignan, Syrah, Merlot | https://www.olivemagazine.com/guides/lebanese-wine
+TASTE: dark fruit, clove, cedar, rosemary (said of one blend, so weak) | same
+FOOD: only "robust food"; no dishes read on a page (lamb appeared in a search summary only, UVERIFISERT)
+BODY ACID TANNIN: none (Decanter calls one Musar full-bodied) | https://www.decanter.com/wine-reviews/lebanon/bekaa-valley/chateau-musar-bekaa-valley-lebanon-2013-40530/
+LABEL: liban, lebanon, bekaa; not: blanc, rose
+
+TYPE: 115 Tempranillo from Spain outside Rioja and Ribera (Navarra, Toro, La Mancha)
+GRAPES: Toro red is Tinta de Toro and/or Garnacha, up to 15% others; "Tinta de Toro" on the label means 85%. La Mancha: a named grape needs 85%. Navarra: Tempranillo not required | MAPA path https://mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/toro_2024_07_10_tcm30-211470.pdf ; https://apliagri.castillalamancha.es/sites/default/files/2026-07/PC_DOP_La%20Mancha_AM08_2026_0.pdf
+AGEING: La Mancha: Crianza 24 months, 6 in oak; Reserva 36, 12; Gran Reserva 60, 18. Navarra: Crianza 24, 9 in oak. Toro refers to national law | La Mancha pliego ; https://www.intiasa.es/sites/default/files/assets/files/certificacion/DocumentoNormativo/NormativaDONavarraVino/2026%2005%2021%20Pliego%20de%20condiciones_DO_Navarra.pdf
+TASTE: cherry, dried fig, cedar, tobacco, dill | WF/grapes/tempranillo/
+FOOD: steak, burger, rack of lamb, baked pasta with tomato | same
+SERVE: 15-20 | same
+DRINK: to 10 (10+ is for aged wines; high for young La Mancha) | same
+BODY ACID TANNIN: 4 4 4 | same
+LABEL: tempranillo, tinta de toro, cencibel, toro, navarra, mancha; not: rioja, ribera, blanco, rosado
+
+WHAT IS MISSING
+56: FOOD, SERVE, BODY/ACID/TANNIN, STORY
+57: STORY; taste from the rules is generic
+58: months for Crianza/Reserva/Gran Reserva; STORY
+59: STORY
+60: STORY
+61: STORY
+62: Crianza/Reserva months; STORY
+63: ageing months; STORY
+64: STORY
+65: STORY
+66: STORY present; ageing circular is from 2007
+67: ageing rule, minimum shares, STORY
+68: ageing, FOOD, SERVE, DRINK, ACID, TANNIN, STORY; DO grape rules not read
+69: current rules (only the 1993 decree), FOOD, SERVE, DRINK, TANNIN, STORY
+70: ruby ageing, DRINK years, STORY
+71: BODY/ACID/TANNIN, DRINK years, STORY
+72: DRINK years, STORY. Regulation 242/2010 may have been amended in 2022 (Regulamento 3/2022, seen only in a search result, not read); this applies to 70-72
+73: DRINK years, STORY
+107: TASTE, FOOD, SERVE, AGEING, DRINK, levels, STORY
+108: FOOD, SERVE, AGEING, BODY, STORY
+109: FOOD, SERVE, AGEING, DRINK, levels, STORY
+115: Toro ageing months; Navarra Reserva months; STORY
+
+Not checked: whether each pliego is the latest version in the EU register. The Jerez and Manzanilla files are the 2026 modification documents. Campo de Borja and Toro have newer changes or applications that I did not read. LABEL lines are my judgement, not sourced; test them against real labels before the app relies on them.
+
+======== iberia: THE CHECK ========
+
+**Result:** Worth fixing before print: red Douro Reserva is 12 months, not 6. Port Regulation 242/2010 has been revised and replaced (2022). The dark sherry body score is wrong for oloroso. Dão and the Crianza months are now closed. Several LABEL lines would catch the wrong wine. Everything was read as raw PDF/HTML via curl, except where marked "search only". LABEL notes are my judgement.
+
+**Closed open items**
+- **Crianza/Reserva/Gran Reserva (58, 62, 63):** Ley 6/2015, disposición adicional segunda (it replaced Ley 24/2003 art. 3), https://www.boe.es/buscar/act.php?id=BOE-A-2015-5288
+  - Red: Crianza 24 months, 6 in oak; Reserva 36, 12; Gran Reserva 60, 18.
+  - White/rosé: 18, 6; 24, 6; 48, 6.
+  - Oak barrels at most 330 l. Reserva and Gran Reserva spend the rest in bottle.
+  - A pliego may be stricter; I saw no other months in the Priorat, Jumilla, Calatayud, Borja or Cariñena texts.
+- **Navarra Reserva (115):** same law, 36/12 red (the pliego only sets Crianza, 24/9). **Toro:** refers to current law, so the same national figures.
+- **Dão:** the registered spec (IVV, https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Dao.pdf) says reds age at least **8 months**, not 12. It still cites DL 376/93 for Garrafeira/Reserva. The decree figures (Reserva 24; Garrafeira 36, 12 in bottle; Nobre 36) read correctly. Nobre Reserva is 42 and Nobre Garrafeira 48.
+
+**Problems**
+- 66 AGEING: WRONG. File: Reserva 6 months. The circular table (page 3) gives 6 months to whites; red Reserva is 12 months from 1 Oct, as is Grande Reserva. https://www.ivdp.pt/pt/docs/circulares/76.pdf. Corrected: red 6 months from 15 Nov; Reserva 12 months.
+- 66 LABEL: UNSURE. Forbidding "porto" would miss Douro wines with a Porto or Vila Nova de Gaia address.
+- 70-72 source: OUTDATED. Regulamento 242/2010 was revised by Regulamento 3/2022 (preamble, https://vlex.pt/vid/regulamento-extrato-n-3-943222173; repeal by art. 62 is search only). I could not read the new annex (DRE and tretas refused).
+- 70, 71 AGEING: LBV 4-6 years and Colheita 7 years hold on https://ivdp.pt/en/wines/port-wines/special-categories/. UNSURE: LBV approval and bottling dates, Reserva Tawny 6 years.
+- 72 AGEING: UNSURE. Vintage dates match only the old 242 text.
+- 71 AGEING: OUTDATED. Age statements are not only 10/20/30/over 40: there is now "80 anos" (Very Very Old). https://ivdp.pt/media/avlbjznd/circular_01_2025_signed_signed.pdf. 50 years: search only.
+- 72 LABEL: WRONG. Forbidding "bottled" misses vintage ports printed "Bottled in [year]". Forbid only "late" and "lbv".
+- 65 BODY: WRONG for oloroso. File: 2 (generic sherry). Source: "con mucho cuerpo" (http://www.sherry.wine/es/vinos-de-jerez/generosos/oloroso); WF dry sherry guide says full-bodied. Split the types or drop body.
+- 65 TASTE: UNSUPPORTED. "Spice" is not in the Jerez document for these two (it is on the sherry.wine pages).
+- 65 LABEL: UNSURE. It catches Montilla-Moriles amontillado/oloroso (not Palomino). "pedro" excludes producers named Pedro. Require jerez/sherry/sanlucar.
+- 64 TASTE: WRONG for merged use. The specs give green apple to fino only and salty to manzanilla only. "Almond" comes from sherry.wine; the specs say "frutos secos".
+- 64 SERVE: both the fino and manzanilla pages say 6-8; the general page says 5-7.
+- 64 AGEING: UNSURE. The 14% source is an application ("Solicitud"); I did not check EU publication.
+- 62 LABEL: WRONG. A "Garnacha Cariñena" blend from Priorat or elsewhere matches. Forbid priorat, montsant, rioja.
+- 73 LABEL: WRONG. "madeira" is Portuguese for wood, so back labels saying "estágio em madeira" match.
+- 67 LABEL: WRONG. Rosé Vinho Verde matches. Forbid rose, rosado.
+- 107 LABEL: WRONG. "lisboa" in a producer address matches wines from anywhere.
+- 115 LABEL: WRONG. "toro" matches brands such as Sangre de Toro; "tempranillo" alone matches any country.
+- 109 FOOD: WRONG. The file says no dishes; the page lists for reds spiced meat kebabs, grilled lamb chops, aubergine and tomato dishes. https://www.olivemagazine.com/guides/lebanese-wine
+- 109 BODY note: UNSUPPORTED. "full-bodied" is not in the Decanter HTML.
+- 109 LABEL: add "white" and "blanco" to the forbidden words.
+- 56 DRINK: UNSUPPORTED. "To 4" is not stated; the page suggests trying fresh styles after 4-6 years and gives aged ones 7-15 or more.
+
+**OK (opened and holds)**
+- 56 OK: grapes, ageing, taste
+- 57 OK: grapes, ageing, taste, food, serve, drink, levels
+- 58 OK: grapes, vino de guarda, taste, food, serve, drink, levels
+- 59 OK: grapes, ageing, taste, food, serve, drink, levels, label
+- 60 OK: grapes (75% confirmed in the 2025 EU amendment, https://eur-lex.europa.eu/eli/C/2025/3217/oj), taste, food, serve, drink, levels, label
+- 61 OK: grapes, ageing (current, 2026), taste, food, serve, drink, levels
+- 62 OK: grapes, barrel rule, taste, food, serve, drink, levels
+- 63 OK: grapes, taste, food, serve, drink, levels, label
+- 64 OK: grape, 24 months, drink, levels
+- 65 OK: grape, 24 months, food, serve, drink
+- 66 OK: grapes, taste, food, serve, drink, levels, story
+- 67 OK: grapes, taste, food, serve, drink, levels
+- 68 OK: grapes, taste, body, label
+- 69 OK: grapes, taste, levels, label
+- 70 OK: grapes/strength, taste, food, serve, drink, levels
+- 71 OK: taste, food, serve
+- 72 OK: taste, food, serve, drink
+- 73 OK: grapes, ageing, taste, food, serve, drink, levels
+- 107 OK: grapes
+- 108 OK: grapes, taste, drink, levels
+- 109 OK: grapes, taste
+- 115 OK: grapes (Toro, La Mancha), ageing (La Mancha, Navarra Crianza), taste, food, serve, drink, levels
+
+**Not opened or not verified**
+- Whether Rioja, Ribera, Jumilla, Borja and Toro have later EU amendments.
+- The full current Rueda pliego.
+- Regulamento 3/2022's annex.
+- A newer Dão CVR rule.
+- The Alentejo file was only searched for ageing words.
+- Real labels: none tested.
+
+
+======== german-overseas: AS GATHERED ========
+
+TYPE: 74 Riesling Kabinett and Spätlese
+GRAPES: Riesling, at least 85 % when the grape is named. | EU
+AGEING: no rule found. Kabinett and Spätlese are ripeness classes (minimum must weight by grape and area), not ageing classes, and do not by themselves mean sweet. | DE-PRAD
+TASTE: lime, green apple, peach, jasmine, beeswax; high acid. Kabinett fine, light, low alcohol; Spätlese riper and more intense. | WF/riesling, DE-RIES, DE-PRAD
+FOOD: spicy Indian and Asian dishes, duck, pork, shrimp and crab (stated for off-dry Riesling). | WF/riesling
+SERVE: 3-7. | WF/riesling
+DRINK: from 1. No end year (winefolly says 10+). | DE-RIES
+BODY ACID TANNIN: 1 5 -
+LABEL: riesling + kabinett or spatlese. Not: sekt, trocken (that is type 75 for a dry one), auslese.
+
+TYPE: 75 Riesling trocken and Grosses Gewächs
+GRAPES: Riesling, at least 85 %. Trocken: up to 4 g/l sugar, or up to 9 g/l if total acid is at most 2 g/l below the sugar. GG is a private VDP class (dry, from a top site), not German law. | EU, DE-SWEET, VDP
+AGEING: no legal rule. VDP: white GG is sold from 1 September of the year after harvest. | VDP
+TASTE: peach, apple, lime, mineral, flint; petrol with age. | DE-RIES, WF/riesling
+FOOD: UVERIFISERT (no source read for dry Riesling).
+SERVE: 3-7. | WF/riesling
+DRINK: 1 to 10 (to = the premium dry range of 5-10 years). | DE-RIES, DE-STORE
+BODY ACID TANNIN: 1 5 -
+LABEL: riesling + trocken, or riesling + gg / grosses gewachs. Not: sekt, kabinett, spatlese without trocken, auslese.
+
+TYPE: 76 Spätburgunder
+GRAPES: Pinot Noir, at least 85 %. | EU
+AGEING: no legal rule. VDP red GG: one year longer than white, at least 12 months in oak. | VDP
+TASTE: raspberry, cherry, mushroom, vanilla, hibiscus. | WF/pinot-noir
+FOOD: roast meat, game, cheese board. | DE-SPAT
+SERVE: 16-18. | DE-SPAT
+DRINK: to 5. | WC (3-5, pinot noir in general), WF/pinot-noir says 10+
+BODY ACID TANNIN: 3 4 1 | WF/pinot-noir
+LABEL: spatburgunder. Also pinot noir together with a German area. Not: weissherbst, rose, blanc de noirs, sekt.
+
+TYPE: 77 Weissburgunder and Grauburgunder
+GRAPES: Pinot Blanc or Pinot Gris, at least 85 %. | EU
+AGEING: no rule found.
+TASTE: Weissburgunder: delicate, lightly nutty, pear, peach, almond, lemon. Grauburgunder: white peach, lemon, melon, green almond. | DE-PBL, WF/pinot-blanc, WF/pinot-gris
+FOOD: seafood and firm sea fish, pasta, lamb, game birds, ripe soft cheese (stated for dry Grauburgunder). | DE-PGR
+SERVE: 7-12. | WF/pinot-blanc, WF/pinot-gris
+DRINK: to 3. | DE-STORE (basic dry wines within 3 years), WF/pinot-blanc (1-3)
+BODY ACID TANNIN: 2 3 - (middle of Weissburgunder 1 3 and Grauburgunder 2 4)
+LABEL: weissburgunder, weisser burgunder, grauburgunder, grauer burgunder. Not: spatburgunder, sekt. "rulander" also means Pinot Gris.
+
+TYPE: 78 Sekt
+GRAPES: no single grape; UVERIFISERT which are typical.
+AGEING: quality sparkling wine: the whole process at least 6 months (tank) or 9 months (bottle). Winzersekt: at least 9 months on the lees. | EU-SPARK, DE-SEKT
+TASTE: left out (no source for Sekt).
+FOOD: left out.
+SERVE: 8-10. | DE-SEKT
+DRINK: to 3. | DE-STORE (best fresh; Winzersekt keeps 2-3 years)
+BODY ACID TANNIN: 1 5 - (from the Champagne and Crémant pages, not a Sekt page) | WF/champagne
+LABEL: sekt, winzersekt. Not: still-wine words (kabinett, spatlese).
+
+TYPE: 79 Grüner Veltliner
+GRAPES: Grüner Veltliner, at least 85 %. | EU
+AGEING: not checked (the DAC rules were not read).
+TASTE: lime, grapefruit, gooseberry, green bean, white pepper, herbs. | WF/gruner
+FOOD: Wiener schnitzel, tonkatsu, ramen, hard mountain cheese for aged wine. | WF/gruner
+SERVE: 7-12. | WF/gruner
+DRINK: to 3. | WC (1-3), WF/gruner says 10+
+BODY ACID TANNIN: 2 5 - | WF/gruner
+LABEL: gruner veltliner, weinviertel. Not: sekt, riesling.
+
+TYPE: 80 Austrian Riesling
+GRAPES: Riesling, at least 85 %. | EU
+AGEING: not checked.
+TASTE: lime, green apple, beeswax, jasmine, petrol (Riesling in general). | WF/riesling
+FOOD: duck, pork, shrimp, crab (Riesling in general, stated for off-dry). | WF/riesling
+SERVE: 3-7. | WF/riesling
+DRINK: to 3. | WC (dry riesling 1-3), WF/riesling says 10+
+BODY ACID TANNIN: 1 5 -
+LABEL: riesling + osterreich, wachau, kamptal or kremstal. Not: sekt.
+
+TYPE: 81 Blaufränkisch and Zweigelt
+GRAPES: the named grape, at least 85 %. | EU
+AGEING: not checked.
+TASTE: Blaufränkisch: blackberry, black cherry, dark chocolate, allspice, pepper. Zweigelt: red cherry, raspberry, black pepper, liquorice. | WF/blaufrankisch, WF/zweigelt
+FOOD: smoked sausage, potato goulash, barbecued chicken, grilled sausages. | same
+SERVE: Blaufränkisch 15-20, Zweigelt 12-15. | same
+DRINK: Zweigelt to 5, Blaufränkisch to 10. | same
+BODY ACID TANNIN: Blaufränkisch 3 4 4; Zweigelt 2 4 1 | same
+LABEL: blaufrankisch, zweigelt, blauer zweigelt. Not: rose, sekt. Should probably be two entries.
+
+TYPE: 82 Sauvignon Blanc from Marlborough
+GRAPES: Sauvignon Blanc, at least 85 % (variety, area and vintage). | NZ85 (newspaper; official page not readable)
+AGEING: no rule found.
+TASTE: passion fruit, gooseberry, grapefruit, lime, red pepper, cut grass. | NZ-SB
+FOOD: chicken or fish with herb sauces, goat cheese or feta, Thai and Vietnamese dishes. | WF/sauvignon
+SERVE: 7-12. | WF/sauvignon
+DRINK: to 3. | WC (1-3), WF/sauvignon (3-5)
+BODY ACID TANNIN: 2 5 - | WF/sauvignon
+LABEL: sauvignon + marlborough. Not: pinot.
+
+TYPE: 83 Pinot Noir from New Zealand
+GRAPES: Pinot Noir, at least 85 %. | NZ85
+AGEING: no rule found.
+TASTE: raspberry, cherry, plum, herbs, spice, savoury. | NZ-PN
+FOOD: duck, salmon, richer meats. | WF/pinot-noir
+SERVE: 12-15. | WF/pinot-noir
+DRINK: to 5. | WC (3-5), WF/pinot-noir says 10+
+BODY ACID TANNIN: 3 4 1 | WF/pinot-noir
+LABEL: pinot noir + new zealand, central otago, marlborough, martinborough, wairarapa. Not: sauvignon, rose.
+
+TYPE: 84 Shiraz from Barossa and McLaren Vale
+GRAPES: Shiraz (Syrah), at least 85 %; same for the region. | AU85 (trade magazine)
+AGEING: no rule found.
+TASTE: blueberry, black plum, milk chocolate, tobacco, green peppercorn (Syrah in general). | WF/syrah
+FOOD: lamb shawarma, five-spice pork, tandoori. | WF/syrah
+SERVE: 15-20. | WF/syrah
+DRINK: to 10. | WC (10-20), WF/syrah (10+)
+BODY ACID TANNIN: 5 3 4 | WF/syrah
+LABEL: shiraz + barossa or mclaren vale. Not: rose, sparkling.
+
+TYPE: 85 Australian Cabernet Sauvignon
+GRAPES: at least 85 %. "Cabernets" may mean a blend with at least 85 % Cabernet Sauvignon, Cabernet Franc and/or Ruby Cabernet. | AU85, AU-OPT
+AGEING: no rule found.
+TASTE: black cherry, blackcurrant, cedar, baking spice, graphite. | WF/cabernet
+FOOD: grilled meat, pepper sauces, strongly flavoured dishes. | WF/cabernet
+SERVE: 15-20. | WF/cabernet
+DRINK: to 10. | WC (10-20), WF/cabernet (10+)
+BODY ACID TANNIN: 5 4 4 | WF/cabernet
+LABEL: cabernet + australia, coonawarra, margaret river. Not: shiraz, merlot.
+
+TYPE: 86 Cabernet Sauvignon from Napa and California
+GRAPES: at least 75 % of the named grape. "California": 100 % Californian grapes. Napa Valley or another AVA: at least 85 % from it. | US423, US425, CA
+AGEING: no rule found.
+TASTE, FOOD, SERVE, BODY: as type 85. | WF/cabernet
+DRINK: to 10. | WC, WF/cabernet (both about Cabernet in general)
+BODY ACID TANNIN: 5 4 4
+LABEL: cabernet + california or napa. Not: merlot, zinfandel.
+
+TYPE: 87 Zinfandel
+GRAPES: at least 75 % (US). Same grape as Primitivo. | US423, UCD
+AGEING: no rule found.
+TASTE: blackberry, strawberry, peach jam, cinnamon, sweet tobacco. | WF/zinfandel
+FOOD: Moroccan and Turkish spiced dishes, barbecued ribs, pulled pork, roast lamb. | WF/zinfandel
+SERVE: 15-20. | WF/zinfandel
+DRINK: to 10. | WF/zinfandel (5-10)
+BODY ACID TANNIN: 4 2 4 | WF/zinfandel
+LABEL: zinfandel. Not: white zinfandel, rose, primitivo (type 52).
+STORY: DNA tests at UC Davis, with two researchers in Zagreb, showed in December 2001 that Zinfandel is the Croatian grape Crljenak Kastelanski. | UCD
+
+TYPE: 88 Chardonnay from California
+GRAPES: at least 75 %; "California" 100 % Californian grapes. | US423, CA
+AGEING: no rule found.
+TASTE: lemon, yellow apple, pineapple, butter, vanilla. | WF/chardonnay
+FOOD: shellfish, creamy sauces, chicken, pork. | WF/chardonnay
+SERVE: 7-12. | WF/chardonnay
+DRINK: to 5. | WC (3-5), WF/chardonnay (5-10)
+BODY ACID TANNIN: 3 3 - | WF/chardonnay
+LABEL: chardonnay + california, napa, sonoma. Not: sparkling, blanc de blancs.
+
+TYPE: 89 Pinot Noir from Oregon and California
+GRAPES: Oregon at least 90 %; California (federal rule) at least 75 %. | OR, US423
+AGEING: no rule found.
+TASTE: raspberry, cherry, mushroom, vanilla, forest floor, clove. | WF/pinot-noir
+FOOD: duck, salmon, richer meats. | WF/pinot-noir
+SERVE: 12-15. | WF/pinot-noir
+DRINK: to 5. | WC (3-5), WF/pinot-noir (10+)
+BODY ACID TANNIN: 3 4 1 | WF/pinot-noir
+LABEL: pinot noir + oregon, willamette, california, sonoma. Not: rose, blanc.
+
+TYPE: 90 Malbec from Mendoza
+GRAPES: Malbec, at least 85 %. | AR
+AGEING: no rule found.
+TASTE: red plum, blackberry, vanilla, sweet tobacco, cocoa. | WF/malbec
+FOOD: lean red meat, burger, blue cheese. | WF/malbec
+SERVE: 15-20. | WF/malbec
+DRINK: to 10. | WF/malbec (5-10), WC (10-20)
+BODY ACID TANNIN: 5 2 3 | WF/malbec
+LABEL: malbec + mendoza or argentina. Not: cahors, rose.
+
+TYPE: 91 Cabernet Sauvignon from Chile
+GRAPES: for wine with a denomination of origin, at least 75 % of the named grape and area (up to 25 % may be other grapes or places). Export labels are commonly 85 %, UVERIFISERT. | CL (WIPO copy of Decreto 464; may not be the latest version)
+AGEING: no rule found.
+TASTE, FOOD, SERVE: as type 85. | WF/cabernet
+DRINK: to 10. | WC, WF/cabernet (Cabernet in general)
+BODY ACID TANNIN: 5 4 4
+LABEL: cabernet + chile, maipo, colchagua. Not: carmenere, merlot.
+
+TYPE: 92 Carmenère
+GRAPES: Carmenère, at least 75 % for Chilean wine with a denomination of origin. | CL
+AGEING: no rule found.
+TASTE: raspberry, black plum, red pepper (paprika), vanilla, green peppercorn, leafy herbs. | WF/carmenere
+FOOD: grilled lean meat with chimichurri or herb pesto, roast pork, turkey or duck. | WF/carmenere
+SERVE: 15-20. | WF/carmenere
+DRINK: to 10. | WF/carmenere (5-10)
+BODY ACID TANNIN: 3 4 3 | WF/carmenere
+LABEL: carmenere. Not: rose.
+
+TYPE: 93 Chenin Blanc from South Africa
+GRAPES: Chenin Blanc, at least 85 %. | SA-CULT
+AGEING: no rule found.
+TASTE: quince, yellow apple, pear, chamomile, honey. | WF/chenin
+FOOD: South-East Asian dishes, pork belly with apple, roast chicken or turkey (oaked). | WF/chenin
+SERVE: 7-12. | WF/chenin
+DRINK: to 3. | WC (1-3), WF/chenin (10+)
+BODY ACID TANNIN: 2 5 - | WF/chenin
+LABEL: chenin blanc, steen (UVERIFISERT synonym) + south africa, stellenbosch, swartland. Not: vouvray, cap classique.
+
+TYPE: 94 Pinotage
+GRAPES: Pinotage, at least 85 %. A cross of Pinot Noir and Cinsaut. | SA-CULT
+AGEING: no rule found.
+TASTE: black cherry, blackberry, fig, mint, game, smoke. | WF/pinotage
+FOOD: barbecue, beef stew, braised short ribs, pepper steak. | WF/pinotage
+SERVE: 15-20. | WF/pinotage
+DRINK: leave out (only "10+"). | WF/pinotage
+BODY ACID TANNIN: 5 4 4 | WF/pinotage
+LABEL: pinotage. Not: cape blend, rose.
+STORY: Professor Abraham Perold crossed Pinot Noir with Cinsaut in 1925. The few first vines were nearly burned but were rescued. | SA-TOUR
+
+TYPE: 95 Cabernet and Cape blends from Stellenbosch
+GRAPES: no rule for a blend found. A single named grape needs 85 %. What "Cape blend" must contain: UVERIFISERT. | SA-CULT
+AGEING: no rule found.
+TASTE: black cherry, blackcurrant, cedar, baking spice (Cabernet in general). | WF/cabernet
+FOOD: grilled meat, pepper sauces, strongly flavoured dishes. | WF/cabernet
+SERVE: 15-20. | WF/cabernet
+DRINK: to 10. | WC, WF/cabernet (Cabernet in general)
+BODY ACID TANNIN: 5 4 4 | WF/cabernet
+LABEL: stellenbosch + cabernet, or cape blend. Not: pinotage alone, chenin, cap classique.
+
+TYPE: 96 Cap Classique
+GRAPES: left out (not checked).
+AGEING: bottle-fermented, at least 12 months on the lees from the 2023 harvest (before: 9). | SA-STYLE
+TASTE: lemon, white cherry, ginger, cream, brioche. | WF-CAP
+FOOD: chicken and pork dishes with sweet and sour flavours. | WF-CAP
+SERVE: 3-7. | WF-CAP
+DRINK: to 10. | WF-CAP (5-10)
+BODY ACID TANNIN: 1 5 - | WF-CAP
+LABEL: cap classique, methode cap classique, mcc. Not: champagne, cremant, sekt.
+
+TYPE: 97 Tokaji
+(Facts for Aszú, the sweet one. Dry Tokaji Furmint is better covered by type 113.)
+GRAPES: Furmint, Hárslevelű, Kabar, Kövérszőlő, Zéta, Sárga Muskotály. Aszú: at least 120 g/l residual sugar; 6 puttonyos at least 150. | WF-HU, DEC-TOK
+AGEING: Aszú at least 24 months, 18 of them in barrel. Szamorodni 12 months, 6 in oak. | DEC-TOK
+TASTE: tangerine, apricot, honey, ginger, marzipan; very sweet, high acid. | WF-TOK
+FOOD: foie gras, blue cheese, crème caramel, poached pears. | WF-TOK, DEC-TOK
+SERVE: 7-12. | WF-TOK
+DRINK: leave out (only "10+"). | WF-TOK
+BODY ACID TANNIN: 3 5 - | WF-TOK
+LABEL: tokaji or tokaj + aszu, puttonyos, szamorodni, eszencia. Not: dry, szaraz, or "furmint" alone.
+STORY: An imperial decree of 1737 made Tokaj a closed wine region, one of the first legally delimited ones in the world. | UNESCO
+
+TYPE: 98 Assyrtiko from Santorini
+GRAPES: PDO Santorini dry white: at least 85 % Assyrtiko (raised from 75 %), the rest Aidani and Athiri. | EU-SAN
+AGEING: not checked.
+TASTE: lime, passion fruit, beeswax, flint, salt. | WF/assyrtiko
+FOOD: shellfish, Greek salad with feta. | WF/assyrtiko
+SERVE: 3-7. | WF/assyrtiko
+DRINK: to 10. | WF/assyrtiko (5-10)
+BODY ACID TANNIN: 1 5 - | WF/assyrtiko
+LABEL: santorini, assyrtiko. Not: vinsanto (sweet).
+
+TYPE: 99 English sparkling wine
+GRAPES: PDO: only Chardonnay, Pinot Noir, Pinot Noir Précoce, Pinot Meunier, Pinot Blanc, Pinot Gris. | UK-PDO
+AGEING: bottle-fermented, at least 9 months on the lees. | UK-PDO
+TASTE: citrus, green fruit, apple, pastry, biscuit, brioche; high acid. | WSET
+FOOD: aperitif, canapés, seafood (said of the rosé and of the style's acidity). | DEC-ENG
+SERVE: 8-10; vintage 10-12. | WSET
+DRINK: leave out.
+BODY ACID TANNIN: 1 5 - | WF/champagne (by analogy)
+LABEL: english sparkling, english quality sparkling wine. Not: welsh (own PDO), british wine.
+
+TYPE: 104 Cabernet Sauvignon and Merlot, any country
+GRAPES: Cabernet Sauvignon and/or Merlot.
+TASTE: blackcurrant, black cherry, plum, chocolate, cedar, bay leaf. | WF/cabernet, WF/merlot
+FOOD: grilled meat, roast turkey, beef short rib, pizza. | WF/cabernet, WF/merlot
+SERVE: 15-20. | same
+DRINK: to 10. | WC, WF (both say 10 years or more for good ones; cheap ones much shorter, DE-STORE says basic dry wines within 3)
+BODY ACID TANNIN: 5 4 4 (Cabernet; Merlot alone 4 3 4) | same
+LABEL: cabernet, merlot. Not: cabernet franc alone, rose, and any classic name with its own entry (bordeaux, medoc and so on).
+
+TYPE: 105 Syrah and Shiraz, any country
+GRAPES: Syrah (= Shiraz).
+TASTE: blueberry, black plum, milk chocolate, tobacco, green peppercorn. | WF/syrah
+FOOD: lamb shawarma, gyros, five-spice pork, tandoori. | WF/syrah
+SERVE: 15-20. | WF/syrah
+DRINK: to 10. | WF/syrah (10+), WC (10-20)
+BODY ACID TANNIN: 5 3 4 | WF/syrah
+LABEL: syrah, shiraz. Not: petite sirah (another grape), rose, blends naming grenache first.
+
+TYPE: 106 Pinot Noir, any country
+GRAPES: Pinot Noir.
+TASTE: raspberry, cherry, mushroom, vanilla, forest floor, clove. | WF/pinot-noir
+FOOD: duck, salmon, richer meats. | WF/pinot-noir
+SERVE: 12-15. | WF/pinot-noir
+DRINK: to 5. | WC (3-5), WF (10+)
+BODY ACID TANNIN: 3 4 1 | WF/pinot-noir
+LABEL: pinot noir, spatburgunder, pinot nero. Not: rose, blanc de noirs, sparkling words.
+
+TYPE: 110 rosé, any country
+GRAPES: many; no rule.
+TASTE: strawberry, honeydew melon, watermelon, rose petal (Provence style). | WF-PRO
+FOOD: charcuterie, salads, light pasta, fresh fruit. | WF-PRO
+SERVE: 3-7. | WF-PRO
+DRINK: to 2. | DE-STORE (best young, not over 1-2), WF-PRO (3-5)
+BODY ACID TANNIN: 1 3 - | WF-PRO
+LABEL: rose, rosado, rosato. Not: champagne, cremant, sparkling words; "rose" inside a producer name is a risk.
+
+TYPE: 111 Riesling, any country
+GRAPES: Riesling.
+TASTE: lime, green apple, beeswax, jasmine, petrol. | WF/riesling
+FOOD: Indian and Asian spiced dishes, duck, pork, shrimp, crab (off-dry). | WF/riesling
+SERVE: 3-7. | WF/riesling
+DRINK: to 3. | WC (dry 1-3), WF (10+). Sweet and top wines last far longer. | DE-RIES
+BODY ACID TANNIN: 1 5 - | WF/riesling
+LABEL: riesling. Not: welschriesling, olaszrizling, riesling italico (other grapes; from memory, UVERIFISERT), sekt.
+
+TYPE: 112 Pinot Gris and Pinot Grigio, any country
+GRAPES: Pinot Gris.
+TASTE: white peach, lemon, melon, green almond. | WF/pinot-gris
+FOOD: seafood, salads, mild cheese; roast chicken or pork for fuller ones. | WF/pinot-gris
+SERVE: 7-12. | WF/pinot-gris
+DRINK: to 3. | WC (1-3), WF (3-5)
+BODY ACID TANNIN: 2 4 - | WF/pinot-gris
+LABEL: pinot gris, pinot grigio, grauburgunder, grauer burgunder. Not: rose, ramato (UVERIFISERT).
+
+TYPE: 113 white from Hungary
+GRAPES: typically Furmint and Hárslevelű; also Juhfark and aromatic blends. A named grape needs 85 %. | WF-HU, EU
+TASTE: lemon, green apple, ginger, smoke, green pepper (Furmint). | WF/furmint
+FOOD: herbed poultry or fish, sushi, dumplings. | WF/furmint
+SERVE: 7-12. | WF/furmint
+DRINK: leave out (Furmint only "10+").
+BODY ACID TANNIN: 1 5 - (Furmint) | WF/furmint
+LABEL: hungary, ungarn, magyar + furmint, harslevelu, juhfark, somlo. Not: aszu, puttonyos, szamorodni.
+
+TYPE: 109 red from Lebanon (Bekaa)
+GRAPES: typically blends of Cabernet Sauvignon, Syrah, Cinsault, Carignan, Merlot. | DEC-LEB
+TASTE: ripe sweet fruit, red plum, cherry, incense-like spice, opulent, strong tannins. | DEC-LEB
+FOOD: left out (no source).
+SERVE: left out.
+DRINK: left out.
+BODY ACID TANNIN: - 2 5 (from the article's words: tannin is key, acidity is hard to get) | DEC-LEB
+LABEL: lebanon, liban, bekaa, beqaa. Not: blanc, rose, arak.
+
+(104-106 and 110-113 are broad types; 109 is placed last here only.)
+
+MISSING per type
+74: ageing none; no end year. Tannin not given for any white, rosé or sparkling ("-").
+75: food; label rule needs care against 74.
+76: ageing rule by law.
+77: ageing.
+78: grapes, taste, food; body/acid borrowed from Champagne.
+79, 80, 81: Austrian DAC ageing rules; austrianwine.com answered 403, so no Austrian trade-body source.
+82, 83: 85 % rests on a newspaper (the MPI page was empty to curl and WebFetch).
+84, 85: 85 % rests on Halliday (winecompanion), a trade publication; taste is per grape, not per region.
+86, 88, 89: nothing regional in taste; only grape-level.
+87: none.
+90: none beyond grape-level taste.
+91, 92: Chilean text is a WIPO copy; SAG refused (403). Export 85 % unverified.
+93: "steen" unverified.
+94: drink years.
+95: blend and Cape blend definition; taste is Cabernet only.
+96: grapes.
+97: drink years; spec itself not read (Decanter instead).
+98: ageing.
+99: drink years; body/acid borrowed.
+104-106: none.
+109: body, food, serve, drink.
+110: taste/food are Provence.
+111, 112: none beyond the noted synonyms.
+113: drink years; no overview of Hungarian white law.
+Not on my list and not done: 1-73, 100-103, 107, 108, 114-117 (100, 101 and 108 are also outside my numbers: the brief named 104, 105, 106, 110-113 only, plus I did 109 as a bonus since 109 was not asked; drop it if another agent has it).
+
+Numbers for body/acid/tannin are my mapping of Wine Folly words: body Light 1, Medium-Light 2, Medium 3, Medium-Full 4, Full 5; acid Medium-Low 2 up to High 5; tannin Low 1, Medium 3, Medium-High 4.
+
+WC drink figures are general Australian per-grape ranges, applied here to other countries. That is a stretch worth knowing before they go into the app.
+
+SOURCE KEY (all read as raw page text with curl/pdftotext, not WebFetch summaries)
+EU https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019R0033
+EU-SPARK https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019R0934
+EU-SAN https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52022XC0331(03)
+WF/x https://winefolly.com/grapes/x/ (gruner = gruner-veltliner, cabernet = cabernet-sauvignon, sauvignon = sauvignon-blanc, chenin = chenin-blanc)
+WF/champagne https://winefolly.com/wines/champagne/
+WF-CAP https://winefolly.com/wines/cap-classique/
+WF-TOK https://winefolly.com/wines/tokaji-aszu/
+WF-PRO https://winefolly.com/wines/provence-rose/
+WF-HU https://winefolly.com/wine-regions/hungary/
+WC https://winecompanion.com.au/resources/cellaring/how-long-to-cellar-your-wine-for
+AU85 https://www.winecompanion.com.au/resources/australian-wine-industry/label-laws
+AU-OPT https://www.wineaustralia.com/regulation-compliance/compliance-guide/labelling/optional-labelling-information
+DE-PRAD https://www.winesofgermany.com/our-wine/quality-standards/quality-standard/449/pr%C3%A4dikat-categories
+DE-RIES https://www.deutscheweine.de/rebsorte/105/riesling
+DE-SPAT https://www.deutscheweine.de/rebsorte/94/sp%C3%A4tburgunder-pinot-noir
+DE-PGR https://www.deutscheweine.de/rebsorte/100/pinot-gris
+DE-PBL https://www.deutscheweine.de/rebsorte/110/pinot-blanc
+DE-SWEET https://www.deutscheweine.de/wein-probieren/195/levels-of-sweetness-in-german-wines
+DE-STORE https://www.deutscheweine.de/wein-probieren/190/wine-storage
+DE-SEKT https://www.winesofgermany.com/our-wine/wine-products/wine-product/259/sparkling-wine
+VDP https://www.vdp.de/en/the-wines/classification
+NZ85 https://businessdesk.co.nz/article/what-to-look-out-for-on-the-back-label-of-your-bottle-of-wine
+NZ-SB https://www.nzwine.com/en/winestyles/sauvignon-blanc/
+NZ-PN https://www.nzwine.com/en/winestyles/pinot-noir/
+US423 https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-27.xml?part=4&section=4.23
+US425 the same with section=4.25
+CA https://www.law.cornell.edu/regulations/california/17-CCR-17015
+OR https://oregon.public.law/rules/oar_845-010-0915
+UCD https://www.ucdavis.edu/news/researchers-discover-zinfandels-hidden-roots
+AR https://argentina.gob.ar/sites/default/files/2021/04/varietalidad_etiquetado_inv_publicacion.pdf (INV; quotes Res. 20/2020, which a later resolution may have replaced)
+CL https://www.wipo.int/wipolex/edocs/lexdocs/laws/es/cl/cl111es.pdf
+SA-CULT https://www.wosa.co.za/The-Industry/Wines-Of-Origin/The-Role-Of-Cultivar/
+SA-STYLE https://www.wosa.co.za/The-Industry/Varieties-and-Styles/Wine-Styles/
+SA-TOUR https://southafrica.net/gl/en/travel/article/south-africa-s-unique-grape-pinotage
+DEC-TOK https://www.decanter.com/learn/advice/tokaji-sweetness-measured-aszu-430218/
+UNESCO https://whc.unesco.org/en/list/1063/
+UK-PDO https://assets.publishing.service.gov.uk/media/5fd361f48fa8f54d6545da82/pfn-english-wine-pdo.pdf
+WSET https://wsetglobal.com/knowledge-centre/blog/2025/the-rise-of-english-sparkling-wine
+DEC-ENG https://www.decanter.com/premium/10-reasons-to-drink-english-sparkling-wine-482281/
+DEC-LEB https://www.decanter.com/wine-news/opinion/jefford-on-monday/red-wines-lebanon-bekaa-350774/
+
+
+======== german-overseas: THE CHECK ========
+
+**Result:** the biggest errors are in Tokaji ageing (type 97, out of date) and Australian "Cabernets" (85, incomplete). The rest are mostly label matching and figures for better wines printed for everyday ones. The 1737 decree, the 1925 crossing and the Zinfandel DNA story all hold. Three of the weak points now have better sources. Read as raw page or PDF text unless noted.
+
+**Better sources to swap in**
+- NZ 85 % (82, 83) holds: Wine Regulations 2021 reg 43(2)-(4), FAOLEX copy, https://faolex.fao.org/docs/pdf/nze208722.pdf
+- Australia 85 % (84, 85) holds: Wine Australia Regulations 2018 ss 25-26, compilation 01/01/2025, https://www.legislation.gov.au/F2018L00286/2025-01-01/2025-01-01/text/original/pdf
+- 95 GRAPES, Cape blend no longer unverified: WOSA calls it "an evolving term which generally denotes a red blend with Pinotage ... 30 to 70 percent" (usage, not law), https://www.wosa.co.za/The-Industry/Varieties-and-Styles/Red-Wine-Varieties/ . The same page confirms Perold, 1925.
+- 93 LABEL: "steen" is verified. SA-CULT lists "Chenin blanc (Steen)".
+
+**Story checks**
+- 97: UNESCO says the 1737 decree of Emperor Charles VI "established the area as a closed wine region", and the delimitation is "among the first in the world". OK.
+- 94: 1925, Pinot Noir x Cinsaut, the four vines nearly on the bonfire and rescued all match. SA-TOUR is the state tourism body, so name it.
+- 87: December 2001, the two Zagreb scientists and Crljenak all match. The only source is UC Davis, the researcher's own university, so name it. Later naming research: not checked.
+
+**Problems**
+- 97 AGEING: OUTDATED - Aszú 24 months with 18 in barrel; Szamorodni 12 months with 6 in oak - the spec (version 10a, harvest Aug 2024 to Aug 2025) has Aszú minimum 18 months in barrel, sale from 1 January of the third year after harvest; Szamorodni 6 months in barrel (the dry one's figure has a footnote mark in the text) - https://boraszat.kormany.hu/akadalymentes/download/1/40/53000/TOKAJ%20term%C3%A9kle%C3%ADr%C3%A1s%20%2810a%20v%C3%A1ltozat%29%20korr.pdf - drop "24" and "12". An EU amendment was approved on 2 July 2026 (Reg 2026/1556). I could not open its specification; trade press says 18 and 6: https://www.thedrinksbusiness.com/2026/03/tokaj-appellation-rules-revised-in-hungary/
+- 97 LABEL: UNSURE - "eszencia" only - English labels may write "Essencia" - add it.
+- 85 GRAPES: WRONG (incomplete) - "Cabernets" means 85 % Cab Sauvignon, Franc and/or Ruby - it may also mean 85 % Bordeaux grapes (incl. Merlot, Malbec, Petit Verdot) with at least one Cabernet - AU-OPT - add the second meaning.
+- 74/75/79 LABEL: UNSURE - only "spatlese", "gruner", "grosses gewachs" - export spellings "Spaetlese", "Gruener", "Gewaechs" would be missed - add them.
+- 75 LABEL: UNSURE - riesling + trocken - also catches Austrian Riesling marked trocken (type 80) - forbid the Austrian words.
+- 75 DRINK: UNSUPPORTED for everyday wine - to 10 - DE-STORE: basic dry within 3 years, 5-10 is premium - to 3, or limit 10 to GG.
+- 76 FOOD: UNSURE - roast, game, cheese - the page says this of the stronger ones ("Kräftige Varianten") - DE-SPAT.
+- 77 FOOD: UNSUPPORTED - printed for both grapes - the list is for dry Grauburgunder Kabinett and Spätlese only. Weissburgunder's page says seafood, fish, veal, pork, poultry - https://www.deutscheweine.de/rebsorte/110/pinot-blanc - split or use the common items.
+- 77/112 LABEL: "rulander" is mentioned for 77 but listed in neither word list.
+- 78 BODY and 99 BODY: UNSUPPORTED - taken from Champagne - no page about Sekt or English wine - print "-" or mark as analogy.
+- 80 LABEL: WRONG - osterreich/wachau/kamptal/kremstal - misses "Austria" and "Niederösterreich" (one word, so "osterreich" does not match).
+- 80 FOOD: UNSUPPORTED - duck, pork, shrimp - stated for off-dry; most Austrian Riesling being dry is my assumption - WF/riesling.
+- 83 LABEL: WRONG - forbids only sauvignon, rose - a sparkling or blanc de noirs Marlborough Pinot Noir matches - forbid brut, sparkling, blanc.
+- 84 LABEL: UNSURE - a Grenache Shiraz Mourvèdre from Barossa matches - forbid grenache.
+- 85/86/95 LABEL: WRONG - "cabernet" + place - catches Cabernet Franc - forbid "franc".
+- 88 LABEL: UNSURE - a "Brut" Chardonnay matches - forbid brut.
+- 93 FOOD: UNSURE - Asian dishes and pork belly with apple - the page ties this to a richer, sweeter Chenin - WF/chenin.
+- 93 LABEL: WRONG - forbids "cap classique" - also forbid "mcc".
+- 98 LABEL: WRONG - "santorini, assyrtiko" - "santorini" alone catches Santorini reds; "assyrtiko" alone catches other regions - require both.
+- 105 LABEL: UNSURE - "blends naming grenache first" cannot be written as word lists - forbid grenache.
+- 110 LABEL: WRONG - rose, rosado, rosato - misses Weissherbst.
+- 113 LABEL: WRONG - needs hungary/ungarn/magyar or somlo (as I read it) - "Tokaji Furmint" has none of these, and 97 excludes it too - add tokaj/tokaji + furmint/harslevelu.
+
+**OK (opened and holding)**
+- 74 OK: grapes, ageing, taste, food, serve, drink, body/acid
+- 75 OK: sugar limits, GG class, VDP date, taste, serve, body
+- 76 OK: grapes, VDP ageing, taste (Wine Folly; the German page lists other fruit), serve, drink, body
+- 77 OK: grapes, taste, serve, drink, body
+- 78 OK: 6/9 months (applies to non-PDO quality sparkling too), Winzersekt, serve, drink
+- 79 OK: grapes, taste, food, serve, drink, body
+- 80 OK: grapes, taste, serve, drink
+- 81 OK: taste, food, serve, drink, body; label should indeed be two entries
+- 82 OK: grapes, taste, food, serve, drink, body
+- 83 OK: grapes, taste, food, serve, drink, body
+- 84 OK: grapes, taste, food, serve, drink, body
+- 85 OK: taste, food, serve, drink, body
+- 86 OK: 75/85/100 %, taste to body
+- 87 OK: all fields
+- 88 OK: grapes, taste, food, serve, drink, body
+- 89 OK: 90 % Oregon, 75 % federal, taste to body
+- 90 OK: 85 % (INV 2021 document; a search found no repeal), taste to body
+- 91 and 92 OK: 75 % in the copy dated 25-05-2018. The 2025 and July 2026 amendments I opened show no change to it. The current consolidated text was not read (API needs a key). 92 other fields hold. Export 85 % still unverified.
+- 93 OK: grapes, taste, serve, drink, body
+- 94 OK: grapes, taste, food, serve, body, story
+- 95 OK: taste to body (Cabernet generally)
+- 96 OK: all fields opened (ageing, taste, food, serve, drink, body, label)
+- 97 OK: grapes, 120/150 g/l, taste, food, serve, body, story
+- 98 OK: 85 % and Aidani/Athiri, taste, food, serve, drink, body
+- 99 OK: grapes, 9 months, taste, food, serve
+- 104, 105, 106 OK: taste, food, serve, drink, body
+- 110, 111, 112 OK: taste, food, serve, drink, body
+- 113 OK: taste, food, serve, body
+
+**Not opened or uncertain**
+- 109 skipped as told.
+- eur-lex.europa.eu blocked curl. I read the EU acts at publications.europa.eu in their original versions, so later EU amendments are unchecked.
+- "welschriesling" and the other synonyms in 111 and the "ramato" exclusion in 112 are unchecked.
+- Label findings come from reading the word lists, not from running the app's matcher.
+
+
+
+======== second round: Spain, Portugal, France, Germany: AS GATHERED ========
+
+TYPE: A1 Garnacha from Spain, without a named area
+GRAPES: Garnacha (Grenache), no rule (broad type). The grape's roots are in north-eastern Spain. | https://winefolly.com/grapes/grenache/
+AGEING: no rule (broad type).
+TASTE: stewed strawberry, grilled plum, blood orange, dried herbs, leather; dry, warm in alcohol | https://winefolly.com/grapes/grenache/
+FOOD: roast meat with five-spice, roast vegetables with cumin | https://winefolly.com/grapes/grenache/
+SERVE: 15-20 | https://winefolly.com/grapes/grenache/
+DRINK: to 5 (everyday red wine; the grape page's 10+ is left out as top-wine figure) | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/
+BODY ACID TANNIN: 4 3 3 | https://winefolly.com/grapes/grenache/
+LABEL: "garnacha", red, country Spain. Not: blanca, blanc, rosado, rose, tintorera (another grape), and any area name we know (rioja, navarra, borja, calatayud, carinena, priorat, montsant etc.). "grenache" is the French/other-country spelling.
+STORY:
+
+TYPE: A2 Mencía from Bierzo
+GRAPES: Bierzo red: at least 85 % of Mencía, Garnacha Tintorera, Estaladiña and/or Merenzao together; the rest other authorised grapes. So the area rule does not demand 85 % Mencía alone. | https://www.mapa.gob.es/images/es/bierzo_2021_07_23_tcm30-210779.pdf
+AGEING: no rule for young red. A wine counts as aged after at least 3 months in barrel. Month minimums for crianza/reserva/gran reserva are not stated in the pliego (it refers to general law, not read: UVERIFISERT). | same
+TASTE: sour cherry, red currant, violet, liquorice, pepper, fresh, mineral | https://winefolly.com/grapes/mencia/
+FOOD: cured cheese, charcuterie, meat stew, pepper steak | https://winefolly.com/grapes/mencia/
+SERVE: 12-15 | https://winefolly.com/grapes/mencia/
+DRINK: to 5 (everyday red). Wine Folly: most 3-7, the best Bierzo ten or more. | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/ and https://winefolly.com/grapes/mencia/
+BODY ACID TANNIN: 3 4 3 | https://winefolly.com/grapes/mencia/
+LABEL: "bierzo" or "mencia" + "bierzo"; red. Not: godello, blanco, rosado, clarete. "mencia" alone also fits Ribeira Sacra, Valdeorras and others, so require "bierzo".
+STORY:
+
+TYPE: A3 Verdejo from Spain outside Rueda
+GRAPES: Verdejo, no rule (broad type). Grown almost only in Rueda. | https://winefolly.com/grapes/verdejo/
+AGEING: no rule (broad type).
+TASTE: lime, honeydew melon, white peach, fennel, bitter grapefruit pith; dry | https://winefolly.com/grapes/verdejo/
+FOOD: fish tacos, chicken with lime, carnitas (pork) | https://winefolly.com/grapes/verdejo/
+SERVE: 3-7 | https://winefolly.com/grapes/verdejo/
+DRINK: to 2 (everyday white, 2-3). Grape page says 3-5. | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/ and https://winefolly.com/grapes/verdejo/
+BODY ACID TANNIN: 1 4 1 | https://winefolly.com/grapes/verdejo/
+LABEL: "verdejo"; white, Spain. Not: rueda (own type). "verdelho" is another grape; whole-word matching does not confuse them.
+STORY:
+
+TYPE: A4 Godello (Valdeorras)
+GRAPES: a Valdeorras white labelled "godello" is Godello only. (Sparkling white: at least 85 % Godello.) | https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/DOP_VALDEORRAS_Prego_Condici%C3%B3ns_outubro_2024_GAL.pdf
+AGEING: no minimum for the young wine. Barrica, crianza, reserva and gran reserva are permitted terms; months not stated in the pliego. | same
+TASTE: grapefruit, lemon, quince, green apple, pear, white flowers, saline and mineral | https://winefolly.com/grapes/godello/
+FOOD: grilled prawns with citrus and herbs, roast turkey, seafood | https://winefolly.com/grapes/godello/
+SERVE: 7-12 | https://winefolly.com/grapes/godello/
+DRINK: to 3 (Wine Folly: within a few years; box says 3-5) | https://winefolly.com/grapes/godello/
+BODY ACID TANNIN: 3 4 1 | https://winefolly.com/grapes/godello/
+LABEL: "godello" or "valdeorras" + "godello". Not: mencia, tinto. Godello is also grown in Bierzo and elsewhere, so without "valdeorras" the region is not certain. "valdeorras" alone can be red.
+STORY: Valdeorras started a programme in the 1970s to replant and recover its own grapes after the old vineyards had been lost and replaced. | Valdeorras pliego above
+
+TYPE: A5 Txakoli (Getariako, Bizkaiko, Arabako)
+GRAPES: mainly Hondarrabi Zuri (white) and Hondarrabi Beltza (red). Also allowed include Petit Courbu (Zerratia), Gros and Petit Manseng, Sauvignon, Riesling, Chardonnay (list varies by DO). A wine named after one variety needs at least 85 % of a recommended grape (Getaria, Araba). | https://euskadi.eus/contenidos/informacion/dop_txakoli_getaria/eu_dapa/adjuntos/PLIEGO-CR-GT_29-06-2011.pdf , https://www.euskadi.eus/contenidos/informacion/dop_txakoli_araba/eu_dapa/adjuntos/PLIEGO-CR-AT_28-06-2011.pdf , https://www.euskadi.eus/contenidos/informacion/dop_txakoli_bizkaia/es_dapa/adjuntos/BIZKAIKO-TXAKOLINAren-pliegoak-20241128-consolidado.pdf
+AGEING: no rule for the young wine. Bizkaia's aged category: at least 5 months. | Bizkaia pliego
+TASTE: green apple, citrus, lime, herbs, high acidity, lightly fizzy, salty | Araba and Getaria pliegos; https://www.foodswinesfromspain.com/en/wine/articles/2020/september/txakoli-food-wine-pairing
+FOOD: raw oysters, ceviche, grilled prawns, sushi | https://winefolly.com/wines/txakoli-white/ and the foodswinesfromspain article
+SERVE: 3-7 | https://winefolly.com/wines/txakoli-white/
+DRINK: to 2 (everyday white). Wine Folly Txakoli page says 3-5. | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/
+BODY ACID TANNIN: 1 5 1 | https://winefolly.com/wines/txakoli-white/
+LABEL: any of "txakoli", "txakolina", "chacoli" (also with "getariako", "getaria", "bizkaiko", "arabako"). Not: tinto, beltza, rosado, rose, ardoa/espumoso for a white entry.
+STORY: Txakoli is recorded on the Gipuzkoa coast from the early 1500s; a court ruling from 1520 concerns barrels of it. | Getaria pliego
+
+TYPE: A6 sweetened sherry: medium and cream
+GRAPES: fortified "generoso" wine that has been sweetened; grapes of the DO are mainly Palomino, plus Pedro Ximénez and Moscatel. Sugar: Medium 4 to under 115 g/l, Cream 115-140 g/l. Alcohol 15-22 %. No grape percentage for these two. | https://www.sherry.wine/documents/595/21052026_Pliego_Jerez.pdf
+AGEING: average at least 24 months (fortified wines of the DO) | same
+TASTE: nuts, caramel, raisins; Medium lightly to fully sweet, amber to brown; Cream sweet, mahogany | same
+FOOD: Medium: pâté, quiche, spicy curry. Cream: blue cheese, foie gras, pastries or ice cream | https://www.sherry.wine/sherry-wine/sweet-sherry-wines/medium , https://www.sherry.wine/sherry-wine/sweet-sherry-wines/cream
+SERVE: Medium 12-14, Cream 10-12 | same two pages
+DRINK:
+BODY ACID TANNIN:
+LABEL: ("cream" or "medium") together with "sherry", "jerez" or "xeres". Never "cream"/"medium" alone ("medium dry/sweet" is on other wines; "cream" is on liqueurs). Not: pale (Pale Cream is another, biologically aged type), fino, manzanilla, brandy, liqueur.
+STORY:
+
+TYPE: A7 white port
+GRAPES: white Douro grapes, among them Malvasia Fina, Gouveio, Rabigato, Viosinho, Síria (Códega). No minimum share seen. Alcohol 19-22 %; "light dry" white may be 16.5 %. | https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/5712 , https://www.ivdp.pt/en/wines/port-wines/introduction/
+AGEING: no minimum read for standard white (UVERIFISERT). Age statements 10, 20, 30, 40 years and Colheita exist. | https://www.ivdp.pt/en/wines/port-wines/special-categories/
+TASTE: honey, dried fruit, quince, spiced pear, almond, vanilla; young ones fresher | https://www.ivdp.pt/en/wines/port-wines/introduction/ , https://winefolly.com/wines/port-white/
+FOOD: toasted almonds, smoked salmon, grilled salmon or salad, creamy soup | https://www.ivdp.pt/en/wines/port-wines/choose-and-enjoy/
+SERVE: 6-10 | same
+DRINK:
+BODY ACID TANNIN: 4 4 1 | https://winefolly.com/wines/port-white/
+LABEL: ("porto" or "port") together with "white", "branco" or "blanc". Not: douro (table wine; a Douro branco may carry "Porto" in an address), tawny, ruby, rose, tinto. "portugal" is a different word.
+STORY:
+
+TYPE: A8 Crémant de Bordeaux
+GRAPES: white: Sémillon, Sauvignon blanc and gris, Muscadelle, Cabernet Franc, Cabernet Sauvignon, Carmenère, Malbec, Merlot, Petit Verdot as main grapes, at least 70 % of the blend; accessory Colombard, Merlot blanc, Ugni blanc. | https://info.agriculture.gouv.fr/boagri/document_administratif-3652cd39-fed9-448d-a752-c09c686ce56d/telechargement (2021)
+AGEING: at least 9 months on the lees; sold no earlier than 12 months after bottling | same
+TASTE: fresh, lively, fruity, fine bubbles; with lees age butter and toast | same
+FOOD: oysters and shellfish, fish, fresh cheese, fruit desserts | https://www.bordeaux.com/fr/mag/blog/on-deguste-bordeaux-les-cremants-de-bordeaux-des-bulles-a-decouvrir-pour-toutes-les-occasions/
+SERVE: 3-7 (crémant in general) | https://winefolly.com/wines/cremant/
+DRINK: to 3 (crémant in general, 3-5) | same
+BODY ACID TANNIN: 1 5 1 (crémant in general) | same
+LABEL: "cremant" + "bordeaux". Not: rose.
+STORY: Sparkling winemaking grew up from the 1800s in old stone quarries along the Garonne and Dordogne, where the temperature hardly changes. | cahier des charges above
+
+TYPE: A9 Crémant du Jura
+GRAPES: Pinot Gris, Pinot Noir, Poulsard, Trousseau, Chardonnay, Savagnin. White: Chardonnay, Pinot Noir and Trousseau at least 70 % together. | https://info.agriculture.gouv.fr/boagri/document_administratif-3639eb82-2655-461f-a811-87ed70ec6303/telechargement (2019)
+AGEING: at least 9 months on the lees; sold no earlier than 12 months after bottling | same
+TASTE: apple, brioche, hazelnut, delicate; also hawthorn and elderflower | same; https://www.jura-vins.com/le-delicat-cremant-du-jura.htm
+FOOD: fried food, soft cheese, salty appetisers (crémant in general) | https://winefolly.com/wines/cremant/
+SERVE: 3-7 (crémant in general) | same
+DRINK: to 3 (crémant in general) | same
+BODY ACID TANNIN: 1 5 1 (crémant in general) | same
+LABEL: "cremant" + "jura". Not: rose.
+STORY: Sparkling wine is recorded in the Jura from the early 1600s, and in 1734 a winegrower in Poligny wrote down his method. | cahier des charges above
+
+TYPE: A10 white Côtes de Gascogne
+GRAPES: many allowed, chiefly Colombard, Ugni blanc, Gros Manseng, Sauvignon, Petit Manseng; no minimum share seen | https://info.agriculture.gouv.fr/boagri/document_administratif-72ef82d0-3baf-4cc9-b5d7-f8559309f96e/telechargement (2025); https://www.vins-cotes-gascogne.fr/les-curieux/vin-blanc-sec/
+AGEING: no rule found
+TASTE: citrus, exotic fruit, peach, pear, apricot, fresh and lively | same two
+FOOD: prawns, grilled fish, ceviche or sushi, charcuterie | trade body page
+SERVE: 8-10 | same
+DRINK: to 1 (best within a year, keeps up to 2) | same
+BODY ACID TANNIN:
+LABEL: "cotes" + "gascogne". Not: rouge, rose, moelleux, doux, surmuris, armagnac, floc.
+STORY:
+
+TYPE: A11 white Côtes du Rhône
+GRAPES: Bourboulenc, Clairette, Grenache blanc, Marsanne, Roussanne, Viognier at least 80 % of plantings together; also Clairette rose, Grenache gris, Piquepoul, Ugni blanc | https://info.agriculture.gouv.fr/boagri/document_administratif-0a35319f-f582-456a-bc41-dad3dd4ceb28/telechargement (2024)
+AGEING: no rule found
+TASTE: flowers, sometimes exotic fruit, round, dry | same
+FOOD: raclette, foie gras (both pages speak mainly of Villages whites and Viognier) | https://www.cotesdurhone.com/en/tasting/which-wine-pair-raclette-cotes-du-rhone-wines-will-melt-your-heart , https://www.cotesdurhone.com/en/which-wine-goes-well-foie-gras-best-pairings-cotes-du-rhone-wines
+SERVE: 10-13 | https://www.cotesdurhone.com/en/tasting/taste-wines-chilled
+DRINK: to 2 (everyday white) | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/
+BODY ACID TANNIN:
+LABEL: "cotes" + "rhone", white. Not: rouge, rose, villages. Most labels do not print "blanc", so the model must confirm the colour.
+STORY:
+
+TYPE: A12 Viognier, any country
+GRAPES: Viognier (broad type); from the northern Rhône, now widely grown in warm areas | https://winefolly.com/grapes/viognier/
+AGEING: no rule (broad type).
+TASTE: peach, tangerine, mango, honeysuckle, rose; full, oily, usually dry | same
+FOOD: chicken tagine with apricot and almond, scallops, delicate meat with citrus or basil | same
+SERVE: 7-12 | same
+DRINK: to 2 (everyday white). Grape page says 3-5. | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/
+BODY ACID TANNIN: 5 2 1 | https://winefolly.com/grapes/viognier/
+LABEL: "viognier". Not: condrieu, syrah, shiraz (red co-ferments), and blend partners such as chardonnay, roussanne, marsanne.
+STORY:
+
+TYPE: A13 Gewürztraminer, any country
+GRAPES: Gewürztraminer (broad type) | https://winefolly.com/grapes/gewurztraminer/
+AGEING: no rule (broad type).
+TASTE: lychee, rose, grapefruit, ginger, spice; dry to sweet, low acidity | same
+FOOD: Munster or Gorgonzola, Moroccan or Middle Eastern meat with nuts and dried fruit; sweet styles with mango sorbet or baklava | same
+SERVE: 6-8 (the page's box; its text says 4-6) | same
+DRINK: to 2 (everyday white). Grape page says 3-5. | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/
+BODY ACID TANNIN: 3 1 1 | https://winefolly.com/grapes/gewurztraminer/
+LABEL: "gewurztraminer" (also "gewurz"). Not: vendanges, tardives, nobles, auslese, eiswein (sweet late harvest). "traminer" alone may be a non-aromatic grape.
+STORY:
+
+TYPE: A14 red Ventoux and Luberon
+GRAPES: Ventoux: Grenache, Syrah, Cinsault, Mourvèdre, Carignan as main grapes, accessory at most 20 % of plantings; blend of at least two. Luberon: Grenache + Syrah at least 60 %, Syrah at least 20 %. | https://info.agriculture.gouv.fr/boagri/document_administratif-388160e1-3c7f-41a8-987b-04c846cd7601/telechargement , https://info.agriculture.gouv.fr/boagri/document_administratif-bd7aab43-51a7-47e4-8936-f997179f2c71/telechargement
+AGEING: no rule found
+TASTE: red fruit, blackcurrant, spice, truffle with age; round, supple, fresh | Luberon cahier; https://www.vins-rhone.com/en/aoc-ventoux
+FOOD: meat, charcuterie (Luberon); roast meat and vegetables with cumin (main grape Grenache) | https://www.vins-luberon.fr/fr/les-vins-du-luberon , https://winefolly.com/grapes/grenache/
+SERVE: 15-20 (main grape Grenache; no area figure read) | https://winefolly.com/grapes/grenache/
+DRINK: to 5 (everyday red) | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/
+BODY ACID TANNIN: 4 3 3 (borrowed from Grenache; drop if borrowed levels are not wanted) | https://winefolly.com/grapes/grenache/
+LABEL: "ventoux" or "luberon", red. Not: blanc, rose, muscat.
+STORY: Mont Ventoux has been a UNESCO biosphere reserve since 1990. | Ventoux cahier
+
+TYPE: A15 Silvaner from Germany
+GRAPES: Silvaner; strongest in Rheinhessen and Franken | https://www.deutscheweine.de/rebsorte/108/silvaner
+AGEING: no rule (broad type).
+TASTE: herbs, gooseberry, fresh hay, gentle fruit, earthy, mild acid | same
+FOOD: asparagus, fish, fruity salads, light meat with fresh herbs | same; https://winefolly.com/grapes/silvaner/
+SERVE: 10-12 (Wine Folly says 3-7) | https://www.deutscheweine.de/rebsorte/108/silvaner
+DRINK: to 2 (everyday white). Grape page says 3-5. | https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/
+BODY ACID TANNIN: 2 4 1 (the German Wine Institute calls the acid mild, which argues for 2 or 3) | https://winefolly.com/grapes/silvaner/
+LABEL: "silvaner" or "sylvaner", country Germany ("sylvaner" is also used in Alsace). Not: muller, rivaner.
+STORY: Silvaner vines were planted at Castell near Würzburg in 1659. | https://www.deutscheweine.de/rebsorte/108/silvaner
+
+TYPE: A16 Müller-Thurgau (Rivaner) from Germany
+GRAPES: Müller-Thurgau; a label saying Rivaner usually means a dry, young, light wine | https://www.deutscheweine.de/rebsorte/104/m%C3%BCller-thurgau
+AGEING: no rule (broad type).
+TASTE: flowers, gentle muscat, apple, pear, soft herbs, mild acid | same
+FOOD: delicate dishes, mushroom tart, roast pork, poultry | same; https://winefolly.com/grapes/muller-thurgau/
+SERVE: 3-7 | https://winefolly.com/grapes/muller-thurgau/
+DRINK: to 2 (best in the first years; Wine Folly 1-3) | both pages
+BODY ACID TANNIN: 1 3 1 (the German Wine Institute says medium body and mild acid) | https://winefolly.com/grapes/muller-thurgau/
+LABEL: "rivaner", or "muller" + "thurgau" (the hyphen splits into two words). Never "muller" alone: it is a common producer name, mostly on Riesling.
+STORY: Hermann Müller from Thurgau bred the grape at Geisenheim; DNA work later showed the parents are Riesling and Madeleine Royale, not Silvaner as the name Rivaner suggests. | https://www.deutscheweine.de/rebsorte/104/m%C3%BCller-thurgau
+
+MISSING AND UNCERTAIN
+A1: story.
+A2: crianza/reserva months; story.
+A3: story.
+A4: month rules for the aged terms; a 2025 EU amendment (rosé, analysis limits) was only skimmed.
+A5: Getaria and Araba pliegos read are the 2011 versions; EUR-Lex reportedly has a later Araba amendment (search result only, UVERIFISERT).
+A6: drink years, body/acid/tannin, story.
+A7: white-port ageing minimum, drink years, story.
+A8: serving, drink years and levels are for crémant in general. A 2021 text is the newest found.
+A9: food, serving, drink years and levels are for crémant in general. jura-vins.com says Chardonnay at least 50 % in the white, which does not match the 70 % three-grape rule in the 2019 cahier; I used the cahier.
+A10: ageing rule, levels, story.
+A11: ageing rule, levels, story; no food source for plain white Côtes du Rhône.
+A12: story.
+A13: story.
+A14: area serving temperature. Hachette did not load; search snippets gave 15 for both (UVERIFISERT).
+A15, A16: nothing major.
+General: hachette-vins.com timed out all session and is not used. Pages and PDFs were downloaded raw (curl, pdftotext) and read through text extracts and keyword search, not cover to cover. Sources marked "everyday" or "in general" describe the group, not the type.
+
+
+======== second round: Spain, Portugal, France, Germany: THE CHECK ========
+
+**Result:** the rule figures mostly hold. The real faults are in the LABEL lines (A1, A4, A7, A12, A16), plus Gewürztraminer SERVE and a few DRINK and GRAPES wordings. All cited URLs were downloaded again as raw HTML or PDF text. PDFs were read by keyword and passage, not cover to cover.
+
+**LABEL**
+The app matches producer-stripped wine, cuvée and region words (`guide.For`), so region words count.
+
+- A7 LABEL: WRONG. File forbids "douro". Port is a Douro wine and the region read is often "Douro", so ordinary white ports would be missed. Correct: drop "douro", require porto/port plus white/branco/blanc and kind fortified. "Lágrima" whites without a colour word are still missed.
+- A16 LABEL: WRONG. No country condition, so Italian or Luxembourg Müller-Thurgau/Rivaner gets the German type. Correct: require country Germany. Also accept "mueller".
+- A4 LABEL: WRONG. "godello" alone would file Bierzo and other Godello under Valdeorras, with its rules. Correct: require "valdeorras" + "godello", or name the type just Godello and drop the Valdeorras claims.
+- A1 LABEL: WRONG (misses other wines). Blends such as "Tempranillo Garnacha" match. Also forbid tempranillo, syrah, cabernet, merlot, carinena, and require origin red and Spain.
+- A12 LABEL: UNSURE. Add origin white. "vendanges tardives" and "late harvest" are not excluded.
+- A13 LABEL: add late, harvest, passito, spatlese, beerenauslese, trockenbeerenauslese, grains (my label knowledge, not from a source). "Traminer Aromatico" labels are missed.
+- A10 LABEL: require origin white, since many reds print no "rouge". Forbid "mousseux". Sweet "Premières Grives" bottlings print none of the forbidden words (from memory, unverified).
+- A15 LABEL: add auslese, eiswein, sekt as forbidden.
+- A5 LABEL: UNSUPPORTED. "ardoa" as a marker of sparkling: none of the three pliegos contains it. From memory it is Basque for "wine". Forbid "aparduna"/"espumoso" instead (also unverified).
+
+**GRAPES**
+- A2: OK as written. The 85 % (Mencía, Garnacha Tintorera, Estaladiña, Merenzao together) is of the red **wine**. The 75 % Mencía elsewhere in the pliego is vineyard.
+- A4: OK. Godello-only and 85 % sparkling are of the **wine**.
+- A8: OK. 70 % principal grapes is of the **blend**. A separate **vineyard** rule caps accessories at 30 %.
+- A9: the cahier is right for the bottle: white, Chardonnay + Pinot Noir + Trousseau at least 70 % of the **cuvée**. The jura-vins.com "Chardonnay at least 50 %" does not match it. No vineyard share found. An INAO draft amendment dated 18.06.2026 exists (search result only; the PDF timed out twice), not shown as adopted.
+- A11: OK. 80 % is of the **vineyard**.
+- A14: OK, but both shares are of the **vineyard**. Say so for Luberon too (Grenache+Syrah 60 %, Syrah 20 %). Wine rule for both: at least two grapes.
+- A5: the 85 % single-variety rule is also in Bizkaia (file says Getaria, Araba). Petit Manseng and Sauvignon are not in the Getaria 2011 list. In Bizkaia, Petit Courbu is a principal grape. The 20 % cap on authorised grapes is of **vineyard** processed.
+
+**AGEING**
+- A6: OK. 2 years average, add "in oak". https://www.sherry.wine/documents/595/21052026_Pliego_Jerez.pdf (consolidated May 2026). Sugar: Medium 4 to under 115, Cream 115 to 140, Pale Cream 50 to under 115 g/l, all correct. The trade body's Medium page says 5 and 45; the pliego's 4 and 50 win.
+- A7: UNSURE, do not print a minimum. Regulamento 242/2010 shows minimums for Colheita (7 years) and others; I found none for ordinary white. A search summary says Regulamento 3/2022 replaced it, which I did not open. https://www.ivdp.pt/pt/docs/Regulamento%20n%C2%BA%20242%20de%202010%20-%20Protec%C3%A7%C3%A3o%20e%20apresenta%C3%A7%C3%A3o%20das%20DO%20e%20IG%20da%20RDD%20e%20das%20categorias%20especiais%20de%20vinho%20do%20Porto%20(2).pdf
+
+**SERVE, DRINK, BODY**
+- A13 SERVE: WRONG. File "6-8". The page gives 38-45°F, which is about 3-7 °C; its text says 4-6 and its box 6-8. Correct: 3-7. https://winefolly.com/grapes/gewurztraminer/
+- A16 DRINK: UNSUPPORTED. File "to 2"; the German Wine Institute says "first years", Wine Folly 1-3. "to 2" comes only from the general everyday-white page. Print 3, or label it general.
+- A15 BODY ACID: UNSURE. Acid 4 is Wine Folly's "medium-high"; the German Wine Institute says mild. Use 3 or leave out.
+- DRINK elsewhere: the earlier general year is fair to print for A1, A2, A3, A5, A11, A12, A13, A14, A15 (grape pages say the same or longer). A4 "to 3": the page says "within a few years of purchase", not of vintage; the box says 3-5. A10 "to 1" holds. A8/A9 "to 3" is crémant in general.
+- Levels: the Wine Folly pages show the steps given for A1, A2, A3, A4, A5, A7, A8, A12, A13, A14 (Grenache), A15, A16.
+
+**STORY**
+- A4: OK. 1974 idea (REVIVAL), started 1976. The text is the DO's own specification (interested source), so name it.
+- A5: OK. 1509 and 1520 are there; the 1520 ruling seized Donostia council goods over 3.5 pipas of chacolí. Interested source (Getaria Consejo Regulador), and it speaks of Gipuzkoa only, not Bizkaia or Araba.
+- A8: OK (galleries along Garonne and Dordogne, sparkling from the 19th century). Producers' own specification.
+- A9: OK (early 1600s; 1734, Poligny, a "vin gris" in the Champagne manner). Same caveat.
+- A14: OK, 1990. Same caveat.
+- A15: OK, 1659 Castell ("first planted"). German wine marketing body.
+- A16: OK.
+
+**OK (opened and holding)**
+- 1 OK: grapes text, taste, food, serve, drink, levels.
+- 2 OK: grapes, ageing (3 months in barrel), taste, food, serve, drink, levels. The pliego at that URL is the 2026 revision. Label holds.
+- 3 OK: all lines.
+- 4 OK: grapes, ageing, taste, food, serve, levels, story.
+- 5 OK: ageing, taste, food, serve, drink, levels, story.
+- 6 OK: sugar, alcohol, ageing, taste (raisins and mahogany are Cream only), food, serve (Cream page says both 12 and 10-12), label.
+- 7 OK: grapes, alcohol, taste, food, serve 6-10 (Wine Folly says 7-12), levels.
+- 8 OK: all lines; serve, drink, levels are general crémant.
+- 9 OK: grapes, ageing, taste, food, story, label.
+- 10 OK: grapes list, taste, food, serve, drink.
+- 11 OK: grapes, taste (including "dry"), serve, drink, label. FOOD words are on the pages, and the foie gras page also names a plain Côtes du Rhône blanc.
+- 12, 13 OK: grapes, taste, food; 12 also serve, levels.
+- 14 OK: grapes, taste, food, serve (Grenache), drink, story, label.
+- 15 OK: grapes, taste, food, serve 10-12, story.
+- 16 OK: grapes, taste, food, serve, levels, story.
+
+**Not checked:** later amendments for Getaria and Araba txakoli (only the 2011 texts read), Valdeorras 2025 EU amendment, newer Ventoux, Luberon or Côtes du Rhône texts. For Crémant de Bordeaux a search found nothing after 2021 (search summary only).
+
+
+======== second round: Italy and others: AS GATHERED ========
+
+All 16 entries for list B are below. Grapes and ageing were read in the MASAF PDFs and the EU register technical files. Taste, food, serving, years and levels come from Wine Folly, consortia, winesofgreece and Systembolaget, read as raw HTML or PDF with curl.
+
+Source keys:
+- M = MASAF consolidated disciplinari, https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625 (7z archives; file name = denomination)
+- WF = https://winefolly.com/grapes/ (WFw = https://winefolly.com/wines/)
+- SB = https://www.systembolaget.se/produkt/vin/ (one bottle per page, so it is one example of the type)
+- AGE = https://winefolly.com/tips/how-to-tell-if-a-wine-is-age-worthy/ (everyday red about 5 years, everyday white 2 to 3)
+
+BODY ACID TANNIN mapping: light 1, medium-light 2, medium 3, medium-full 4, full 5; tannin none 1; medium-high acid or tannin 4; high 5.
+
+TYPE: B1 Verdicchio (Castelli di Jesi, Matelica)
+GRAPES: Verdicchio, at least 85% in Castelli di Jesi DOC, Matelica DOC and both Riserva DOCG; up to 15% other white grapes. | M
+AGEING: no rule for the plain DOC wines. Castelli di Jesi Verdicchio Riserva DOCG 18 months, 6 in bottle. Verdicchio di Matelica Riserva DOCG 18 months. (The 36 months in the Jesi DOC file is for Spumante Riserva only.) | M
+TASTE: hawthorn, field flowers, peach, apple, light citrus, bitter almond finish, saline (Castelli di Jesi) | M, "Verdicchio dei Castelli di Jesi" art. 9
+FOOD: prosciutto, savoury tarts, quiche, soufflé | WF verdicchio/
+SERVE: 3-7 | WF verdicchio/
+DRINK: 1 to 3 | WF verdicchio/
+BODY ACID TANNIN: 1 4 1 | WF verdicchio/
+LABEL: verdicchio. Not: spumante, passito
+STORY: The name comes from the greenish glints in the wine. | M, same file
+
+TYPE: B2 Pecorino (Offida, Abruzzo)
+GRAPES: Pecorino, at least 85% in Offida Pecorino DOCG and in Abruzzo Pecorino DOC; up to 15% others. | M "Offida", "Abruzzo"
+AGEING: Offida Pecorino may be released only after 1 March following the harvest; no oak rule. Abruzzo Pecorino: none found. | M
+TASTE: white flowers, pineapple, anise, sage, fresh, mineral, salty (Offida) | M "Offida" art. 9
+FOOD: fish, chicken, salads, pasta with tomato sauce | SB boira-7918501/ and cantina-zaccagnini-7029701/ (both Abruzzo)
+SERVE: 8-10 | same SB pages
+DRINK: left out (the consortium says it keeps well but gives no years: https://consorziovinipiceni.com/offida-docg/)
+BODY ACID TANNIN: 2 4 1, converted from Systembolaget's 12-point bars (body 4-5, acid 8-9) | same SB pages
+LABEL: pecorino. Not: rosso, passerina, spumante, passito. "offida" or "abruzzo" alone must not match (both also cover red wine). The cheese sense is unlikely on a bottle.
+STORY: left out
+
+TYPE: B3 Fiano (di Avellino, and other southern areas)
+GRAPES: Fiano di Avellino DOCG at least 85% Fiano; up to 15% Greco, Coda di Volpe, Trebbiano toscano. Sicilia DOC Fiano at least 85%. IGT rules elsewhere were not read. | M "Fiano di Avellino", "Sicilia"
+AGEING: no rule for plain Fiano di Avellino found. Riserva 12 months from 1 November of the harvest year. Sparkling 18 months in bottle, sparkling Riserva 36. | M "Fiano di Avellino"
+TASTE: honeydew melon, Asian pear, hazelnut, orange peel, pine, waxy | WF fiano/
+FOOD: orange and rosemary roast chicken, soy-glazed salmon, glazed light meats | WF fiano/
+SERVE: 7-12 | WF fiano/
+DRINK: to 5 (the page says 5 to 10 in the cellar, about the grape in general) | WF fiano/
+BODY ACID TANNIN: 2 3 1 | WF fiano/
+LABEL: fiano. Not: spumante, passito, greco. "avellino" alone must not match
+STORY: One explanation of the name, given in the production rules, is that the grape was called Apiana because bees (api) are drawn to its sweet berries. | M "Fiano di Avellino"
+
+TYPE: B4 Greco di Tufo
+GRAPES: Greco at least 85%, Coda di Volpe up to 15% (Greco di Tufo DOCG). | M "Greco di Tufo"
+AGEING: no rule for the plain wine found. Riserva 12 months from 1 November. Sparkling 18 months on lees, sparkling Riserva 36. | M
+TASTE: pear, apple, lime, fresh herbs, mineral | SB lapilli-131001/
+FOOD: fish, shellfish, salads | SB lapilli-131001/
+SERVE: 8-10 (some producer and retail pages say up to 14, seen only in search results, UVERIFISERT) | SB lapilli-131001/
+DRINK: left out
+BODY ACID TANNIN: 1 4 1, one bottle's bars (body 3/12, acid 9/12). Weak: Greco di Tufo is often described as fuller | SB lapilli-131001/
+LABEL: greco AND tufo. Not: bianco (Greco di Bianco is a sweet Calabrian wine), nero, spumante. "greco" alone is also a surname
+STORY: The grape is identified with Aminea gemina, which the Romans used for some of their best white wines. | https://agricoltura.regione.campania.it/pubblicazioni/pdf/DOCGGRE1.PDF
+
+TYPE: B5 Lugana
+GRAPES: Turbiana (Trebbiano di Lugana), at least 90%; up to 10% other non-aromatic white grapes (Lugana DOC). | M "Lugana"
+AGEING: no rule found for plain Lugana. Superiore 12 months from 1 October of the harvest year. Riserva 24 months, 6 in bottle. | M "Lugana"
+TASTE: delicate flowers, almond, citrus, fresh; Superiore adds ripe apple, mandarin, herbs, hazelnut | https://www.consorziolugana.it/vini
+FOOD: fish antipasti, fried small fish, boiled sea bass, sushi | https://www.ice.it/it/area-clienti/repository/vetrine/330665/1615566511.4076.pdf (consortium booklet)
+SERVE: 12 (Superiore and Riserva 14, sparkling 8) | same booklet
+DRINK: to 2 for plain Lugana (2 to 3 years); Superiore and Riserva about 10 | M "Lugana" art. 9
+BODY ACID TANNIN: left out (no source with levels for this grape)
+LABEL: lugana. Not: spumante, vendemmia tardiva
+STORY: In the late 1800s a group from Champagne tried, without much success, to make Lugana into bottle-fermented sparkling wine. | M "Lugana" art. 9
+
+TYPE: B6 Vermentino (Sardegna, Gallura, Toscana, Liguria)
+GRAPES: Vermentino: Sardegna DOC at least 85%; Gallura DOCG 95%; Riviera Ligure di Ponente Vermentino 95%; Colli di Luni Vermentino 90%; Bolgheri Vermentino 85%; Maremma Toscana Vermentino 85%. | M
+AGEING: no ageing rule found (Gallura, Sardegna) | M
+TASTE: lime, grapefruit, green apple, almond, daffodil, saline freshness | WF vermentino/
+FOOD: grilled fish, grilled light meat, dishes with green herbs, pesto | WF vermentino/ and https://winefolly.com/deep-dive/vermentino-wine-guide/
+SERVE: 7-12 | WF vermentino/
+DRINK: to 3 (page says 3 to 5) | WF vermentino/
+BODY ACID TANNIN: 2 4 1 | WF vermentino/
+LABEL: vermentino. Not: nero (a red grape), rosato, spumante, frizzante, passito
+STORY: left out
+
+TYPE: B7 white wine from Sicilia (Grillo, Catarratto, Inzolia)
+GRAPES: typical: Grillo, Catarratto, Inzolia. With the grape named, Sicilia DOC requires at least 85%. | M "Sicilia"
+AGEING: no rule (broad type)
+TASTE: grapefruit, lemon, apple, peach, citrus blossom, thyme, saline | WF grillo/ and catarratto/
+FOOD: fish, shellfish, poultry, vongole pasta | SB palazzo-638401/ ; WF catarratto/
+SERVE: 8-10 | SB palazzo-638401/
+DRINK: to 2 | AGE
+BODY ACID TANNIN: 2 4 1 (Grillo; Catarratto has medium acid) | WF grillo/
+LABEL: sicilia or terre siciliane, plus grillo, catarratto, inzolia, insolia or ansonica. Not: marsala, passito, spumante, rosso, rosato. "grillo" alone is also a surname; "ansonica" is also used in Tuscany
+STORY: left out
+
+TYPE: B8 Aglianico (Taurasi, Aglianico del Vulture)
+GRAPES: Taurasi DOCG: Aglianico at least 85%, up to 15% other red grapes. Aglianico del Vulture DOC and Superiore DOCG: 100% Aglianico. | M "Taurasi", "Aglianico del Vulture", "Aglianico del Vulture Superiore"
+AGEING: Taurasi 36 months, 12 in wood; Riserva 48, 18 in wood (from 1 December). Vulture DOC: no oak rule, release from 1 September after the harvest. Vulture Superiore: release from 1 November of the third year, 12 months wood and 12 bottle; Riserva fifth year, 24 wood and 12 bottle. | M
+TASTE: black cherry, plum, white pepper, smoke, game, tannic | WF aglianico/
+FOOD: dark meat, stews and roasts, game, barbecue | SB taurasi-223601/ , radici-taurasi-riserva-9256101/ , teodosio-245801/ ; WF aglianico/
+SERVE: 18 (Wine Folly: 15-20) | same SB pages
+DRINK: to 10 (page says 10 or more); no source for a first year | WF aglianico/
+BODY ACID TANNIN: 5 4 5 | WF aglianico/
+LABEL: aglianico or taurasi. Not: rosato, rose, spumante
+STORY: The grape probably came from Greece, but the origin of the name is not certain. | M "Taurasi"
+
+TYPE: B9 Cannonau di Sardegna
+GRAPES: Cannonau (Grenache) at least 85%; Classico at least 90% (Cannonau di Sardegna DOC). | M
+AGEING: plain red: release from 1 April after the harvest, no oak rule. Riserva 24 months, 6 in wood. Classico 24 months, 12 in wood. | M
+TASTE: cherry, myrtle, plum, blackberry, pepper, Mediterranean herbs, lightly tannic | M art. 9
+FOOD: dark meat, stews, roasts | SB cannonau-di-sardegna-200401/
+SERVE: 18 (Wine Folly for Grenache: 15-20) | same SB page
+DRINK: left out (Wine Folly's "10+" for Grenache is about top wines)
+BODY ACID TANNIN: 5 3 2 ("full-bodied, moderate acidity" at https://winefolly.com/lifestyle/introduction-to-sardinian-wine/ ; "lightly tannic" in M)
+LABEL: cannonau. Not: rosato, rose, passito, liquoroso
+STORY: Visitors to Sardinia in 1612 and 1677 wrote about prized "Canonates" wines made all over the island. | M art. 9
+
+TYPE: B10 Lambrusco
+GRAPES: the Lambrusco family. Sorbara DOC at least 60% Lambrusco di Sorbara (up to 40% Salamino); Grasparossa di Castelvetro and Salamino di Santa Croce at least 85% of the named variety; Reggiano and Modena have their own 85% blends. | M
+AGEING: no ageing rule found | M
+TASTE: strawberry, blackberry, cherry, rhubarb, hibiscus, lightly sparkling | WFw lambrusco/ ; https://www.systembolaget.se/vin/rott-vin/gora-rott-vin/lambrusco/
+FOOD: pizza, cured meats, parmesan, grilled chicken | same Systembolaget page
+SERVE: 7-12 | same page and WFw lambrusco/
+DRINK: 1 to 3 | WFw lambrusco/
+BODY ACID TANNIN: 2 4 3 (Sorbara is lighter than Grasparossa) | WFw lambrusco/
+LABEL: lambrusco. Not: bianco, rosato, rose, analcolico
+STORY: Virgil, Cato and Varro wrote of a wild vine called Labrusca. | https://lambrusco.net/storia/
+
+TYPE: B11 Trento (sparkling, metodo classico)
+GRAPES: Chardonnay, Pinot bianco, Pinot nero and/or Meunier only (Trento DOC); no minimum per grape. | M "Trento"
+AGEING: at least 15 months on the lees; vintage (millesimato) 24; Riserva 36. | M ; https://www.trentodoc.com/en/trentodoc/
+TASTE: citrus, yellow apple, white cherry, almond, toast, fresh | WFw trento/
+FOOD: oysters and seafood, roast chicken, risotto, creamy pasta | WFw trento/
+SERVE: 3-7 (SB ferrari-772101/ says 8-10) | WFw trento/
+DRINK: to 3 (page says 3 to 5; non-vintage bottles show no year) | WFw trento/
+BODY ACID TANNIN: 1 5 1 | WFw trento/
+LABEL: trentodoc, or trento together with doc. Not: trentino (another DOC). "trento" alone can be a producer's address
+STORY: Trentino has made bottle-fermented sparkling wine since the early 1900s. | M "Trento"
+
+TYPE: B12 sweet sparkling Moscato, any country, other than Asti
+GRAPES: typical: Moscato (Muscat); broad type, no minimum
+AGEING: no rule (broad type)
+TASTE: pear, roses, honey, peach, citrus, elderflower, sweet | SB ecologica-792601/ , mia-789701/ , casalforte-7444702/
+FOOD: fruit desserts, berry desserts, on its own as a drink before or between meals | same SB pages
+SERVE: 8-10 | same SB pages
+DRINK: to 2 (figure for everyday white wine) | AGE
+BODY ACID TANNIN: 1 4 1 | WF muscat-blanc/
+LABEL: moscato or muscat, with spumante or sparkling. Not: asti, canelli, passito, liquoroso, fortified. Without a word for sparkling the label can also be a still or fortified wine
+STORY: left out
+
+TYPE: B13 Saperavi from Georgia
+GRAPES: typical: Saperavi. Georgian appellation rules (for example Mukuzani) were not read
+AGEING: left out (broad type)
+TASTE: dark cherry, plum, blackberry, lavender, pepper, liquorice, full and tannic | SB tbilvino-twin-vineyards-9442801/ and 9219701/ ; https://georgia.travel/saperavi
+FOOD: grilled meat on skewers (mtsvadi), steak, lamb, aged cheese | https://georgia.travel/saperavi
+SERVE: 16-18 | same SB pages
+DRINK: left out (only loose claims of 10 to 50 years)
+BODY ACID TANNIN: 4 4 4, my judgement from "full-bodied and tannic" (georgia.travel) and the bars (body and tannin 7-8/12, acid 9-10/12)
+LABEL: saperavi. Not: rose, semi sweet, semisweet, kindzmarauli, akhasheni (usually semi-sweet, from memory, UVERIFISERT)
+STORY: left out
+
+TYPE: B14 Xinomavro from Naoussa and Amyndeon
+GRAPES: 100% Xinomavro. Naoussa PDO is red only; Amyndeon PDO also covers rose and sparkling. | https://winesofgreece.org/pdo/pdo-naoussa/ ; https://winesofgreece.org/pdo/pdo-amynteo/
+AGEING: Reserve 24 months, at least 12 in oak and 6 in bottle; Grande Reserve 48, at least 18 in oak and 18 in bottle (both areas). Minimum for the plain wine: unsure; the file states none among its practices, and says the 1971 decree required a year in oak. | EU technical files https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/11098 (Naoussa) and /11299 (Amyndeon)
+TASTE: strawberry, sour cherry, tomato, olive, sweet spice, tobacco, high tannin and acid | https://winesofgreece.org/pdo/pdo-naoussa/
+FOOD: pasta with cheese, mushroom risotto, roast pork, dry-aged steak | WF xinomavro/
+SERVE: 12-15 | WF xinomavro/
+DRINK: 2 to 10 ("usually released" at 2 years or more: https://winesofgreece.org/varieties/xinomavro/ ; 10 or more: WF)
+BODY ACID TANNIN: 4 5 5 | WF xinomavro/
+LABEL: xinomavro, naoussa, naousa, amyndeon, amyntaio, amynteo. Not: rose, sparkling, goumenissa, rapsani
+STORY: The name joins the Greek words for sour and black. | technical file 11098
+
+TYPE: B15 Assyrtiko from Greece outside Santorini
+GRAPES: typical: Assyrtiko; broad type, no minimum
+AGEING: no rule (broad type)
+TASTE: lime, passion fruit, mineral, saline, crisp, more primary fruit and lighter build than Santorini | https://winesofgreece.org/varieties/assyrtiko/ ; WF assyrtiko/
+FOOD: grilled fish, shellfish, tomato and feta salad | same two pages
+SERVE: 3-7 | WF assyrtiko/
+DRINK: to 2 (everyday white). winesofgreece says all Assyrtiko can age 5 to 10 years, which includes Santorini | AGE
+BODY ACID TANNIN: 1 5 1 (the page speaks of Assyrtiko in general) | WF assyrtiko/
+LABEL: assyrtiko, asyrtiko. Not: santorini, vinsanto
+STORY: left out
+
+TYPE: B16 blends of Shiraz and Cabernet Sauvignon from Australia
+GRAPES: typical: Shiraz and Cabernet Sauvignon; broad type, no minimum (Australian labelling rules not checked)
+AGEING: no rule (broad type)
+TASTE: blackcurrant, plum, vanilla, oak, spice, dark chocolate | SB hardys-nottage-hill-7896307/ , maze-264808/ , the-great-bonza-681601/
+FOOD: grilled lamb, grilled beef, pork, pizza | same SB pages
+SERVE: 16-18 | same SB pages
+DRINK: to 5 (everyday red) | AGE
+BODY ACID TANNIN: 5 3 4 (combined from Cabernet and Syrah pages; an everyday box wine can be lighter) | WF cabernet-sauvignon/ and syrah/
+LABEL: shiraz AND cabernet, with Australia as origin (South Africa uses the same words). Not: rose, merlot (another blend)
+STORY: left out
+
+Missing or weak, per type:
+B1: nothing missing; food, serving and levels rest on Wine Folly alone.
+B2: DRINK, STORY. Food, serving and levels are from Abruzzo bottles, not Offida.
+B3: nothing missing; IGT rules for Campania and Puglia not read.
+B4: DRINK. Taste, food, serving and levels rest on one bottle page.
+B5: BODY ACID TANNIN.
+B6: STORY.
+B7: STORY. Inzolia has no taste source of its own.
+B8: no first year in DRINK.
+B9: DRINK.
+B10: nothing missing.
+B11: nothing missing.
+B12: STORY.
+B13: AGEING, DRINK, STORY; appellation rules unsure.
+B14: plain-wine minimum ageing unsure (tried the EU register technical files; the Greek ministry site answered 403).
+B15: STORY.
+B16: STORY.
+
+Not checked: whether a MASAF file is behind a newer EU amendment. Risk: the LABEL exclusions are suggestions, not run against the app's matching code.
+
+
+======== second round: Italy and others: THE CHECK ========
+
+Checked B1-B16. The grape shares and the Riserva/Classico months hold. The real problems are a few stories and release dates, weak levels, and several label rules; B16 would mostly never show as written.
+
+Legend: M = MASAF consolidated PDFs (https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625), read as PDF text. All web pages were read raw with curl. "bubbly" = the list in guide/entries.go.
+
+B1 LABEL: UNSURE - only spumante/passito excluded - a "Verdicchio Brut / Metodo Classico" would match - add bubbly.
+B1 OK: grapes, ageing, taste, food, serve, drink, levels, story (the rules state it).
+
+B2 BODY: UNSUPPORTED - 2, from two Abruzzo bottles - Offida consortium says "struttura" (https://consorziovinipiceni.com/offida-docg/) - leave body out; acid 4, tannin 1 are fair.
+B2 LABEL: UNSURE - "Pecorino Brut" matches - add bubbly.
+B2 OK: grapes (both), release 1 March (Offida), taste, food, serve. Abruzzo single-grape wines release 1 December of the harvest year.
+
+B3 STORY: UNSURE - "the grape was called Apiana because bees..." - M Fiano art. 9 gives it conditionally and also offers Apia (today's Lapio) as the source of "Apiano" - word it "kanskje", or name both.
+B3 LABEL: UNSURE - Australian or Sicilian Fiano gets the Avellino figures - say "i Fiano di Avellino" in the grapes text.
+B3 OK: grapes, ageing, taste, food, serve, drink, levels.
+
+B4 STORY: UNSUPPORTED as fact - "is identified with Aminea gemina" - the Campania brochure says the leading 1900s ampelographers hold this; M art. 9 quotes "probably" - "Trolig er det druen romerne kalte Aminea gemina..." (https://agricoltura.regione.campania.it/pubblicazioni/pdf/DOCGGRE1.PDF)
+B4 BODY: UNSUPPORTED - 1 from one bottle - the same brochure says "elevata struttura" - leave body out.
+B4 LABEL: WRONG - forbids bianco, nero - a Greco di Tufo label saying "vino bianco" is lost, and Greco di Bianco has no "Tufo" anyway - forbid only bubbly.
+B4 OK: grapes, ageing, taste, food, serve (one bottle; the rules agree only on "fresh, dry").
+
+B5 AGEING: WRONG - "no rule for plain Lugana" - M art. 5: released after 15 January following the harvest. Superiore 12 and Riserva 24/6 hold.
+B5 STORY: WRONG (told as fact) - M art. 9: "Si narra... lo racconta Camillo Pelizzari (1942)" - "Det fortelles (Pelizzari, 1942) at ..."
+B5 LABEL: UNSURE - "Lugana Brut" matches - add bubbly.
+B5 OK: grapes, taste, food, serve, drink (the text is in M art. 9 and consorziolugana.it).
+
+B6 AGEING: WRONG in detail - none for Gallura - M art. 5: released from 15 January after the harvest. Sardegna: none.
+B6 LABEL: UNSURE - a rosé written "Rose" matches, and so does a non-Italian Vermentino - add rose, rosado, bubbly; require white.
+B6 OK: grapes (all six shares), taste, food, serve, drink, levels.
+
+B7 LABEL: UNSURE - "rose" and "brut" not forbidden; Catarratto is also labelled "Lucido" (from memory) - add rose, bubbly.
+B7 OK: grapes (85%), taste, food, serve, drink, levels.
+
+B8 LABEL: WRONG - "aglianico" catches Irpinia, Taburno, Campania IGT, Australian - they would get Taurasi/Vulture ageing, drink-to 10 and 18 degrees - split into taurasi, aglianico+vulture, and a plain aglianico without ageing or years.
+B8 OK: grapes, ageing (Taurasi 36/12 and 48/18 from 1 December; Vulture 1 September; Superiore and Riserva), taste, food, serve, levels, story.
+
+B9 STORY: WRONG - "Visitors to Sardinia" - M art. 9: a royal visitor (inspector), Martín Carrillo, and the Franciscan Giorgio Aleo - "En kongelig inspektør i 1612 og en fransiskanermunk i 1677 skrev om gjeve «Cañonates»-viner fra hele øya".
+B9 BODY ACID TANNIN: UNSUPPORTED - tannin 2 - "leggermente tannico" (rules), but the cited bottle shows roughness 9/12 and the Grenache page says medium - print body (4 or 5) and acid 3, leave tannin out.
+B9 OK: grapes, ageing (1 April; Riserva 24/6; Classico 24/12, from 1 November), taste, food, serve.
+B9 level verdict: body and acid are fair (wfsard: "full-bodied, moderate acidity").
+
+B10 STORY: name the source - it is the Consorzio Lambrusco's own history page (interested party).
+B10 OK: grapes, ageing, taste, food, serve, drink, levels.
+
+B11 LABEL: UNSURE - trento+doc also depends on what the model puts in region - require a sparkling origin too.
+B11 OK: grapes, ageing (15/24/36), taste, food, serve (WF 3-7; bottle 8-10), drink, levels, story.
+
+B12 LABEL: UNSURE - dry muscat bubbles ("Muscat Brut", "Moscato secco") and rosé moscato match; many sweet ones say none of spumante/sparkling - forbid brut, sec, secco, dry, trocken, rose, rosato, pink; use a sparkling origin instead of the two words.
+B12 OK: taste, food, serve, drink, levels.
+
+B13 LABEL: WRONG - "semi sweet" as a forbidden item never matches (single words only) - forbid sweet, semi, semisweet, rose; require country Georgia, else Australian Saperavi is "from Georgia".
+B13 OK: taste, food, serve.
+B13 level verdict: 4 4 4 is fair as judgement (bars: body and tannin 7-8, acid 9-10 of 12); mark it as such.
+
+B14 AGEING: UNSURE, keep plain minimum blank - EU file 11098 states none (the 1971 year in oak appears only as history); search results from secondary sites still claim 12 months. Do not print "no requirement".
+B14 LABEL: UNSURE - a white Xinomavro, or a white wine with region Naoussa, matches; a Xinomavro from elsewhere gets the Naoussa name - require red.
+B14 OK: grapes, Reserve 24/12/6, Grande Reserve 48/18/18, taste, food, serve, drink, levels, story.
+
+B15 LABEL: WRONG - no country - Australian Assyrtiko is shown as Greek - require white and Greece.
+B15 OK: taste (including "outside Santorini"), food, serve, drink, levels.
+
+B16 LABEL: WRONG - the existing "rødvin fra South Eastern Australia" (entries.go) stands before broad and wins; "Shiraz fra Barossa og McLaren Vale" (types.go) does not forbid cabernet and wins on "Barossa Shiraz Cabernet" - place B16 before both, or add cabernet to their not. Australia must come from origin, not a label word.
+B16 OK: taste, food, serve, drink.
+B16 level verdict: 5 3 4 is fair; it matches the existing South Eastern Australia entry. It is judgement.
+
+Level verdicts, rest: Greco: print acid and tannin only. Pecorino: acid and tannin only.
+
+Type pages versus single bottles: Lambrusco has one and agrees (https://www.systembolaget.se/vin/rott-vin/gora-rott-vin/lambrusco/). Offida rules and consortium back Pecorino taste, not food or serving. Saperavi food is backed by georgia.travel. For Greco food the Campania brochure suggests fish but also grilled meat. I found no type page for serving temperature of Pecorino, Greco or Cannonau.
+
+Not checked: IGT rules for Campania/Puglia; Modena/Reggiano beyond grape shares and a keyword search; the label rules were read against guide.go, not run; EU amendments newer than the MASAF files. Wine Folly has no grape page (404) for Pecorino, Greco, Cannonau, Saperavi or Inzolia; winecompanion.com.au answered 403.
+
+
+======== second round: country and color: AS GATHERED ========
+
+RESULT: list C (C1 to C14) is below. For a country-and-color bottle, only the planted-grape figures (worded as facts about the country) and a serving temperature by color are safe for all of them. Taste and style are not safe: apart from Germany, the sources only cover one grape.
+
+Short source names used below (all read as raw page or PDF text with curl; the SAWIS tables are images that I viewed):
+OIV = https://www.oiv.int/public/medias/5888/en-distribution-of-the-worlds-grapevine-varieties.pdf (2015 figures, share of ALL vineyard area)
+SERVE-WF = https://winefolly.com/tips/wine-serving-temperature/
+WF/x = https://winefolly.com/grapes/x/
+
+TYPE: C1 red wine from Spain
+GRAPES: Tempranillo 195,076 ha (2024); Bobal 62,000 ha and Garnacha 62,000 ha (2015). | https://www.mapa.gob.es/es/prensa/ultimas-noticias/detalle_noticias/el-ministerio-de-agricultura--pesca-y-alimentacion-autorizo-la-plantacion-de-928-hectareas-nuevas-de-vinedo-en-2024/6f2b06fd-5377-4d4c-ae2b-485f34993932 ; OIV
+FOOD (Tempranillo): steak, burger, rack of lamb, baked pasta with tomato. | WF/tempranillo
+SERVE: 15 to 20 | SERVE-WF
+
+TYPE: C2 white wine from Spain
+GRAPES: Airén 185,614 ha (2024); Viura/Macabeo 46,000 ha and Pardina 25,000 ha (2015). | same MAPA page ; OIV
+FOOD (each for one grape, not for Airén): gazpacho (Verdejo), grilled maize (Viura), steamed razor clams (Albariño). | https://www.foodswinesfromspain.com/content/icex-foodswines/en/wine/articles/2020/august/spanish-wine-summer-pairing-cheatsheet.html
+SERVE: 7 to 12 | SERVE-WF
+
+TYPE: C3 red wine from Italy
+GRAPES: Sangiovese 54,000 ha (7.9 %), Montepulciano 27,000 ha (4.0 %), Merlot 24,000 ha (3.5 %), 2015. | OIV
+FOOD (Sangiovese): tomato dishes, dishes with red pepper, grilled food. | WF/sangiovese
+SERVE: 15 to 20 | SERVE-WF
+
+TYPE: C4 white wine from Italy
+GRAPES: Glera 27,000 ha (4.0 %, mostly known from sparkling Prosecco: that link UVERIFISERT here), Pinot Grigio 25,000 ha (3.7 %), Catarratto 21,000 ha and Trebbiano Toscano 21,000 ha (3.1 % each), 2015. | OIV
+FOOD (Pinot Grigio, light style): seafood, salads, mild cheese. | WF/pinot-gris
+SERVE: 7 to 12 | SERVE-WF
+
+TYPE: C5 red wine from France
+GRAPES: Merlot 112,000 ha (13.9 %), Grenache 81,000 ha (10.0 %), Syrah 64,000 ha (7.9 %), Cabernet Sauvignon 48,000 ha (6.0 %), 2015. | OIV
+FOOD (everyday Merlot): pizza, barbecued chicken, pasta with tomato, bacon and mushroom sauce. | WF/merlot
+SERVE: 15 to 20 | SERVE-WF
+
+TYPE: C6 white wine from France
+GRAPES: Ugni Blanc 82,000 ha (10.2 %), Chardonnay 51,000 ha (6.3 %), Sauvignon Blanc 30,000 ha (3.7 %), 2015. | OIV
+FOOD (Chardonnay): shellfish, creamy sauces, chicken, pork. | WF/chardonnay
+SERVE: 7 to 12 | SERVE-WF
+Warning: do not present Ugni Blanc as the likely grape of a bottle. My understanding is that much of it is distilled (Cognac), UVERIFISERT: no page I could open said so.
+
+TYPE: C7 red wine from the USA
+GRAPES: Cabernet Sauvignon 41,000 ha (9.3 %), Pinot Noir 25,000 ha (5.6 %), Merlot 21,000 ha (4.7 %), Zinfandel 19,000 ha (4.3 %), 2015. | OIV
+FOOD (California Cabernet): grilled steak, braised short ribs, mushroom dishes, aged cheddar. | https://discovercaliforniawines.com/blog/california-cabernet-sauvignon-bold-balanced-and-built-for-the-table/
+SERVE: 15 to 20 | SERVE-WF
+
+TYPE: C8 red wine from Australia
+GRAPES: Shiraz 40,000 ha (26.8 %), Cabernet Sauvignon 25,000 ha (16.8 %), Merlot 8,000 ha (5.4 %), 2015. | OIV. Newer, but tonnes crushed and not area (2026): Shiraz 234,377 t, Cabernet 156,612 t, Merlot 56,156 t. | https://wineaustralia.com/getmedia/416ecb9f-3c52-46b3-b069-fd12cc18d84e/MI_VintageReport2026_summary_F.pdf
+STYLE (Shiraz only): full-bodied, blackberry and plum, often oak. | https://www.wineaustralia.com/getmedia/fb764362-a507-47f6-a079-44bfd8a86465/AWD_Shiraz_FacilGuide_RV.pdf
+FOOD (Cabernet and Shiraz): barbecued red meat, casseroles, hearty tomato pasta. | https://www.australianwine.com/experience/articles/5-steps-to-pairing-food-with-wine
+SERVE: 15 to 20 | SERVE-WF
+STORY: James Busby helped make the Hunter Valley one of the country's important wine areas. | the Shiraz guide above
+
+TYPE: C9 red wine from Chile
+GRAPES: Cabernet Sauvignon 34,645 ha (27.8 %), País 10,416 ha (8.4 %), Merlot 10,040 ha (8.1 %), Carmenère 9,963 ha (8.0 %), catastro 2023. | https://www.odepa.gob.cl/publicaciones/boletines/boletin-del-vino-y-pisco-febrero-2025
+STYLE (Cabernet and Bordeaux blends only): tart and fruity. | https://winefolly.com/tutorial/chilean-red-wine-guide/
+FOOD (Cabernet): grilled meat, peppery sauces, dishes with a lot of flavour. | WF/cabernet-sauvignon
+SERVE: 15 to 20 | SERVE-WF
+
+TYPE: C10 white wine from Chile
+GRAPES: Sauvignon Blanc 14,402 ha (11.6 %), Chardonnay 9,959 ha (8.0 %), catastro 2023. Shares are of all wine grapes. | same ODEPA page
+STYLE (Sauvignon Blanc only): fresh, marked acidity, citrus to tropical fruit. | https://www.winesofchile.org/sauvignon-blanc-the-white-gold-of-chilean-winemaking/
+FOOD (Sauvignon Blanc): salads, seafood, ceviche, empanadas with cheese or seafood. | same page
+SERVE: 7 to 12 | SERVE-WF
+
+TYPE: C11 red wine from South Africa
+GRAPES: Cabernet Sauvignon 8,601 ha (9.9 %), Shiraz 8,103 ha (9.4 %), Pinotage 6,619 ha (7.6 %), Merlot 4,907 ha (5.7 %), 2025, shares of all wine grapes. | https://www.wosa.co.za/The-Industry/Statistics/SA-Wine-Industry-Statistics/ (SAWIS tables)
+FOOD (Cabernet, not specific to South Africa): grilled meat, peppery sauces, dishes with a lot of flavour. | WF/cabernet-sauvignon
+SERVE: 15 to 20 | SERVE-WF
+STORY: Pinotage is South Africa's own grape, a cross of Pinot Noir and Cinsaut made by Professor Abraham Perold in 1925. (WOSA is the trade body.) | https://www.wosa.co.za/The-Industry/Varieties-and-Styles/Red-Wine-Varieties/
+
+TYPE: C12 white wine from South Africa
+GRAPES: Chenin Blanc 15,949 ha (18.4 %), Sauvignon Blanc 10,442 ha (12.1 %), Colombard 9,155 ha (10.6 %), Chardonnay 6,574 ha (7.6 %), 2025. | same WOSA statistics page
+FOOD (Chenin Blanc): Southeast Asian dishes, pork belly with apple, roast chicken (for oaked styles). | WF/chenin-blanc
+SERVE: 7 to 12 | SERVE-WF
+No STYLE: Chenin is made anything from dry to sweet. | https://www.wosa.co.za/The-Industry/Varieties-and-Styles/White-Wine-Varieties/
+
+TYPE: C13 red wine from Argentina
+GRAPES: Malbec 47,064 ha (23.5 %), Bonarda 16,774 ha (8.4 %), Cabernet Sauvignon 12,727 ha (6.4 %), Syrah 10,420 ha, 2024, shares of all vines. | https://argentina.gob.ar/sites/default/files/2018/10/anuario_superficie_2024.pdf
+STYLE (Malbec only): cherry, plum, black pepper, soft sweet tannins. | https://winesofargentina.org/assets/pdf/en/varieties.pdf
+FOOD (Malbec): Argentine barbecue, pasta, pizza. | same PDF
+SERVE: 15 to 20 | SERVE-WF
+STORY: The French agronomist Michel Aimé Pouget brought Malbec vines from Chile to Mendoza. The plan for his school farm was presented on 17 April 1853, now Malbec Day. | https://www.argentina.gob.ar/noticias/dia-del-malbec-dos-actividades-para-celebrar-la-cepa-mas-emblematica-de-argentina
+
+TYPE: C14 white wine from Germany
+GRAPES: Riesling 23,885 ha, Müller-Thurgau 10,230 ha, Grauburgunder 8,388 ha, Weissburgunder 6,351 ha of 70,884 ha white, 2025 (about 34, 14, 12 and 9 %, my calculation). | https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Landwirtschaft-Forstwirtschaft-Fischerei/Wein/Tabellen/rebflaeche.html
+STYLE: fresh acidity, often fruity. (Whole country, but a winegrower's remark in a 2021 vintage press release.) | https://www.winesofgermany.com/fileadmin/DWI/Regionen/PDF/PR_The_2021_vintage_in_the_German_winegrowing_regions.pdf
+FOOD: mussels (Müller-Thurgau, Pinot Blanc, Silvaner), shrimp cocktail (dry Riesling), trout or other grilled fish (Pinot Blanc, Silvaner, light Riesling). | https://www.winesofgermany.com/our-wine/wine-and-food/wine-and-food/199/ocean-meets-wine
+SERVE: 9 to 11 for young, light white; 11 to 13 for riper, stronger white. | https://www.winesofgermany.com/our-wine/wine-tasting/wine-tasting/170/wine-tasting
+
+MISSING, per type (AGEING, DRINK, BODY/ACID/TANNIN and LABEL are left out by design):
+C1: STYLE, STORY. C2: STYLE, STORY. C3: STYLE, STORY. C4: STYLE, STORY. C5: STYLE, STORY. C6: STYLE, STORY. C7: STYLE, STORY, figures newer than 2015. C8: whole-country STYLE, area by variety newer than 2015. C9: whole-country STYLE, STORY, 2024 catastro. C10: whole-country STYLE, STORY, third and fourth grape. C11: STYLE, STORY from a university or museum, food from a South African source for Cabernet. C12: STYLE, STORY. C13: whole-country STYLE. C14: STORY.
+
+WHAT IS SAFE TO PRINT (my judgement)
+- Safe: "Mest plantet i landet" with grapes and year. Do not put it in a field that reads as the grapes in this bottle.
+- Fairly safe: serving temperature by color (7 to 12 white, 15 to 20 red). Two exceptions: light reds are 12 to 15 by the same Wine Folly page, and sparkling is 3 to 7. So 15 to 20 can be too warm for an unrecognised Pinot Noir.
+- Only with the grape named: food, as in "Passer til Tempranillo, landets mest plantede". Spain white and Italy white are weakest, because the food does not belong to the most planted grape.
+- Not safe: taste, body, ageing, drinking years, and every STYLE line except Germany's. "White wine from Spain or Germany" also covers sweet, sparkling and, for Spain, fortified wine.
+
+ACCESS AND UNCERTAINTY
+- These refused my requests (403), and I did not try to get round it: USDA NASS grape acreage, SAG Chile catastro 2024, FranceAgriMer PDFs, sun.ac.za. The MAPA full report URL gave 404, so only its press release was read.
+- France, Italy, USA and Australia areas are therefore from OIV 2015, more than ten years old. Spain mixes 2024 and 2015. OIV counts table and drying grapes too; I left out Sultanina (USA) and Italia (Italy).
+- Figures from different years and sources use different share bases, as noted per entry.
+- WebSearch summaries were used only to find pages.
+
+
+======== second round: country and color: THE CHECK ========
+
+**Result.** Almost all cited figures, food words and names are on the sources. One real omission (C2: Verdejo). Three orders are less safe than the file suggests (Chile red, USA 3rd and 4th, Italy white). Pages were read as raw HTML or PDF text with curl; the SAWIS tables I viewed as images. Items marked "search snippet" were not opened.
+
+**Problems**
+
+- C2 GRAPES: WRONG - Airén, Macabeo, Pardina - Mercasa (2023 data): after Airén come Macabeo, Verdejo, Pardina, Cayetana; Pardina's 2015 figure is outdated - https://www.mercasa.es/documento/alimentacion-en-espana-2024-vino-y-mosto - **Airén, Macabeo og Verdejo**
+- C9 GRAPES: UNSURE (possibly OUTDATED) - Cab, País, Merlot, Carmenère (2023) - 2023 figures hold (País 10,416, Merlot 10,040, Carmenère 9,963), but a search snippet of SAG's 2024 census says Cab, Sauvignon Blanc, País and Carmenère together are 56 %, which puts Merlot below Carmenère. SAG returned 403 - https://www.sag.cl/sites/default/files/Informe%20ejecutivo%20Catastro%202024%20v2.0.pdf - print "Cabernet Sauvignon, País, Carmenère og Merlot" without ranking the last three, or say 2023
+- C7 GRAPES: OUTDATED/UNSURE for 3rd and 4th - Merlot then Zinfandel (2015) - California 2025 acres: Cab 90,040, Pinot Noir 44,936, Zinfandel 34,099, Merlot 30,628 (California only; Washington probably keeps Merlot ahead nationally, not checked) - https://wineinstitute.org/our-industry/statistics/wine-fact-sheets/zinfandel/ (and /merlot/, /pinot-noir/, /cabernet-sauvignon/) - print **Cabernet Sauvignon og Pinot Noir**
+- C4 GRAPES: UNSURE order - Glera, Pinot Grigio (27,000 vs 25,000, 2015) - no newer table opened; Pinot Grigio may have passed or closed on Glera - do not print "mest" about Glera alone
+- C4 note: the Glera-Prosecco link can be marked verified - OIV: "Glera variety (formerly called Prosecco)", growth largely due to Prosecco - https://www.oiv.int/public/medias/5888/en-distribution-of-the-worlds-grapevine-varieties.pdf
+- C6 note: Ugni Blanc distilling is now verified - same OIV PDF: in France grown for low-alcohol wines distilled into Cognac and Armagnac. A search snippet says Ugni Blanc passed Merlot in 2024 (99,816 vs 92,845 ha), not opened
+- C1-C13 SERVE: the file's exception is incomplete - the same page's chart says light **and medium** reds 12-15, bold reds 15-20; **light-bodied whites (not only sparkling)** 3-7, full-bodied whites 7-12. Its general statement is red 15-20, white 7-12 - https://winefolly.com/tips/wine-serving-temperature/ . For an unknown bottle, 7-12 white and 15-20 red are the page's own general ranges; neither covers every style. 12-20 for red would be your own combination
+- C1 FOOD: partly misattributed - steak, burger, rack of lamb are for "bold, aged" Tempranillo; baked pasta/tomato for fresh styles - https://winefolly.com/grapes/tempranillo/
+- C12 FOOD: pork belly with apple is paired with a "richer and sweeter style" of Chenin; Southeast Asian sits in the same sentence - https://winefolly.com/grapes/chenin-blanc/ - for an unknown bottle, roast chicken is for oaked, so none of the three is style-free
+- C13 STORY: minor - the 17 April 1853 text is the project for the Quinta Agronómica, presented in Mendoza's Cámara de Representantes; Sarmiento proposed it and Pouget was its first director. Write "the school farm", not Pouget's - https://www.argentina.gob.ar/noticias/dia-del-malbec-dos-actividades-para-celebrar-la-cepa-mas-emblematica-de-argentina
+
+**OK**
+
+- C1 OK: GRAPES Tempranillo, Garnacha, Bobal (Mercasa 2023 confirms the order); Tempranillo 195,076 ha (MAPA 2024)
+- C2 OK: FOOD (gazpacho Verdejo/Rueda, corn Viura, razor clams Albariño)
+- C3 OK: GRAPES (2015; newer not verified, a snippet of 2021 ISMEA data still has Montepulciano high), FOOD
+- C4 OK: FOOD
+- C5 OK: GRAPES Merlot, Grenache, Syrah, Cab (2015; FranceAgriMer refused 403), FOOD
+- C6 OK: GRAPES (2015), FOOD
+- C7 OK: FOOD
+- C8 OK: GRAPES Shiraz, Cab, Merlot (2015; 2026 crush agrees), FOOD, STORY (Busby wording is in the guide)
+- C9 OK: FOOD
+- C10 OK: GRAPES (2023), FOOD
+- C11 OK: GRAPES (SAWIS 2025 hectares match exactly), FOOD, STORY (Pinot Noir x Cinsaut, Perold, 1925)
+- C12 OK: GRAPES (SAWIS 2025 match exactly)
+- C13 OK: GRAPES Malbec, Bonarda, Cab, Syrah (2024; pink Cereza, 11.9 %, is second overall but not red), FOOD, STORY names and dates
+- C14 OK: GRAPES (Destatis 2025 match), FOOD (the source says "pleasantly dry single-site Riesling"), SERVE (DWI page 9-11 and 11-13)
+
+**Not opened:** SAG 2023/2024, USDA NASS 2025 and FranceAgriMer PDFs (all 403, not worked around); MAPA 2024 full report (404); newer Italian and French variety tables; national US and Australian area tables; STYLE lines; the crush tonnes for Cabernet and Merlot.

@@ -1,0 +1,177 @@
+// A camera form sends itself when the photo arrives. A form with data-auto covers the page while it waits. No form is sent twice.
+document.addEventListener("change", (event) => {
+  const form = event.target.closest("form[data-auto]");
+  if (form && event.target.files?.length) form.requestSubmit();
+});
+
+document.addEventListener("submit", (event) => {
+  const form = event.target;
+  if (form.dataset.sent) {
+    event.preventDefault();
+    return;
+  }
+  form.dataset.sent = "1";
+  if (!form.matches("[data-auto]")) return;
+  // Disabled only after the browser has collected the file.
+  setTimeout(() => {
+    document.querySelectorAll("input[type=file]").forEach((input) => (input.disabled = true));
+    document.querySelector(".busy p").textContent = form.dataset.auto;
+    document.querySelector(".busy").hidden = false;
+    document.querySelector(".busy button").focus();
+  });
+});
+
+// A form that is refused gets back what was typed. The browser forgets it, because the fields ask it not to suggest old words.
+// Kept in this tab only, until the next page that is not the error page.
+const typed = (form) => [...form.elements].filter((e) => e.name && !["hidden", "file", "submit", "button"].includes(e.type));
+function remember(form) {
+  const fields = typed(form).map((e) => [e.name, e.value, e.checked]);
+  sessionStorage.setItem("skjema", JSON.stringify({ page: location.href, form: [...document.forms].indexOf(form), fields }));
+}
+document.addEventListener("submit", (event) => {
+  if (!event.defaultPrevented) remember(event.target);
+});
+function recall() {
+  const kept = JSON.parse(sessionStorage.getItem("skjema") ?? "null");
+  if (!kept) return;
+  const back = document.querySelector("#refused");
+  if (back) {
+    back.hidden = false;
+    back.onclick = () => history.back();
+    sessionStorage.setItem("skjema", JSON.stringify({ ...kept, refused: true }));
+    return;
+  }
+  sessionStorage.removeItem("skjema");
+  const form = document.forms[kept.form];
+  if (!kept.refused || kept.page !== location.href || !form) return;
+  typed(form).forEach((field, i) => {
+    const [name, value, checked] = kept.fields[i] ?? [];
+    if (field.name !== name || (field.value === value && field.checked === checked)) return;
+    if (field.type === "radio" || field.type === "checkbox") field.checked = checked;
+    else field.value = value;
+    for (let box = field.closest("details"); box; box = box.parentElement.closest("details")) box.open = true;
+  });
+}
+
+// The number of shelves in a place, one up or down.
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-step]");
+  if (!button) return;
+  const input = button.parentElement.querySelector("input");
+  if (button.dataset.step > 0) input.stepUp();
+  else input.stepDown();
+});
+
+// "Avbryt" and Escape stop the request. Without this, a request that the browser gave up left the page covered for good.
+// A photo may have arrived already, and Skapet shows what waits. The text of a question stays, to be corrected.
+function cancel() {
+  const sent = document.querySelector("form[data-sent][data-auto]");
+  if (!sent) return;
+  if (sent.enctype === "multipart/form-data") {
+    location.assign("/");
+    return;
+  }
+  window.stop();
+  ready();
+}
+document.querySelector(".busy button").addEventListener("click", cancel);
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape") cancel();
+});
+
+// ready makes the page usable again.
+function ready() {
+  for (const form of document.forms) delete form.dataset.sent;
+  document.querySelectorAll("input[type=file]").forEach((input) => (input.disabled = false));
+  document.querySelector(".busy").hidden = true;
+}
+
+// The back button can bring the page back as it was left.
+addEventListener("pageshow", () => {
+  ready();
+  for (const form of document.forms) {
+    if (form.matches("[data-auto]")) form.reset();
+  }
+  filter();
+  recall();
+});
+
+// Search in the overview: every word must be somewhere in the wine. Accents do not matter.
+const search = document.querySelector("#search");
+const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function filter() {
+  if (!search) return;
+  search.closest(".search").hidden = false;
+  const words = plain(search.value).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  let shown = 0;
+  for (const wine of document.querySelectorAll(".wines > li")) {
+    const text = plain([...wine.querySelectorAll("small span, strong, .tag")].map((e) => e.textContent).join(" ")).split(/[^\p{L}\p{N}]+/u);
+    // A short number is a shelf or a whole word: "hylle 4" is not Gran Reserva 904.
+    wine.hidden = !words.every((word) => text.some((part) => (/^\d{1,2}$/.test(word) ? part === word : part.startsWith(word))));
+    shown += !wine.hidden;
+  }
+  for (const group of document.querySelectorAll(".group")) {
+    group.hidden = words.length > 0 && !group.querySelector(".wines > li:not([hidden])");
+  }
+  const dish = document.querySelector(".dish"); // the wines come right below the search
+  if (dish) dish.hidden = words.length > 0;
+  document.querySelector("#none").hidden = shown > 0 || !words.length;
+}
+search?.addEventListener("input", filter);
+
+// A price saves itself when its field is left, so that a visit to another page loses nothing. The button saves what did not.
+document.addEventListener("change", async (event) => {
+  const field = event.target;
+  const form = field.closest("form[data-each]");
+  if (!form) return;
+  const row = field.closest("li");
+  const before = row.querySelector("input[type=hidden]");
+  const said = row.querySelector(".saved");
+  const value = field.value;
+  said.textContent = field.checkValidity() ? "" : "Bare tall";
+  if (said.textContent) return;
+  try {
+    const body = new URLSearchParams({ [field.name]: value, [before.name]: before.value, stille: "1" });
+    const answer = await fetch(form.action, { method: "POST", body, redirect: "manual", keepalive: true });
+    if (answer.status !== 204) return;
+    before.value = value;
+    if (field.value === value) said.textContent = "Lagret";
+  } catch {} // no connection: the button is still there
+});
+
+// How to get the app on the phone. Shown after the first bottle, and never again after "Ikke nå" or in the installed app.
+// Android asks when we say so. On an iPhone, only the person can do it. "standalone" is there in its browsers and nowhere else.
+const install = document.querySelector("#install");
+const offer = (kind) => {
+  if (!install || localStorage.getItem("ikke-installer")) return;
+  install.querySelectorAll("." + kind).forEach((part) => (part.hidden = false));
+  install.hidden = false;
+};
+if (navigator.standalone === false) offer("iphone");
+addEventListener("beforeinstallprompt", (event) => {
+  if (!install) return;
+  event.preventDefault();
+  offer("android");
+  install.querySelector("button.android").onclick = () => {
+    install.hidden = true;
+    event.prompt();
+  };
+});
+install?.querySelector(".later").addEventListener("click", () => {
+  localStorage.setItem("ikke-installer", "1");
+  install.hidden = true;
+});
+
+// The invitation goes to the share sheet of the phone, or to the clipboard where there is none.
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-share]");
+  if (!button) return;
+  const text = document.getElementById(button.dataset.share).textContent;
+  try {
+    if (navigator.share) await navigator.share({ text });
+    else {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Kopiert";
+    }
+  } catch {} // closed without sending
+});

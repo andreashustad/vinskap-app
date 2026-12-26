@@ -1,0 +1,834 @@
+{{define "head"}}<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+{{if .Refresh}}<meta http-equiv="refresh" content="2">{{end}}
+<title>{{.Title}}{{if ne .Title "Vinskap"}} · Vinskap{{end}}</title>
+<link rel="manifest" href="/static/manifest.json" crossorigin="use-credentials">
+<link rel="icon" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="preload" href="/static/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{static "app.css"}}">
+<script src="{{static "app.js"}}" defer></script>
+</head>
+<body class="{{.Class}}">
+{{end}}
+
+{{define "top"}}{{template "head" .}}<header>
+<h1>{{.Title}}</h1>
+{{if not .Dock}}<a class="quiet button" href="/">Flasker</a>{{end}}
+</header>
+<main>{{template "saved" .}}{{end}}
+
+{{define "saved"}}{{with .Saved}}<div class="notice">
+<p>Lagret: {{name .Bottle.Wine}} {{year .Bottle.Wine.Vintage}}, {{inText .Bottle.Where}}</p>
+{{template "undo" .}}
+</div>{{end}}{{end}}
+
+{{define "foot"}}</main>
+{{if .Dock}}{{template "dock" .}}{{end}}
+<div class="busy" hidden><p role="status"></p><button type="button" class="quiet">Avbryt</button></div>
+</body>
+</html>
+{{end}}
+
+{{define "undo"}}{{if .CanUndo}}<form method="post" action="/event/{{.ID}}/undo"><button class="quiet" aria-label="Angre: {{what .}} {{name .Bottle.Wine}}">Angre</button></form>{{end}}{{end}}
+
+{{define "icon-in"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>{{end}}
+{{define "icon-out"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>{{end}}
+
+{{define "dock"}}<div class="dock"><nav aria-label="Hovedmeny">
+<a class="tab" href="/"{{if eq .Dock "skapet"}} aria-current="page"{{end}}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14"/></svg>Flasker</a>
+<form method="post" action="/upload/in" enctype="multipart/form-data" data-auto="Leser etiketten">
+<label class="camera primary">{{template "icon-in"}}<span>Inn</span><input class="hidden-input" type="file" name="photo" accept="image/*" capture="environment" required></label>
+<noscript><button class="quiet">Send bilde inn</button></noscript>
+</form>
+<form method="post" action="/upload/out" enctype="multipart/form-data" data-auto="Leser etiketten">
+<label class="camera">{{template "icon-out"}}<span>Ut</span><input class="hidden-input" type="file" name="photo" accept="image/*" capture="environment" required></label>
+<noscript><button class="quiet">Send bilde ut</button></noscript>
+</form>
+<a class="tab" href="/drukket"{{if eq .Dock "drukket"}} aria-current="page"{{end}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9c.9 5.5-.7 11-4.5 11S6.6 8.5 7.5 3zM12 14v7M8.5 21h7"/></svg>Drukket</a>
+</nav></div>{{end}}
+
+{{define "gallery"}}<h2>Velg fra bilder</h2>
+<div class="cameras">
+<form method="post" action="/upload/in" enctype="multipart/form-data" data-auto="Leser etiketten">
+<label class="camera small"><span>Inn fra bilder</span><input class="hidden-input" type="file" name="photo" accept="image/*" required></label>
+<noscript><button class="quiet">Send bilde inn</button></noscript>
+</form>
+<form method="post" action="/upload/out" enctype="multipart/form-data" data-auto="Leser etiketten">
+<label class="camera small"><span>Ut fra bilder</span><input class="hidden-input" type="file" name="photo" accept="image/*" required></label>
+<noscript><button class="quiet">Send bilde ut</button></noscript>
+</form>
+</div>{{end}}
+
+{{define "bottleimg"}}{{if .PhotoID}}<img src="/photo/{{.PhotoID}}/thumb?640" alt="" loading="lazy">{{end}}{{end}}
+
+{{define "tops"}}<a class="button book" href="{{if eq .Title "Annet"}}/brennevin{{else}}/druer{{end}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 4.5v14c3 0 6 .5 8 2 2-1.5 5-2 8-2v-14c-3 0-6 .5-8 2zM12 6.5v14"/></svg>Leksikon</a><a class="cog" href="/history" aria-label="Siste: alt som er gjort"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></a>{{if .Admin}}<a class="cog" href="/admin" aria-label="Administrasjon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>{{end}}{{end}}
+
+{{define "halves"}}<nav class="seg" aria-label="Flasker"><a href="/"{{if eq . "vin"}} aria-current="page"{{end}}>Vin</a><a href="/annet"{{if eq . "annet"}} aria-current="page"{{end}}>Annet</a></nav>{{end}}
+
+{{define "waits"}}{{if .Late}}<a class="notice" href="/admin">{{if .Backup.IsZero}}Fant ingen sikkerhetskopi{{else}}Den siste sikkerhetskopien er fra {{day .Backup}}{{end}}</a>{{end}}
+{{range .Waiting}}<a class="notice" href="/photo/{{.First}}">{{.Count}} {{if eq .Count 1}}bilde{{else}}bilder{{end}} {{if eq .Direction "in"}}inn{{else}}ut{{end}} venter på deg</a>{{end}}
+{{if .Queued}}<a class="notice" href="/photo/{{.First}}">{{.Queued}} {{if eq .Queued 1}}bilde{{else}}bilder{{end}} venter på å bli lest{{if not .ModelOK}}. Det går ikke akkurat nå. Skriv inn selv{{end}}</a>{{end}}{{end}}
+
+{{define "dish"}}<form class="ask dish" method="post" action="/mat" data-auto="Finner vin">
+<label for="rett">Hva skal dere spise?</label>
+<div class="line"><input id="rett" name="rett" value="{{.Dish}}" maxlength="100" required enterkeyhint="search" autocomplete="off"><button>Finn vin</button></div>
+</form>{{end}}
+
+{{define "suggestions"}}{{template "head" .}}
+<header><h1>Vin til maten</h1></header>
+<main>
+{{template "dish" .}}
+{{if .Cards}}<ul class="list pick">{{range .Cards}}<li><a class="row" href="{{if .Box}}/annet/{{.Box.ID}}{{else}}/wine/{{.Bottle.ID}}{{end}}">{{template "bottleimg" .Bottle}}<span class="what">
+<small><span>{{maker .Bottle.Wine}}</span>{{if ne .Type.Key "unknown"}}<span class="kind"><i class="dot {{.Type.Key}}"></i>{{.Type.Label}}</span>{{end}}</small>
+<strong>{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</strong>
+{{with .Why}}<span class="why">{{.}}</span>{{end}}{{if .Given}}<span class="given">{{.Given}}{{range .Quotes}} · <q>{{.Text}}</q>{{end}}</span>{{end}}
+<small>{{if .Box}}<span class="tag">{{.Box.Place}}</span><span>{{if .Box.Open}}Åpen boks, {{lower (levelName .Box.Level)}}{{else if .Box.Level}}Boks, ikke åpnet{{else}}Boksen er tom{{end}}</span>{{else if .Count}}<span class="tag">{{shelfTag .Shelves}}</span>{{if eq .Count 1}}<span class="left low">Siste flasken</span>{{else}}<span>{{.Count}} flasker</span>{{end}}{{else}}<span>Ikke hjemme lenger</span>{{end}}{{if and $.Limit .Price}}<span>· {{.Price}} kr{{if .Box}} per flaske{{end}}</span>{{end}}</small>
+</span></a></li>{{end}}</ul>
+{{if .Limit}}<form class="dearer" method="post" action="/mat" data-auto="Finner vin"><p>Bare de rimeligste er med, opptil {{.Limit}} kr.</p><input type="hidden" name="rett" value="{{.Dish}}"><button class="quiet" name="alle" value="1">Ta med de dyrere også</button></form>{{end}}
+<p><small>Forslagene er laget av en KI, ut fra vintypen. De kan være feil.{{if .Left}} {{.Left}} {{if eq .Left 1}}vin{{else}}viner{{end}} dere sparer på er ikke med.{{end}}{{if .Bad}} {{.Bad}} {{if eq .Bad 1}}vin{{else}}viner{{end}} som fikk 1 eller 2 er heller ikke med.{{end}}</small></p>
+{{else}}<p class="notice" role="status">{{or .Message "Fant ingen vin hjemme som passer. Prøv å skrive retten på en annen måte."}}</p>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "home"}}{{template "head" .}}
+<header><h1 class="home{{if gt (len .Name) 14}} long{{end}}">{{.Name}}</h1>{{template "tops" .}}</header>
+<main>
+{{if .LoginEnds}}<a class="notice" href="/cdn-cgi/access/logout">Innloggingen går snart ut. Trykk her for å logge inn på nytt</a>{{end}}
+{{template "waits" .}}
+{{if .Total}}{{template "install" .}}{{end}}
+{{with .Tasting}}<section class="ask">
+<a class="row" href="/drukket/{{.ID}}">{{template "bottleimg" .Bottle}}<span><small>{{if .Event}}Tatt ut{{else}}Tom{{end}} {{lower (date .At)}}{{if $.Count}} · {{$.Count}} til venter{{end}}</small><strong>Hvordan var {{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}?</strong></span></a>
+{{range $.Raters}}{{template "rate" .}}{{end}}
+<form class="feet" method="post" action="/drukket/{{.ID}}/ferdig"><input type="hidden" name="hjem" value="1"><button class="quiet" name="drukket" value="0">Ikke drukket</button><button class="quiet" name="drukket" value="1">Ferdig</button></form>
+</section>{{end}}
+{{template "halves" "vin"}}
+{{if .Total}}{{$sort := .Sort}}{{$type := .Type}}
+<svg class="split" viewBox="0 0 {{.Total}} 1" preserveAspectRatio="none" aria-hidden="true">{{range .Types}}<rect class="{{.Key}}" x="{{.Start}}" width="{{.Count}}" height="1"/>{{end}}</svg>
+<nav class="types" aria-label="Vintype">{{range .Types}}<a href="/?sort={{$sort}}{{if ne .Key $type}}&amp;type={{.Key}}{{end}}"{{if eq .Key $type}} aria-current="true"{{end}}><i class="dot {{.Key}}"></i>{{.Label}} <b>{{.Count}}</b></a>{{end}}</nav>
+<label class="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="search" type="search" placeholder="Søk{{if not $type}} i {{.Total}} {{if eq .Total 1}}flaske{{else}}flasker{{end}}, {{.Kinds}} {{if eq .Kinds 1}}vin{{else}}viner{{end}}{{end}}" aria-label="Søk etter vin, type, drue, land, område, mat, årgang eller hylle" autocomplete="off"></label>
+{{template "dish" .}}
+<nav class="sort" aria-label="Sortering">{{range .Sorts}}<a href="/?sort={{.Key}}{{if $type}}&amp;type={{$type}}{{end}}"{{if eq .Key $sort}} aria-current="true"{{end}}>{{.Label}}</a>{{end}}</nav>
+{{if eq $sort "pris"}}<p><a class="quiet button" href="/priser">{{if .NoPrice}}Legg inn pris på {{.NoPrice}} {{if eq .NoPrice 1}}vin{{else}}viner{{end}}{{else}}Endre prisene{{end}}</a></p>{{end}}
+{{if eq $sort "hylle"}}<p><a class="quiet button" href="/steder">Endre steder og hyller</a></p>{{end}}
+{{range .Groups}}<section class="group">
+{{if .Shelf}}<h2><a href="/shelf/{{.Shelf}}"><span class="tag">{{.Where}}</span><span>{{if .Count}}{{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}}{{else}}ledig{{end}}</span></a></h2>{{end}}
+{{$grouped := .Shelf}}{{if .Cards}}<ul class="wines">{{range .Cards}}<li><a href="/wine/{{.Bottle.ID}}">
+<span class="pic">{{template "bottleimg" .Bottle}}</span>
+<span class="what"><small><span>{{maker .Bottle.Wine}}</span>{{if ne .Type.Key "unknown"}}<span class="kind"><i class="dot {{.Type.Key}}"></i>{{.Type.Label}}{{if or (eq $sort "pris") (and (eq $sort "moden") .Window.To)}},{{end}}</span>{{end}}{{if eq $sort "pris"}}<i class="number">{{.Count}} fl.</i>{{else if eq $sort "moden"}}<i class="number">{{lower .Window.Now}}</i>{{end}}<span hidden>{{.Bottle.Wine.Region}} {{.Find}} hylle</span>{{if .Keep}}<span class="keep">Spares</span>{{end}}</small>
+<strong>{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</strong></span>
+<span class="where">{{if eq $sort "moden"}}{{with .Window.To}}<b><span>til </span>{{.}}</b>{{else}}<i class="number">ukjent</i>{{end}}{{else if ne $sort "pris"}}<b>{{.Count}}<span> fl.</span></b>{{else if .Price}}<b>{{.Price}}<span> kr</span></b>{{else}}<i class="number">ingen pris</i>{{end}}<span class="tag"{{if $grouped}} hidden{{end}}>{{shelfTag .Shelves}}</span></span>
+</a></li>{{end}}</ul>{{end}}
+</section>{{end}}
+<p id="none" class="notice" hidden>Ingen viner passer til søket.</p>
+{{else}}<p class="notice">Ingen flasker ennå. Trykk Inn og ta bilde av den første flasken.</p>{{end}}
+{{template "gallery"}}
+{{template "foot" .}}{{end}}
+
+{{define "winename"}}<div class="name">
+<small>{{maker .}}{{with .Region}}{{if maker $}}, {{end}}{{pretty .}}{{end}}</small>
+<h2>{{title .}}</h2>
+{{with year .Vintage}}<p class="year">{{.}}</p>{{end}}
+</div>{{end}}
+
+{{define "places"}}{{$here := .Bottle.ID}}
+<ul class="places">{{range .Places}}<li>
+<div class="place"><span class="tag">{{.Where}}</span><span>{{len .Bottles}} {{if eq (len .Bottles) 1}}flaske{{else}}flasker{{end}}</span>
+<form method="post" action="/bottle/{{.Take}}/remove"><button>{{if eq .Take $here}}{{if gt (len .Bottles) 1}}Ta ut denne{{else}}Ta ut{{end}}{{else}}Ta ut én{{end}}</button></form></div>
+{{if gt (len .Bottles) 1}}<div class="strip">{{range $i, $b := .Bottles}}<a href="/wine/{{$b.ID}}" aria-label="Flaske {{inc $i}}"{{if eq $b.ID $here}} aria-current="true"{{end}}>{{template "bottleimg" $b}}</a>{{end}}</div>{{end}}
+</li>{{end}}</ul>{{end}}
+
+{{define "wine"}}{{template "head" .}}
+<main>
+{{if .Bottle.PhotoID}}<a class="hero" href="/photo/{{.Bottle.PhotoID}}/image" aria-label="Vis hele bildet"><img src="/photo/{{.Bottle.PhotoID}}/image" alt="Bildet av flasken"></a>{{end}}
+{{template "winename" .Bottle.Wine}}
+{{if .Rows}}<section class="before"><h2>Drukket før</h2>{{template "cols" .}}{{template "before" .Rows}}
+{{if .Rest}}<details><summary>Vis {{len .Rest}} til</summary>{{template "before" .Rest}}</details>{{end}}</section>{{end}}
+{{if not .Bottle.InCabinet}}<p class="notice">Denne flasken er ikke hjemme.</p>{{end}}
+{{if .Keep}}<p class="notice keep" role="status">Dere sparer på denne.</p>{{end}}
+{{template "places" .}}
+<div class="pair" id="kjop">{{if .Bottle.InCabinet}}<form method="post" action="/bottle/{{.Bottle.ID}}/spar"><button class="quiet" name="spar" value="{{if .Keep}}0{{else}}1{{end}}">{{if .Keep}}Ikke spar på den lenger{{else}}Spar på den{{end}}</button></form>{{end}}{{template "buy" .}}</div>
+{{with .Guide}}<section class="guide">
+<h2>{{if .Single}}Om{{else}}Typisk for{{end}} {{.Name}}</h2>
+<p>{{.Taste}}.</p>
+{{template "chips" $}}
+{{template "scales" .}}
+<dl>
+<dt>Type</dt><dd>{{.Kind}}</dd>
+<dt>Land</dt><dd>{{.Country}}</dd>
+{{with .Region}}<dt>Område</dt><dd>{{.}}</dd>{{end}}
+{{with .Grapes}}<dt>Druer</dt><dd>{{.}}</dd>{{end}}
+{{with .Ageing}}<dt>Lagring</dt><dd>{{.}}</dd>{{end}}
+{{with .Food}}<dt>Passer til</dt><dd>{{.}}</dd>{{end}}
+{{with .Serve}}<dt>Servering</dt><dd>{{.}}</dd>{{end}}
+</dl>
+<p><small>{{if .Single}}Gjelder dette produktet. Innholdet kan variere fra år til år.{{else}}Gjelder vintypen, ikke akkurat denne flasken.{{end}}</small></p>
+</section>{{else}}{{if or .Kind .Country .Grapes}}<section class="guide">
+<h2>Om vinen</h2>
+{{template "chips" .}}
+<dl>
+{{with .Kind}}<dt>Type</dt><dd>{{.}}</dd>{{end}}
+{{with .Country}}<dt>Land</dt><dd>{{.}}</dd>{{end}}
+{{with .Planted}}<dt>Druer</dt><dd>{{.}}</dd>{{end}}
+{{with .Serve}}<dt>Servering</dt><dd>{{.}}</dd>{{end}}
+</dl>
+{{if or .Planted (and (not .Told) (or .Kind .Country))}}<p><small>{{if not .Told}}Type og land er forslag fra en KI, og kan være feil. {{end}}{{if .Planted}}Druene gjelder landet, ikke akkurat denne flasken.{{end}}</small></p>{{end}}
+</section>{{end}}{{end}}
+{{with .Bottle}}{{if .InCabinet}}<details class="cost"><summary>{{if $.Window.To}}Drikkes best {{$.Window.Years}} · {{lower $.Window.Now}}{{else}}Legg inn når den bør drikkes{{end}}</summary><form method="post" action="/bottle/{{.ID}}/vindu">
+<div class="line"><input name="fra" value="{{with $.Window.From}}{{.}}{{end}}" inputmode="numeric" pattern="(19|20|21)[0-9]{2}" maxlength="4" title="Fire siffer, eller tomt" placeholder="fra år" aria-label="Fra år" autocomplete="off"><input name="til" value="{{with $.Window.To}}{{.}}{{end}}" inputmode="numeric" pattern="(19|20|21)[0-9]{2}" maxlength="4" title="Fire siffer, eller tomt" placeholder="til år" aria-label="Til år" autocomplete="off"><button>Lagre</button></div>
+<p><small>{{with $.Window.Type}}Regnet ut fra årgangen og det som er typisk for {{.}}. {{end}}Tomme felt betyr at appen regner selv, når den kan.</small></p></form></details>{{end}}
+<details class="cost"><summary>{{if $.Price}}Pris: {{$.Price}} kr{{else}}Legg inn pris{{end}}</summary><form method="post" action="/priser"><input type="hidden" name="vin" value="{{.ID}}">{{template "cost" (priceField .ID $.Price)}}</form></details>{{end}}
+<div class="stack">{{template "backlink" .}}</div>
+{{if .Bottle.InCabinet}}<p><a class="quiet button" href="/bottle/{{.Bottle.ID}}">Rett navn, type eller hylle</a></p>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "eventrow"}}<li>
+<a class="row" href="/event/{{.ID}}">{{template "bottleimg" .Bottle}}<span><small>{{when .At}} · {{what .}} · {{.Bottle.Where}}{{with .Who}} · {{.}}{{end}}</small>{{name .Bottle.Wine}} {{year .Bottle.Wine.Vintage}}{{if .UndoneBy}} <small>(angret)</small>{{end}}</span></a>
+{{if recent .At}}{{template "undo" .}}{{end}}
+</li>{{end}}
+
+{{define "vintage"}}<label for="vintage">Årgang</label><input id="vintage" name="vintage" value="{{year .Wine.Vintage}}" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" title="Fire siffer, eller tomt" placeholder="Ingen årgang lest" autocomplete="off">{{end}}
+
+{{define "names"}}<label for="producer">Produsent</label><input id="producer" name="producer" value="{{.Wine.Producer}}" maxlength="200" autocomplete="off">
+<label for="wine">Vin</label><input id="wine" name="wine" value="{{.Wine.Wine}}" maxlength="200" autocomplete="off">
+<label for="cuvee">Cuvée</label><input id="cuvee" name="cuvee" value="{{.Wine.Cuvee}}" maxlength="200" autocomplete="off">
+<label for="region">Område</label><input id="region" name="region" value="{{.Wine.Region}}" maxlength="200" autocomplete="off">{{end}}
+
+{{/* What the page showed, so that an old page changes only what was changed on it. */}}
+{{define "was"}}{{with .Wine}}<input type="hidden" name="was_producer" value="{{.Producer}}"><input type="hidden" name="was_wine" value="{{.Wine}}"><input type="hidden" name="was_cuvee" value="{{.Cuvee}}"><input type="hidden" name="was_region" value="{{.Region}}"><input type="hidden" name="was_vintage" value="{{year .Vintage}}">{{end}}{{end}}
+
+{{define "fields"}}
+<div class="fields">
+{{template "names" .}}
+{{template "vintage" .}}
+</div>
+{{end}}
+
+{{define "shelfbuttons"}}<fieldset>
+<legend>{{if .Similar}}{{if .Shelf}}Ny vin, et annet sted{{else}}Ny vin: hvor skal den stå?{{end}}{{else if .Shelf}}Et annet sted{{if .Bottle.ID}}<small>Endret tekst lagres også</small>{{end}}{{else}}Hvor skal den stå?{{end}}</legend>
+{{$chosen := .Shelf}}{{$many := gt (len .Spaces) 1}}<div{{if $many}} class="choice"{{end}}>
+{{range .Spaces}}{{if $many}}<input class="hidden-input" type="radio" name="sted" id="sted{{.ID}}"{{if .Open}} checked{{end}}><label for="sted{{.ID}}">{{.Name}}{{with .Same}} <small>{{.}} {{if eq . 1}}lik{{else}}like{{end}}</small>{{end}}</label>{{end}}
+<div class="shelves">{{range .Shelves}}<button class="shelf{{if .Same}} same{{end}}{{if eq .ID $chosen}} chosen{{end}}{{if not .N}} whole{{end}}" name="shelf" value="{{.ID}}" aria-label="{{.Name}}, {{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}}{{if .Same}}, {{.Same}} av samme vin{{end}}{{if eq .ID $chosen}}, valgt{{end}}"><b>{{.Label}}</b><small>{{if .Same}}{{.Same}} {{if eq .Same 1}}lik{{else}}like{{end}}{{else if .Count}}{{.Count}} fl.{{else}}ledig{{end}}</small></button>{{end}}</div>{{end}}
+</div>
+</fieldset>{{end}}
+
+{{define "shelflinks"}}{{$here := .Shelf}}{{$many := gt (len .Spaces) 1}}{{range .Spaces}}{{if $many}}<h3>{{.Name}}</h3>{{end}}
+<nav class="shelves" aria-label="{{if $many}}{{.Name}}{{else}}Hyller{{end}}">{{range .Shelves}}<a class="shelf{{if eq .ID $here}} chosen{{else if not .Count}} empty{{end}}{{if not .N}} whole{{end}}" href="/shelf/{{.ID}}{{if $.ForID}}?photo={{$.ForID}}{{end}}" aria-label="{{.Name}}, {{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}}"{{if eq .ID $here}} aria-current="page"{{end}}><b>{{.Label}}</b></a>{{end}}</nav>{{end}}{{end}}
+
+{{define "photo"}}{{template "top" .}}
+<a class="hero low" href="/photo/{{.Photo.ID}}/image" aria-label="Vis hele bildet"><img src="/photo/{{.Photo.ID}}/image" alt="Bildet av etiketten"></a>
+{{$p := .Photo}}
+{{if eq $p.State "discarded"}}
+<p class="notice">{{if $p.Drink}}Bildet er forkastet, og flasken er ikke i lista.{{else}}Bildet er forkastet.{{end}}</p>
+<form method="post" action="/photo/{{$p.ID}}/restore"><button class="big primary">Hent tilbake</button></form>
+{{else if eq $p.State "done"}}
+<p class="notice">Bildet er ferdig behandlet.</p>
+{{else if .Typing}}
+<form method="post" action="/photo/{{$p.ID}}/confirm">
+<button type="submit" disabled hidden></button>
+<input type="hidden" name="fields" value="1">{{if .Ny}}<input type="hidden" name="ny" value="1">{{end}}
+<p class="notice">Produsent, vin eller cuvée er nok.</p>
+{{template "fields" .}}
+{{if .Shelf}}<button class="big primary" name="shelf" value="{{.Shelf}}">Lagre, {{inText .Where}}</button>{{end}}
+{{template "shelfbuttons" .}}
+</form>
+<p><a class="quiet button" href="/photo/{{$p.ID}}{{if .Ny}}?ny=1{{end}}">Vent til etiketten er lest</a></p>
+{{else if ne $p.State "ready"}}
+<p class="notice" role="status">{{if .ModelOK}}Leser etiketten{{else}}Etiketten kan ikke leses akkurat nå. Bildet er lagret.{{end}}</p>
+{{if eq $p.Direction "in"}}
+<form method="post" action="/photo/{{$p.ID}}/confirm">
+{{if .Ny}}<input type="hidden" name="ny" value="1">{{end}}
+{{if .Shelf}}<p class="notice"><strong>{{.Where}} er valgt.</strong> Bekreft flasken senere.</p>{{end}}
+{{template "shelfbuttons" .}}
+</form>
+<div class="pair"><a class="quiet button" href="/photo/{{$p.ID}}?selv=1{{if .Ny}}&amp;ny=1{{end}}">Skriv inn selv</a>
+<form method="post" action="/photo/{{$p.ID}}/discard"><button class="quiet">Forkast bildet</button></form></div>
+{{else}}
+<form method="post" action="/photo/{{$p.ID}}/discard"><button class="big" name="til" value="hylle">Forkast og velg fra hylle</button></form>
+{{end}}
+{{else if eq $p.Direction "in"}}
+{{if $p.Reading}}{{template "winename" .Wine}}{{end}}
+{{if not .Same}}{{with $p.Doubt}}<p class="notice" role="status"><span>Sjekk mot etiketten: <strong>{{doubt .}}</strong><small>Det ble ikke funnet da etiketten ble lest på nytt.</small></span></p>{{end}}{{end}}
+{{range $i, $_ := .Similar}}{{if $.Shelf}}<form method="post" action="/photo/{{$p.ID}}/confirm">
+<input type="hidden" name="fields" value="1"><input type="hidden" name="shelf" value="{{$.Shelf}}">{{if $.Ny}}<input type="hidden" name="ny" value="1">{{end}}
+<input type="hidden" name="producer" value="{{.Wine.Producer}}"><input type="hidden" name="wine" value="{{.Wine.Wine}}"><input type="hidden" name="cuvee" value="{{.Wine.Cuvee}}"><input type="hidden" name="region" value="{{.Wine.Region}}"><input type="hidden" name="vintage" value="{{year .Wine.Vintage}}">
+<button class="notice row{{if not $i}} primary{{end}}">{{if .PhotoID}}<img src="/photo/{{.PhotoID}}/thumb?640" alt="">{{end}}<span>Samme som {{name .Wine}} {{year .Wine.Vintage}}<small>Lagre, {{inText $.Where}}</small></span></button>
+</form>{{else}}<a class="notice row{{if not $i}} primary{{end}}" href="/photo/{{$p.ID}}?som={{.ID}}{{if $.Ny}}&amp;ny=1{{end}}#flaske">{{if .PhotoID}}<img src="/photo/{{.PhotoID}}/thumb?640" alt="">{{end}}<span>Samme som {{name .Wine}} {{year .Wine.Vintage}}</span></a>{{end}}{{end}}
+<form id="flaske" method="post" action="/photo/{{$p.ID}}/confirm">
+<button type="submit" disabled hidden></button>
+{{if .Same}}<p class="notice" role="status">Bruker navnet dere har fra før.</p>{{end}}
+<input type="hidden" name="fields" value="1">
+{{if .Ny}}<input type="hidden" name="ny" value="1">{{end}}
+{{if not $p.Reading}}<p class="notice">Fikk ikke lest etiketten. Skriv inn selv.</p>
+{{template "fields" .}}
+{{else if .Wine.Vintage}}<details><summary>Rett teksten</summary>
+{{template "fields" .}}</details>
+{{else}}<div class="fields">{{template "vintage" .}}</div>
+<details><summary>Rett teksten</summary><div class="fields">{{template "names" .}}</div></details>
+{{end}}{{if .Shelf}}<button class="big{{if not .Similar}} primary{{end}}" name="shelf" value="{{.Shelf}}">{{if .Similar}}Ny vin{{else}}Stemmer{{end}}, {{inText .Where}}</button>{{end}}
+{{template "shelfbuttons" .}}
+</form>
+<div class="pair">
+{{if not $p.Reading}}<form method="post" action="/photo/{{$p.ID}}/reread"><button class="quiet">Les på nytt</button></form>{{end}}
+<form method="post" action="/photo/{{$p.ID}}/annet"><button class="quiet" name="boks" value="1">Det er en boks</button></form>
+<form method="post" action="/photo/{{$p.ID}}/annet"><button class="quiet">Det er ikke vin</button></form>
+<form method="post" action="/photo/{{$p.ID}}/discard"><button class="quiet">Forkast bildet</button></form>
+</div>
+{{else}}
+{{if not $p.Reading}}<p class="notice">Fikk ikke lest etiketten.</p>
+<form method="post" action="/photo/{{$p.ID}}/reread"><button class="big">Les på nytt</button></form>
+{{else}}{{template "winename" .Wine}}
+{{if .Candidates}}<h2>Trykk på flasken du tok ut</h2>
+<form method="post" action="/photo/{{$p.ID}}/remove">
+<ul class="list pick">{{range .Candidates}}<li><button class="row" name="bottle" value="{{.Bottle.ID}}">
+{{template "bottleimg" .Bottle}}
+<span><strong>{{.Bottle.Where}}</strong>{{name .Bottle.Wine}} <b>{{year .Bottle.Wine.Vintage}}</b><small>{{.Count}} stk{{if .Bottle.Keep}}, <span class="keep">spares</span>{{end}}</small></span></button></li>{{end}}</ul>
+</form>
+{{else if not .Known}}<p class="notice">Fant ingen treff.</p>{{end}}{{end}}
+{{with .Known}}<h2>Er det denne, under Annet?</h2>
+{{range .}}<form method="post" action="/photo/{{$p.ID}}/discard"><button class="notice row" name="til" value="{{.ID}}"><img src="/photo/{{.PhotoID}}/thumb?640" alt=""><span>{{with drinkMaker .}}{{.}} {{end}}{{drinkTitle .}}<small>{{with .Place}}{{.}} · {{end}}{{lower (levelName .Level)}}</small></span></button></form>{{end}}{{end}}
+{{with .Blocking}}{{if .Count}}<a class="notice" href="/photo/{{.First}}">En flaske inn er ikke bekreftet. Til det er gjort, tas ingenting ut automatisk.</a>{{end}}{{end}}
+<h2>Velg fra hylle</h2>
+{{template "shelflinks" .}}
+<form class="pair" method="post" action="/photo/{{$p.ID}}/discard"><button class="quiet">Forkast bildet</button>{{if .Drinks}}<button class="quiet" name="til" value="annet">Den står under Annet</button>{{end}}</form>
+{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "shelf"}}{{template "top" .}}
+{{if .ForID}}<p class="notice">Trykk på flasken på bildet.</p>{{end}}
+{{if .Wines}}<ul class="list">{{range .Wines}}{{$n := .Count}}{{with .Bottle}}<li>
+{{if $.ForID}}<form method="post" action="/photo/{{$.ForID}}/remove">
+<input type="hidden" name="bottle" value="{{.ID}}">
+<button class="row">{{template "bottleimg" .}}
+<span>{{name .Wine}} <b>{{year .Wine.Vintage}}</b><small>{{$n}} stk{{if .Keep}}, <span class="keep">spares</span>{{end}}</small></span></button>
+</form>
+{{else}}<a class="row" href="/wine/{{.ID}}">{{template "bottleimg" .}}
+<span>{{name .Wine}} <b>{{year .Wine.Vintage}}</b><small>{{$n}} stk{{if .Keep}}, <span class="keep">spares</span>{{end}}</small></span></a>
+<form method="post" action="/bottle/{{.ID}}/remove"><button aria-label="Ta ut {{if gt $n 1}}én {{end}}{{name .Wine}}">Ta ut{{if gt $n 1}} én{{end}}</button></form>{{end}}
+</li>{{end}}{{end}}</ul>
+{{else}}<p class="notice">Ingen flasker her.</p>{{end}}
+{{template "shelflinks" .}}
+{{template "foot" .}}{{end}}
+
+{{define "bottle"}}{{template "top" .}}
+{{if .Bottle.PhotoID}}<a class="hero low" href="/photo/{{.Bottle.PhotoID}}/image" aria-label="Vis hele bildet"><img src="/photo/{{.Bottle.PhotoID}}/image" alt="Bildet av etiketten"></a>{{end}}
+{{if .Bottle.InCabinet}}
+<form method="post" action="/bottle/{{.Bottle.ID}}">
+<button type="submit" disabled hidden></button>
+{{template "was" .}}<input type="hidden" name="was_shelf" value="{{.Shelf}}"><input type="hidden" name="was_type" value="{{.Kind}}"><input type="hidden" name="was_land" value="{{.Country}}">
+<div class="fields">
+{{template "names" .}}
+{{template "vintage" .}}
+<label for="type">Type</label><select id="type" name="type"><option value="">Ukjent</option>{{range wineKinds}}<option{{if eq . $.Kind}} selected{{end}}>{{.}}</option>{{end}}</select>
+<label for="land">Land</label><select id="land" name="land"><option value="">Ukjent</option>{{range countries}}<option{{if eq . $.Country}} selected{{end}}>{{.}}</option>{{end}}</select>
+</div>
+{{if gt .Count 1}}<label class="check"><input type="checkbox" name="alle" value="1"><span>Rett navn og årgang på alle {{.Count}} like flasker<small>Ellers gjelder det bare denne. Type og land gjelder alle like flasker.</small></span></label>{{end}}
+<button class="big primary" name="shelf" value="{{.Shelf}}">Lagre, {{inText .Where}}</button>
+{{template "shelfbuttons" .}}
+</form>
+{{else}}<p class="notice">{{name .Wine}} {{year .Wine.Vintage}} er ikke hjemme.</p>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "rate"}}<form class="who" method="post" action="/drukket/{{.Tasting}}/poeng">
+<input type="hidden" name="person" value="{{.ID}}">{{if .Home}}<input type="hidden" name="hjem" value="1">{{end}}
+<span>{{.Name}}</span><span class="five">{{$r := .}}{{range $n := glasses}}{{$undo := and (eq $n $r.Score.Score) (not $r.Words)}}<button name="score" value="{{if $undo}}0{{else}}{{$n}}{{end}}" aria-label="{{$r.Name}}: {{$n}} av 5{{if $undo}}, trykk for å fjerne{{end}}"{{if le $n $r.Score.Score}} class="on"{{end}}{{if eq $n $r.Score.Score}} aria-pressed="true"{{end}}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="wine" d="M7.2 9h9.6c-.3 3-2.2 5-4.8 5s-4.5-2-4.8-5z"/><path d="M7.5 3h9c.9 5.5-.7 11-4.5 11S6.6 8.5 7.5 3zM12 14v7M8.5 21h7"/></svg></button>{{end}}</span>
+</form>{{end}}
+
+{{define "cols"}}<div class="cols" aria-hidden="true">{{range .People}}<span>{{short .Name}}</span>{{end}}</div>{{end}}
+
+{{define "marks"}}{{range .Marks}}<b{{if .Top}} class="top"{{else if not .Text}} class="none"{{end}} aria-label="{{.Name}}: {{if .Text}}{{.Text}} av 5{{else}}ingen poeng{{end}}">{{or .Text "–"}}</b>{{end}}{{end}}
+
+{{define "quotes"}}{{if .}}<span class="words">{{range .}}<span>{{.Text}} <small>{{short .Name}}</small></span>{{end}}</span>{{end}}{{end}}
+
+{{define "drunk"}}<ul class="drunk">{{range .}}<li><a href="/drukket/{{.ID}}">
+<span class="pic">{{template "bottleimg" .Bottle}}</span>
+<span class="what"><strong>{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</strong><small>{{.When}}</small></span>
+{{template "marks" .}}{{template "quotes" .Quotes}}
+</a></li>{{end}}</ul>{{end}}
+
+{{define "before"}}<ul>{{range .}}<li><a href="/drukket/{{.ID}}"><span class="when">{{.When}}{{with year .Bottle.Wine.Vintage}} · <em>{{.}}</em>{{end}}</span>{{template "marks" .}}{{template "quotes" .Quotes}}</a></li>{{end}}</ul>{{end}}
+
+{{define "drunktabs"}}<nav class="seg" aria-label="Drukket"><a href="/drukket"{{if eq .Dock "drukket"}} aria-current="page"{{end}}>Drukket</a><a href="/handleliste"{{if ne .Dock "drukket"}} aria-current="page"{{end}}>Handleliste{{with .Wanted}} · {{.}}{{end}}</a></nav>{{end}}
+
+{{define "tastings"}}{{template "head" .}}
+<header><h1>Drukket</h1><p>{{.Total}} {{if eq .Total 1}}flaske{{else}}flasker{{end}}</p></header>
+<main>
+{{template "drunktabs" .}}
+<div class="two"><form method="post" action="/upload/ute" enctype="multipart/form-data" data-auto="Leser etiketten">
+<label class="camera small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Drukket et annet sted</span><input class="hidden-input" type="file" name="photo" accept="image/*" capture="environment" required></label>
+<noscript><button class="quiet">Send bilde</button></noscript>
+</form>
+<form method="post" action="/upload/ute" enctype="multipart/form-data" data-auto="Leser etiketten">
+<label class="camera small"><span>Fra bilder</span><input class="hidden-input" type="file" name="photo" accept="image/*" aria-label="Drukket et annet sted, fra bilder" required></label>
+<noscript><button class="quiet">Send bilde</button></noscript>
+</form></div>
+{{if .Rows}}{{$sort := .Sort}}<nav class="sort" aria-label="Sortering">{{range .Sorts}}<a href="/drukket?sort={{.Key}}"{{if eq .Key $sort}} aria-current="true"{{end}}>{{.Label}}</a>{{end}}</nav>
+{{template "cols" .}}{{template "drunk" .Rows}}
+{{if .Cut}}<p><a class="quiet button" href="/drukket?sort={{.Sort}}&amp;alle=1">Vis alle</a></p>{{end}}
+{{else}}<p class="notice">Ingen ennå. En time etter at en flaske er tatt ut, spør forsiden hvordan den var.</p>{{end}}
+{{if .Rest}}<details class="gone"><summary>Ikke drukket · {{len .Rest}}</summary><p><small>Trykk på en vin og gi den poeng, så er den tilbake i lista.</small></p>{{template "drunk" .Rest}}</details>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "buy"}}{{if .Listed}}<a class="quiet button" href="/handleliste">Står på handlelista</a>{{else}}<form method="post" action="/handleliste"><input type="hidden" name="flaske" value="{{.Bottle.ID}}"><button class="quiet">Sett på handlelista</button></form>{{end}}{{end}}
+
+{{define "wishwine"}}<a href="{{if .Bottle.ID}}/wine/{{.Bottle.ID}}{{else}}/drukket/{{.Tasting}}{{end}}" tabindex="-1" aria-hidden="true"><span class="pic">{{template "bottleimg" .Bottle}}</span></a><span class="what"><strong><a href="{{if .Bottle.ID}}/wine/{{.Bottle.ID}}{{else}}/drukket/{{.Tasting}}{{end}}">{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</a></strong>
+{{if or .Given .Price}}<small>{{.Given}}{{if and .Given .Price}} · {{end}}{{with .Price}}{{.}} kr{{end}}</small>{{end}}
+{{if .Shop}}<small><a href="https://www.vinmonopolet.no/search?q={{.Bottle.Wine.Producer}}+{{.Bottle.Wine.Wine}}+{{.Bottle.Wine.Cuvee}}" target="_blank" rel="noopener">Søk hos Vinmonopolet</a></small>{{end}}</span>{{end}}
+
+{{define "wishes"}}{{template "head" .}}
+<header><h1>Handleliste</h1><p>{{.Wanted}} ting</p></header>
+<main>
+{{template "drunktabs" .}}
+<form class="line" method="post" action="/handleliste"><input name="tekst" maxlength="100" required placeholder="Skriv en vin, eller noe annet" aria-label="Legg til på handlelista" autocomplete="off"><button>Legg til</button></form>
+{{if .Buy}}<ul class="buy">{{range .Buy}}<li>{{if .Words}}<span class="what"><strong>{{.Words}}</strong><small>Lagt til {{with .Who}}av {{.}} {{end}}{{lower (date .At)}}</small></span>{{else}}{{template "wishwine" .}}{{end}}
+<form method="post" action="/handleliste/{{.ID}}/kjopt"><button class="quiet" aria-label="Kjøpt: {{if .Words}}{{.Words}}{{else}}{{name .Bottle.Wine}}{{end}}">Kjøpt</button></form></li>{{end}}</ul>
+{{else}}<p class="notice">Lista er tom. Skriv noe her, eller trykk «Kjøp igjen» på en vin dere har drukket.</p>{{end}}
+{{if .Gone}}<h2>Tomt for, og godt likt</h2><ul class="buy">{{range .Gone}}<li>{{template "wishwine" .}}
+<form method="post" action="/handleliste"><input type="hidden" name="{{if .Bottle.ID}}flaske{{else}}drukket{{end}}" value="{{if .Bottle.ID}}{{.Bottle.ID}}{{else}}{{.Tasting}}{{end}}"><input type="hidden" name="liste" value="1"><button aria-label="Kjøp igjen: {{name .Bottle.Wine}}">Kjøp igjen</button></form></li>{{end}}</ul>
+<p><small>Viner dere har gitt 4 eller mer, når den siste flasken er borte.</small></p>{{end}}
+{{if .Bought}}<details class="gone"><summary>Kjøpt · {{len .Bought}}</summary><ul class="buy">{{range .Bought}}<li><span class="what"><strong>{{if .Words}}{{.Words}}{{else}}{{title .Bottle.Wine}}{{end}}</strong><small>{{date .Done}}</small></span>
+<form method="post" action="/handleliste/{{.ID}}/tilbake"><button class="quiet" aria-label="Legg tilbake: {{if .Words}}{{.Words}}{{else}}{{name .Bottle.Wine}}{{end}}">Legg tilbake</button></form></li>{{end}}</ul></details>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "tasting"}}{{template "head" .}}
+<main>
+{{$t := .Tasting}}{{$out := not $t.Event}}{{$state := .Photo.State}}
+{{if .Bottle.PhotoID}}<a class="hero" href="/photo/{{.Bottle.PhotoID}}/image" aria-label="Vis hele bildet"><img src="/photo/{{.Bottle.PhotoID}}/image" alt="Bildet av flasken"></a>{{end}}
+{{if or (eq $state "queued") (eq $state "reading")}}<p class="notice" role="status">{{if .ModelOK}}Leser etiketten{{else}}Etiketten kan ikke leses akkurat nå. Bildet er lagret og leses senere.{{end}}</p>
+{{else}}{{template "winename" .Wine}}{{end}}
+{{if not $t.Drunk}}<p class="notice">Ikke drukket. Poeng legger den tilbake i lista.</p>{{end}}
+<ul class="said">{{range .Raters}}<li>{{template "rate" .}}
+{{if and .Score.Score (not $.Refresh)}}{{with .Words}}<p>{{.}}</p>{{end}}<details><summary>{{if .Words}}Endre ordene{{else}}Noen ord{{end}}</summary><form class="line" method="post" action="/drukket/{{.Tasting}}/poeng"><input type="hidden" name="person" value="{{.ID}}"><input name="words" value="{{.Words}}" maxlength="200" aria-label="Noen ord fra {{.Name}}" autocomplete="off"><button>Lagre</button></form></details>{{end}}</li>{{end}}</ul>
+<div class="stack" id="kjop">{{if .Listed}}<a class="notice" href="/handleliste">Står på handlelista</a>{{else}}<form method="post" action="/handleliste"><input type="hidden" name="drukket" value="{{$t.ID}}"><button class="big">Kjøp igjen</button></form>{{end}}
+{{template "tell" .}}</div>
+{{if .Places}}<h2>Igjen hjemme</h2>{{template "places" .}}{{end}}
+{{if not .Refresh}}<p><small>{{date $t.At}}, {{whereDrunk $t}}</small></p>
+<details{{if eq $state "ready"}} open{{end}}><summary>Rett navn, sted eller dato</summary>
+{{if eq $state "ready"}}<p class="notice">Fikk ikke lest etiketten. Skriv inn selv.</p>{{end}}
+<form method="post" action="/drukket/{{$t.ID}}">
+{{template "was" .}}<input type="hidden" name="was_place" value="{{$t.Place}}"><input type="hidden" name="was_day" value="{{isoDay $t.At}}">
+<div class="fields">{{template "names" .}}{{template "vintage" .}}
+<label for="place">Hvor</label><input id="place" name="place" value="{{$t.Place}}" maxlength="40" placeholder="{{if $out}}ute{{else}}hjemme{{end}}" autocomplete="off">
+<label for="day">Dato</label><input id="day" type="date" name="day" value="{{isoDay $t.At}}" min="2000-01-01" max="{{isoDay now}}" required></div>
+<p><button class="big">Lagre</button></p>
+</form></details>
+{{if $t.Drunk}}<form method="post" action="/drukket/{{$t.ID}}/ferdig"><button class="quiet" name="drukket" value="0">{{if $out}}Fjern fra lista{{else}}Ikke drukket{{end}}</button></form>{{end}}{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "flask"}}<svg class="flask" viewBox="0 0 40 100" aria-hidden="true"><clipPath id="fl{{.Level}}"><path d="M16 3h8v20c0 6 9 8 9 18v52c0 2.5-1.5 4-4 4H11c-2.5 0-4-1.5-4-4V41c0-10 9-12 9-18z"/></clipPath><rect class="fill" clip-path="url(#fl{{.Level}})" x="0" y="{{.Top}}" width="40" height="100"/><path d="M16 3h8v20c0 6 9 8 9 18v52c0 2.5-1.5 4-4 4H11c-2.5 0-4-1.5-4-4V41c0-10 9-12 9-18z"/></svg>{{end}}
+
+{{define "drinkrow"}}<li><a href="/annet/{{.ID}}"><span class="pic"><img src="/photo/{{.PhotoID}}/thumb?640" alt="" loading="lazy"></span>
+<span class="what"><small>{{with drinkMaker .}}<span>{{.}} ·</span>{{end}}<span>{{drinkKind .Kind}}{{if and .Boxed .Level (not .Opened.IsZero)}}, åpnet {{lower (date .Opened)}}{{end}}</span></small>
+<strong>{{drinkTitle .}}{{if .Age}} <em>{{.Age}} år</em>{{end}}</strong></span>
+<span class="where"><span class="left{{if eq .Level 1}} low{{end}}">{{levelName .Level}}</span><span class="tag">{{.Place}}</span></span></a></li>{{end}}
+
+{{define "drinks"}}{{template "head" .}}
+<header><h1 class="home{{if gt (len .Name) 14}} long{{end}}">{{.Name}}</h1>{{template "tops" .}}</header>
+<main>
+{{template "waits" .}}
+{{template "halves" "annet"}}
+{{if .Drinks}}{{$sort := .Sort}}<label class="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="search" type="search" placeholder="Søk i {{len .Drinks}} {{if eq (len .Drinks) 1}}flaske{{else}}flasker{{end}}" aria-label="Søk etter navn, slag eller sted" autocomplete="off"></label>
+<nav class="sort" aria-label="Sortering">{{range .Sorts}}<a href="/annet?sort={{.Key}}"{{if eq .Key $sort}} aria-current="true"{{end}}>{{.Label}}{{if and $.Count (eq .Key "igjen")}} ({{$.Count}}){{end}}</a>{{end}}</nav>
+{{if eq $sort "sted"}}<p><a class="quiet button" href="/steder">Endre steder</a></p>{{end}}
+<section class="group"><ul class="wines">{{range .Drinks}}{{template "drinkrow" .}}{{end}}</ul></section>
+<p id="none" class="notice" hidden>Ingen flasker passer til søket.</p>
+{{else}}<p class="notice">Ingenting her ennå. Trykk Inn og ta bilde av en flaske. Appen ser selv at det ikke er vin.</p>{{end}}
+{{with .Empty}}<details><summary>Tomme flasker ({{len .}})</summary><ul class="wines">{{range .}}{{template "drinkrow" .}}{{end}}</ul></details>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "spots"}}<form method="post" action="/annet/{{.Drink.ID}}/sted"><div class="spots">{{$here := .Drink.Place}}{{range .Spots}}<button name="place" value="{{.Name}}"{{if eq .Name $here}} class="chosen" aria-pressed="true"{{end}}>{{.Name}}<small>{{if .Count}}{{.Count}} fl.{{end}}</small></button>{{end}}</div></form>
+<details><summary>Nytt sted</summary><form class="line" method="post" action="/annet/{{.Drink.ID}}/sted"><input name="place" maxlength="40" aria-label="Navn på stedet" placeholder="Fryseren, hytta" autocomplete="off" required><button>Lagre</button></form></details>{{end}}
+
+{{define "drinkname"}}<div class="name"><small>{{drinkMaker .}}{{if and (drinkMaker .) (drinkKind .Kind)}} · {{end}}{{drinkKind .Kind}}</small><h2>{{drinkTitle .}}</h2>{{with drinkFacts .}}<p class="year">{{.}}</p>{{end}}</div>{{end}}
+
+{{define "drinktext"}}<details{{if not (and .Kind (or .Maker .Name))}} open{{end}}><summary>Rett teksten</summary><form method="post" action="/annet/{{.ID}}"><div class="fields">
+<label for="maker">Produsent</label><input id="maker" name="maker" value="{{.Maker}}" maxlength="200" autocomplete="off">
+<label for="name">Navn</label><input id="name" name="name" value="{{.Name}}" maxlength="200" autocomplete="off">
+<label for="kind">Slag</label><select id="kind" name="kind" required>{{$k := .Kind}}{{if not $k}}<option value="">Velg</option>{{end}}{{range drinkKinds}}<option value="{{.Key}}"{{if eq .Key $k}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+{{if not .Boxed}}<label for="age">Alder</label><input id="age" name="age" value="{{with .Age}}{{.}}{{end}}" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" title="Antall år, eller tomt" placeholder="år på fat" autocomplete="off">{{end}}
+<label for="alcohol">Prosent</label><input id="alcohol" name="alcohol" value="{{with .Alcohol}}{{percent .}}{{end}}" inputmode="decimal" maxlength="7" placeholder="står på etiketten" autocomplete="off">
+</div>{{if or .Maker .Name}}<p><a class="quiet button" href="https://www.vinmonopolet.no/search?q={{.Maker}}+{{.Name}}" target="_blank" rel="noopener">Sjekk produsent og prosent hos Vinmonopolet</a></p>{{end}}
+<p><button class="big">Lagre teksten</button></p></form></details>{{end}}
+
+{{define "drink"}}{{$d := .Drink}}{{if $d.Draft}}{{template "top" .}}
+<a class="hero low" href="/photo/{{$d.PhotoID}}/image" aria-label="Vis hele bildet"><img src="/photo/{{$d.PhotoID}}/image" alt="Bildet av flasken"></a>
+{{template "drinkname" $d}}
+{{range .Known}}<form method="post" action="/annet/{{$d.ID}}/samme"><input type="hidden" name="flaske" value="{{.ID}}">
+<button class="notice row"><img src="/photo/{{.PhotoID}}/thumb?640" alt=""><span>Er det denne {{if .Boxed}}boksen{{else}}flasken{{end}}?<small>{{with drinkMaker .}}{{.}} {{end}}{{drinkTitle .}} · {{.Place}} · {{lower (levelName .Level)}}</small></span></button></form>{{end}}
+{{if and $d.Kind (or $d.Maker $d.Name)}}<h2>Hvor skal den stå?</h2>
+{{template "spots" .}}{{end}}
+{{template "drinktext" $d}}
+<div class="pair"><form method="post" action="/annet/{{$d.ID}}/vin"><button class="quiet">Det er en {{if $d.Boxed}}flaske{{else}}vin{{end}}</button></form>
+<form method="post" action="/photo/{{$d.PhotoID}}/discard"><button class="quiet">Forkast bildet</button></form></div>
+{{else}}{{template "head" .}}
+<main>
+<a class="hero" href="/photo/{{$d.PhotoID}}/image" aria-label="Vis hele bildet"><img src="/photo/{{$d.PhotoID}}/image" alt="Bildet av flasken"></a>
+{{template "drinkname" $d}}
+<form method="post" action="/annet/{{$d.ID}}/igjen"><fieldset><legend>Hvor mye er igjen?</legend><div class="levels">{{range levels}}<button name="level" value="{{.Level}}"{{if eq .Level $d.Level}} class="on" aria-pressed="true"{{end}}>{{template "flask" .}}{{.Label}}</button>{{end}}</div></fieldset></form>
+<ul class="places"><li><div class="place"><span class="tag">{{$d.Place}}</span><span>{{levelName $d.Level}} siden {{lower (date $d.Since)}}</span></div></li></ul>
+{{if $d.Boxed}}{{if and $d.Level $d.Opened.IsZero}}<form class="stack" method="post" action="/annet/{{$d.ID}}/boks"><button class="big" name="opened" value="{{isoDay now}}">Åpnet i dag</button></form>{{end}}
+<details{{if not $d.Price}} open{{end}}><summary>Pris, størrelse og dato</summary><form method="post" action="/annet/{{$d.ID}}/boks"><div class="fields">
+<label for="price">Pris</label><span class="kr"><input id="price" name="price" value="{{with $d.Price}}{{.}}{{end}}" inputmode="decimal" pattern="\s*[0-9]{1,5}([.,][0-9]{1,2})?\s*" maxlength="9" title="Kroner for hele boksen, eller tomt" autocomplete="off"><i>kr</i></span>
+<label for="size">Størrelse</label><select id="size" name="size">{{range sizes}}<option value="{{.Size}}"{{if eq .Size $d.Size}} selected{{end}}>{{.Label}}</option>{{end}}</select>
+<label for="opened">Åpnet</label><input id="opened" type="date" name="opened" value="{{if not $d.Opened.IsZero}}{{isoDay $d.Opened}}{{end}}" min="2000-01-01" max="{{isoDay now}}"><input type="hidden" name="was" value="{{if not $d.Opened.IsZero}}{{isoDay $d.Opened}}{{end}}"></div>
+<p><button class="big">Lagre</button></p></form></details>{{end}}
+<details><summary>Flytt den</summary>{{template "spots" .}}</details>
+{{with .Spirit}}<section class="guide">
+<h2>Typisk for {{.Name}}</h2>
+<p>{{.Lead}}</p>
+<dl>{{with .Taste}}<dt>Smak</dt><dd>{{.}}</dd>{{end}}{{with .Serve}}<dt>Servering</dt><dd>{{.}}</dd>{{end}}{{with .Keeps}}<dt>Åpnet</dt><dd>{{.}}</dd>{{end}}</dl>
+<p><a class="button big" href="/brennevin/{{.Slug}}">Les mer{{if .Stories}}, med historier{{end}}</a></p>
+<p><small>Gjelder typen, ikke akkurat denne flasken.</small></p>
+</section>{{end}}
+{{template "drinktext" $d}}
+<div class="pair"><a class="quiet button" href="/annet">Alle flaskene</a>
+<form method="post" action="/annet/{{$d.ID}}/fjern"><button class="quiet">Lagt inn ved en feil? Fjern</button></form></div>
+{{end}}{{template "foot" .}}{{end}}
+
+{{define "receipt"}}{{template "head" .}}
+<main>
+{{$e := .Event}}
+{{/* The photo of the registered bottle, not the one just taken: a wrong removal must be visible. */}}
+{{if $e.Bottle.PhotoID}}<a class="hero low" href="/photo/{{$e.Bottle.PhotoID}}/image" aria-label="Vis hele bildet"><img src="/photo/{{$e.Bottle.PhotoID}}/image" alt="Bildet av flasken"></a>{{end}}
+<div>
+{{if .Already}}<p class="notice">Allerede registrert</p>{{end}}
+<div class="status"><p class="done" role="status">{{what $e}}{{if $e.UndoneBy}}, men angret{{end}}</p>
+{{if and $e.CanUndo (not .Sure)}}<form method="post" action="/event/{{$e.ID}}/undo"><button class="quiet">Angre</button></form>{{end}}</div>
+{{if and $e.CanUndo .Sure}}<form class="ask" method="post" action="/event/{{$e.ID}}/undo"><strong>Legge flasken tilbake?</strong>
+<p>Den har fått poeng. De forsvinner fra Drukket.</p>
+<input type="hidden" name="sikker" value="1"><div class="line"><button>Legg tilbake</button><a class="quiet button" href="/event/{{$e.ID}}">Behold poengene</a></div></form>{{end}}
+{{template "winename" $e.Bottle.Wine}}
+{{if and .Keep $e.CanUndo}}<p class="notice keep" role="status">Denne skulle dere spare på. Var det en feil, trykk Angre.</p>{{end}}
+<b class="count">{{$e.Bottle.Where}}: nå {{.Count}} stk</b>
+{{if .Similar}}<div class="ask"><strong>Kan det være en annen vin?</strong>
+<p>Etiketten passer også til {{if eq (len .Similar) 1}}denne{{else}}disse{{end}}, som dere har. Er det riktig som det står, trenger du ikke gjøre noe.</p>
+{{range .Similar}}<form method="post" action="/bottle/{{$e.Bottle.ID}}">
+<input type="hidden" name="kvittering" value="{{$e.ID}}"><input type="hidden" name="shelf" value="{{$e.Bottle.Shelf}}">
+<input type="hidden" name="producer" value="{{.Wine.Producer}}"><input type="hidden" name="wine" value="{{.Wine.Wine}}"><input type="hidden" name="cuvee" value="{{.Wine.Cuvee}}"><input type="hidden" name="region" value="{{.Wine.Region}}"><input type="hidden" name="vintage" value="{{year .Wine.Vintage}}">
+<button class="notice row">{{template "bottleimg" .}}<span>{{name .Wine}} {{year .Wine.Vintage}}</span></button></form>{{end}}</div>{{end}}
+{{if .Years}}<form class="ask" method="post" action="/event/{{$e.ID}}/vintage"><strong>Årgang {{$e.Bottle.Wine.Vintage}} er kopiert</strong>
+<p>Den sto ikke på etiketten. Er denne flasken fra et annet år?</p>
+<div class="line">{{range .Years}}<button name="vintage" value="{{.}}">{{.}}</button>{{end}}<a class="quiet button" href="/bottle/{{$e.Bottle.ID}}">Et annet år</a></div></form>{{end}}
+{{with $e.Before}}<p>Før: {{name .Wine}} {{year .Wine.Vintage}}{{with .Wine.Region}}, {{pretty .}}{{end}}{{with .Where}}, {{inText .}}{{end}}</p>
+<div class="stack">{{if $.Revert}}<form method="post" action="/bottle/{{$e.Bottle.ID}}">{{template "was" $e.Bottle}}<input type="hidden" name="was_shelf" value="{{$e.Bottle.Shelf}}">
+<input type="hidden" name="producer" value="{{.Wine.Producer}}"><input type="hidden" name="wine" value="{{.Wine.Wine}}"><input type="hidden" name="cuvee" value="{{.Wine.Cuvee}}"><input type="hidden" name="region" value="{{.Wine.Region}}"><input type="hidden" name="vintage" value="{{year .Wine.Vintage}}">
+<button class="big" name="shelf" value="{{.Shelf}}">Sett tilbake til det som sto før</button></form>{{end}}<a class="button big" href="/wine/{{$e.Bottle.ID}}">Se vinen</a></div>{{end}}
+{{with .Original}}<p>Angret: {{lower (what .)}}. Flasken er {{if $e.Bottle.InCabinet}}hjemme igjen{{else}}ute av lista{{end}}.</p>{{end}}
+</div>
+<div class="stack" id="kjop">
+{{if .Next}}<form method="post" action="/bottle/{{.Next}}/remove"><button class="big">Ta ut én til</button></form>{{end}}
+{{with .Tasting}}<a class="notice" href="/drukket/{{.ID}}">Hvordan var den?</a>{{end}}
+{{if .Listed}}<a class="notice" href="/handleliste">Står på handlelista</a>{{else if .Last}}<form method="post" action="/handleliste"><input type="hidden" name="flaske" value="{{$e.Bottle.ID}}"><input type="hidden" name="kvittering" value="{{$e.ID}}"><button class="big">Siste flasken. Kjøp igjen</button></form>{{end}}
+{{template "tell" .}}
+{{if .Token}}<form method="post" action="/event/{{$e.ID}}/photo" enctype="multipart/form-data" data-auto="Leser etiketten">
+<label class="camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Én til, {{inText $e.Bottle.Where}}</span><input class="hidden-input" type="file" name="photo" accept="image/*" capture="environment" required></label>
+<noscript><button class="quiet">Send bilde</button></noscript>
+</form>
+<form method="post" action="/event/{{$e.ID}}/another">
+<input type="hidden" name="token" value="{{.Token}}">
+<button class="quiet">Én lik til, uten bilde</button>
+</form>{{template "backlink" .}}{{end}}
+{{if and .Token (not .Price)}}<form class="ask cost" method="post" action="/priser"><label for="p{{$e.Bottle.ID}}">Hva kostet den?</label><p>Valgfritt. Omtrent er godt nok.</p><input type="hidden" name="kvittering" value="{{$e.ID}}">{{template "cost" (priceField $e.Bottle.ID 0)}}</form>{{end}}
+</div>
+{{template "foot" .}}{{end}}
+
+{{define "grapechips"}}{{range .Grapes}}<a href="/drue/{{.Grape.Slug}}"><i class="glass {{.Grape.Slug}}"></i>{{.Grape.Name}}</a>{{end}}{{end}}
+
+{{define "chips"}}{{if or .Grapes .Area}}<nav class="chips" aria-label="Druer og område">{{template "grapechips" .}}{{with .Area}}<a href="/omrade/{{.Slug}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{.Name}}</a>{{end}}</nav>
+<a class="button big" href="/bord?vin={{.Bottle.ID}}">Fortell om vinen</a>{{end}}{{end}}
+
+{{define "tell"}}{{if and .Tasting (or .Grapes .Area)}}<a class="button big" href="/bord?drukket={{.Tasting.ID}}">Fortell om vinen</a>{{end}}{{end}}
+
+{{define "lexicon"}}<nav class="seg four" aria-label="Leksikon"><a href="/druer"{{if eq . "Druene"}} aria-current="page"{{end}}>Druer</a><a href="/omrader"{{if eq . "Områdene"}} aria-current="page"{{end}}>Områder</a><a href="/ord"{{if eq . "Ordene på etiketten"}} aria-current="page"{{end}}>Ord</a><a href="/brennevin"{{if eq . "Brennevinet"}} aria-current="page"{{end}}>Brennevin</a></nav>{{end}}
+
+{{define "lands"}}<ul class="lands">{{range .}}<li><a href="/omrade/{{.Area.Slug}}"><img src="{{static (print "areas/" .Area.Slug ".jpg")}}" alt="" loading="lazy"><strong>{{.Area.Name}}</strong><small>{{if .Count}}{{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}} hjemme{{else}}{{.Area.Lead}}{{end}}</small></a></li>{{end}}</ul>{{end}}
+
+{{define "areas"}}{{template "head" .}}
+<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<main>
+{{template "lexicon" .Title}}
+{{template "lands" .Areas}}
+{{with .Others}}<h2>Flere områder</h2>{{template "lands" .}}{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "termlist"}}<div class="guide"><dl class="terms">{{range .}}<dt>{{.Name}}</dt><dd>{{.Text}}</dd>{{end}}</dl></div>{{end}}
+
+{{define "area"}}{{template "head" .}}
+<main>
+{{with .Area}}<figure class="painting"><img src="{{static (print "areas/" .Slug ".jpg")}}" alt="{{.Alt}}"><figcaption>{{.Alt}}. {{.Credit}}</figcaption></figure>
+<h1 class="grape">{{.Name}}</h1>
+<p class="say">{{.Home}}</p>
+<p class="lead">{{.Lead}}</p>
+<p>{{.Land}}</p>{{end}}
+<nav class="chips" aria-label="Druer">{{template "grapechips" .}}</nav>
+<h2>På etiketten</h2>
+{{template "termlist" .Area.Terms}}
+<p><a class="quiet button" href="/ord">Flere ord på etiketten</a></p>
+{{range .Area.Stories}}<section class="tell"><h2>{{.Title}}</h2><p>{{.Text}}</p><small>Kilde: {{.Source}}</small></section>{{end}}
+<a class="button big" href="/bord?omrade={{.Area.Slug}}">Vis historiene som kort</a>
+{{with .Cards}}<h2>Flaskene dine</h2>{{template "grapewines" .}}{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "terms"}}{{template "head" .}}
+<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<main>
+{{template "lexicon" .Title}}
+{{range .Terms}}<h2>{{.Name}}</h2>{{with .Lead}}<p>{{.}}</p>{{end}}{{template "termlist" .Terms}}{{end}}
+{{range .Areas}}<h2><a href="/omrade/{{.Area.Slug}}">{{.Area.Name}}</a></h2>{{template "termlist" .Area.Terms}}{{end}}
+{{with .Others}}<h2>Flere områder</h2>{{range .}}<details><summary>{{.Area.Name}}</summary>{{template "termlist" .Area.Terms}}</details>{{end}}{{end}}
+<p><small>Kilder: EU-forordning 2019/33, den italienske vinloven, den spanske loven om opprinnelsesnavn og franske INAO.</small></p>
+{{template "foot" .}}{{end}}
+
+{{define "spirits"}}{{template "head" .}}
+<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<main>
+{{template "lexicon" .Title}}
+{{range .Spirits}}<h2>{{.Name}}</h2>
+<ul class="list types-list">{{range .Types}}<li><a class="row" href="/brennevin/{{.Spirit.Slug}}"><span><strong>{{capital .Spirit.Name}}</strong><small>{{.Spirit.Lead}}</small></span>{{with len .Drinks}}<span class="tag">{{.}} fl.</span>{{end}}</a></li>{{end}}</ul>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "spirit"}}{{template "head" .}}
+<header><h1>{{.Title}}</h1><a class="quiet button" href="/brennevin">Leksikon</a></header>
+<main>
+{{with .Spirit}}<p class="lead">{{.Lead}}</p>
+{{with .Made}}<h2>Slik lages det</h2><p>{{.}}</p>{{end}}
+<section class="guide"><dl>{{with .Rules}}<dt>Kravene</dt><dd>{{.}}</dd>{{end}}{{with .Taste}}<dt>Smak</dt><dd>{{.}}</dd>{{end}}{{with .Serve}}<dt>Servering</dt><dd>{{.}}</dd>{{end}}{{with .Keeps}}<dt>Åpnet</dt><dd>{{.}}</dd>{{end}}</dl></section>
+{{with .Terms}}<h2>På etiketten</h2>{{template "termlist" .}}{{end}}
+{{range .Stories}}<section class="tell"><h2>{{.Title}}</h2><p>{{.Text}}</p><small>Kilde: {{.Source}}</small></section>{{end}}{{end}}
+{{with .Drinks}}<h2>Flaskene dine</h2><section class="group"><ul class="wines">{{range .}}{{template "drinkrow" .}}{{end}}</ul></section>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "kr"}}<span class="kr"><input id="p{{.ID}}" name="p{{.ID}}" value="{{with .Price}}{{.}}{{end}}" inputmode="decimal" pattern="\s*[0-9]{1,5}([.,][0-9]{1,2})?\s*" maxlength="9" title="Kroner, eller tomt" aria-label="Pris i kroner" autocomplete="off"><i>kr</i></span><input type="hidden" name="w{{.ID}}" value="{{with .Price}}{{.}}{{end}}">{{end}}
+
+{{define "cost"}}<div class="line">{{template "kr" .}}<button>Lagre</button></div>{{end}}
+
+{{define "prices"}}{{template "head" .}}
+<header><h1>Priser</h1><p>{{len .Cards}} {{if eq (len .Cards) 1}}vin{{else}}viner{{end}}</p></header>
+<main>
+{{if .Cards}}<p>Én pris per vin. Omtrent er godt nok, og et tomt felt er helt greit.</p>
+<form method="post" action="/priser" data-each><ul class="costs">{{range .Cards}}<li>{{template "bottleimg" .Bottle}}<div><small>{{maker .Bottle.Wine}}</small><label for="p{{.Bottle.ID}}">{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</label>
+<a href="https://www.vinmonopolet.no/search?q={{.Bottle.Wine.Producer}}+{{.Bottle.Wine.Wine}}+{{.Bottle.Wine.Cuvee}}" target="_blank" rel="noopener" aria-label="Søk hos Vinmonopolet">Vinmonopolet</a> <span class="saved" role="status"></span></div>{{template "kr" (priceField .Bottle.ID .Price)}}</li>{{end}}</ul>
+<button class="big primary">Lagre prisene</button></form>
+{{else}}<p class="notice">Ingen flasker ennå.</p>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "scales"}}<div class="scales">
+{{with .Body}}<div><span>Fylde</span><span class="level l{{.}}" role="img" aria-label="{{.}} av 5"></span></div>{{end}}
+{{with .Acid}}<div><span>Friskhet</span><span class="level l{{.}}" role="img" aria-label="{{.}} av 5"></span></div>{{end}}
+{{with .Tannin}}<div><span>Garvestoffer</span><span class="level l{{.}}" role="img" aria-label="{{.}} av 5"></span></div>{{end}}
+</div>{{end}}
+
+{{define "grapepic"}}{{if .Plate}}<img src="{{static (print "plates/" .Slug ".jpg")}}" alt="Maleri av {{.Name}}" loading="lazy">{{else}}<i class="glass {{.Slug}}"></i>{{end}}{{end}}
+
+{{define "plates"}}<ul class="plates">{{range .}}<li><a href="/drue/{{.Grape.Slug}}"><span class="plate{{if not .Grape.Plate}} dark{{end}}">{{template "grapepic" .Grape}}</span><strong>{{.Grape.Name}}</strong>
+<small>{{if .Count}}{{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}}{{else if .Maybe}}Kan være i {{.Maybe}}{{else}}{{.Grape.Notes}}{{end}}</small></a></li>{{end}}</ul>{{end}}
+
+{{define "grapes"}}{{template "head" .}}
+<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<main>
+{{template "lexicon" .Title}}
+<nav class="sort" aria-label="Visning"><a href="/druer"{{if not .Glass}} aria-current="true"{{end}}>Malerier</a><a href="/druer?vis=glass"{{if .Glass}} aria-current="true"{{end}}>I glasset</a></nav>
+{{if .Glass}}<p><small>Fra lysest til mørkest. Fargene er omtrentlige.</small></p>
+<ul class="spectrum">{{range .Grapes}}<li><a href="/drue/{{.Grape.Slug}}"><i class="glass {{.Grape.Slug}}"></i><span><strong>{{.Grape.Name}}</strong><small>{{.Grape.Notes}}</small></span>{{if .Count}}<span class="tag">{{.Count}} fl.</span>{{end}}</a></li>{{end}}</ul>
+{{else}}{{with .Grapes}}{{template "plates" .}}{{end}}
+{{with .More}}<h2>Flere druer</h2>{{template "plates" .}}{{end}}{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "grapewines"}}<ul class="list">{{range .}}<li><a class="row" href="/wine/{{.Bottle.ID}}">{{template "bottleimg" .Bottle}}
+<span>{{title .Bottle.Wine}} <b>{{year .Bottle.Wine.Vintage}}</b><small>{{with maker .Bottle.Wine}}{{.}} · {{end}}{{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}}</small></span><span class="tag">{{shelfTag .Shelves}}</span></a></li>{{end}}</ul>{{end}}
+
+{{define "grape"}}{{template "head" .}}
+<main>
+{{with .Grape}}
+{{if .Plate}}<figure class="painting"><img src="{{static (print "plates/" .Slug ".jpg")}}" alt="Maleri av {{.Name}}"><figcaption>{{.Plate}}</figcaption></figure>{{else}}<div class="poured"><i class="glass {{.Slug}}"></i></div>{{end}}
+<h1 class="grape">{{.Name}}</h1>
+<p class="say">Si <b>{{.Say}}</b> · {{.Home}}</p>
+<p class="lead">{{.Lead}}</p>
+<ul class="steps">
+<li><b>Se</b><p>{{.See}}</p>{{if .Plate}}<i class="glass {{.Slug}}"></i>{{end}}</li>
+<li><b>Lukt</b><p>{{.Smell}}</p></li>
+<li><b>Smak</b><p>{{.Taste}}</p></li>
+</ul>
+{{template "scales" .}}
+{{range .Stories}}<section class="tell"><h2>{{.Title}}</h2><p>{{.Text}}</p><small>Kilde: {{.Source}}</small></section>{{end}}
+<a class="button big" href="/bord?drue={{.Slug}}">Vis historiene som kort</a>
+<div class="guide"><dl>
+{{with .Serve}}<dt>Servering</dt><dd>{{.}}</dd>{{end}}
+{{with .Food}}<dt>Passer til</dt><dd>{{.}}</dd>{{end}}
+</dl></div>
+{{end}}
+{{if .Cards}}<h2>Flaskene dine</h2>{{template "grapewines" .Cards}}{{end}}
+{{if .Maybe}}<h2>Kan også være i</h2>{{template "grapewines" .Maybe}}{{end}}
+<p><a class="button big" href="/druer">Alle druene</a></p>
+{{template "foot" .}}{{end}}
+
+{{define "stories"}}{{template "head" .}}
+<main class="deck" tabindex="0" role="region" aria-roledescription="karusell" aria-label="Historier om vinen">
+{{$back := .Back}}{{$all := .Stories}}{{range $i, $s := .Stories}}<section id="k{{inc $i}}" role="group" aria-roledescription="kort" aria-label="{{inc $i}} av {{len $all}}">
+<div class="deckbar"><span>{{inc $i}} av {{len $all}}</span><a class="button" href="{{$back}}">Lukk</a></div>
+<div class="pictures">{{with .Area}}<figure><img src="{{static (print "areas/" .Slug ".jpg")}}" alt="{{.Alt}}"><span class="tag">{{.Name}}</span></figure>{{end}}{{range .Pictures}}<figure{{if not .Plate}} class="dark"{{end}}>{{template "grapepic" .}}<span class="tag">{{.Name}}</span></figure>{{end}}</div>
+<h1>{{.Title}}</h1>
+<p>{{.Text}}</p>
+<small>Kilde: {{.Source}}{{with .Area}}<br>{{.Credit}}{{end}}</small>
+{{if lt (inc $i) (len $all)}}<a class="button big" href="#k{{inc (inc $i)}}">Neste</a>{{else}}<a class="button big" href="{{$back}}">Ferdig</a>{{end}}
+</section>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "history"}}{{template "top" .}}
+{{if .Events}}<ul class="list">{{range .Events}}{{template "eventrow" .}}{{end}}</ul>{{else}}<p class="notice">Ingenting registrert ennå.</p>{{end}}
+{{if .Cut}}<p><a class="quiet button" href="/history?alle=1">Vis alle</a></p>{{end}}
+{{if .Discarded}}<h2>Forkastede bilder</h2>
+<ul class="list">{{range .Discarded}}<li>
+<a class="row" href="/photo/{{.ID}}"><img src="/photo/{{.ID}}/thumb?640" alt="Forkastet bilde"><span>{{if eq .Direction "in"}}Inn{{else}}Ut{{end}}<small>{{when .CreatedAt}}</small></span></a>
+<form method="post" action="/photo/{{.ID}}/restore"><button class="quiet">Hent tilbake</button></form>
+</li>{{end}}</ul>{{end}}
+{{template "gallery"}}
+{{template "foot" .}}{{end}}
+
+{{define "backcam"}}{{if .AddBack}}<form method="post" action="{{.AddBack}}" enctype="multipart/form-data" data-auto="Leser baksiden">
+<label class="camera small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>{{if .Label}}Nytt bilde av baksiden{{else}}Bilde av baksiden{{end}}</span><input class="hidden-input" type="file" name="photo" accept="image/*" capture="environment" required></label>
+<noscript><button class="quiet">Send bilde</button></noscript>
+</form>{{end}}{{end}}
+
+{{define "backfacts"}}{{if .Label.Vintage}}Årgang {{.Label.Vintage}}{{else}}Ingen årgang{{end}}{{if .Label.Grapes}} · {{join .Label.Grapes}}{{end}}{{if .Label.Alcohol}} · {{percent .Label.Alcohol}}{{end}}{{end}}
+
+{{/* The photo that is there, or the camera. */}}
+{{define "backlink"}}{{if .Label}}<a class="notice row" href="/back/{{.Label.ID}}"><img src="/back/{{.Label.ID}}/thumb" alt=""><span>Baksiden<small>{{if .Label.Read}}{{template "backfacts" .Label}}{{else if .Label.Failed}}Ikke lest{{else}}Venter på å bli lest{{end}}</small></span></a>
+{{else}}{{template "backcam" .}}{{end}}{{end}}
+
+{{define "back"}}{{template "top" .}}
+<a class="hero low" href="/back/{{.Label.ID}}/image" aria-label="Vis hele bildet"><img src="/back/{{.Label.ID}}/image" alt="Bildet av baksiden"></a>
+{{template "winename" .Bottle.Wine}}
+{{$new := .Label.Label.Vintage}}{{$old := .Bottle.Wine.Vintage}}
+{{if .Label.Read}}<p class="notice" role="status">{{template "backfacts" .Label}}</p>
+{{if and $new (ne $new $old) .Bottle.InCabinet}}<form class="stack" method="post" action="/back/{{.Label.ID}}/vintage{{.Query}}">
+<button class="big primary">{{if $old}}Endre fra {{$old}} til {{$new}}{{else}}Lagre årgang {{$new}}{{end}}</button>
+<a class="button big" href="{{.Back}}">{{if $old}}Behold {{$old}}{{else}}Ikke lagre{{end}}</a>
+</form>
+{{else}}{{if $new}}<p>Årgangen stemmer med den som er lagret.</p>{{end}}
+<div class="stack"><a class="button big primary" href="{{.Back}}">Ferdig</a>{{template "backcam" .}}</div>{{end}}
+{{else if .Label.Failed}}<p class="notice" role="status">Fikk ikke lest baksiden. Bildet er lagret.</p>
+<div class="stack">{{template "backcam" .}}<a class="button big" href="{{.Back}}">Ferdig</a></div>
+{{else}}<p class="notice" role="status">{{if .ModelOK}}Leser baksiden{{else}}Baksiden kan ikke leses akkurat nå. Bildet er lagret og leses senere.{{end}}</p>
+<div class="stack"><a class="button big" href="{{.Back}}">Ferdig</a></div>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "admin"}}{{template "top" .}}
+{{if .Runs}}<p><a class="button big" href="/hjem">Alle hjem</a></p>{{end}}
+{{with .Invited}}<section class="ask invite"><strong>Send dette til {{.Name}}</strong>
+<p id="invitation">Hei! Du har fått tilgang til {{$.Name}} i Vinskap, der vi holder oversikt over flaskene. Åpne https://{{$.Host}} på telefonen og logg inn med {{.Email}}. Du får en kode på e-post.</p>
+<div class="line"><button type="button" class="primary" data-share="invitation">Del eller kopier</button></div>
+<p><small>Vinskap sender ikke noe selv. {{if $.Runs}}Slipp inn {{.Email}} hos Cloudflare først.{{else}}Be den som driver Vinskap om å slippe inn {{.Email}} først.{{end}} Ellers kommer det ingen kode.</small></p></section>{{end}}
+<h2>Hvem har tilgang</h2>
+{{if .People}}<ul class="list">{{range .People}}<li><span class="row"><span>{{.Name}}<small>{{.Email}}{{if .Admin}} · eier{{end}}</small></span></span>
+{{if not .Admin}}<details class="sure"><summary class="button" aria-label="Fjern tilgangen til {{.Name}}">Fjern</summary><form method="post" action="/admin/person/{{.ID}}/remove"><p>{{.Name}} kommer ikke inn lenger, og poengene fra {{.Name}} vises ikke under Drukket. De er tilbake hvis adressen legges til igjen.</p><button>Fjern tilgangen</button></form></details>{{end}}</li>{{end}}</ul>
+{{else}}<p class="notice">Ingen er lagt til. Bare du, gjennom Tailscale, kommer inn.</p>{{end}}
+<form method="post" action="/admin/person">
+<div class="fields">
+<label for="name">Navn</label><input id="name" name="name" maxlength="40" autocomplete="off" required>
+<label for="email">E-post</label><input id="email" name="email" type="email" maxlength="254" autocomplete="off" required>
+</div>
+<p><button class="big">Gi tilgang</button></p>
+</form>
+<p><small>E-posten må være den som brukes til å logge inn, og den må også slippes inn {{if .Runs}}hos Cloudflare{{else}}av den som driver Vinskap, så si fra{{end}}. En adresse som finnes fra før, får det nye navnet.</small></p>
+<h2>Hjemmet</h2>
+<form method="post" action="/admin/navn"><label for="home">Navnet øverst på forsiden</label><div class="line"><input id="home" name="home" value="{{.Name}}" maxlength="24" autocomplete="off" required><button>Lagre</button></div></form>
+<p><a class="button big" href="/steder">Steder og hyller</a></p>
+<h2>Status</h2>
+<div class="guide"><dl>
+{{if .Runs}}<dt>Fra internett</dt><dd>{{if .Public}}Åpent for de som har tilgang{{else}}Stengt{{end}}</dd>{{end}}
+<dt>Lesing av etiketter</dt><dd>{{if .ModelOK}}Virker{{else}}Svarer ikke{{end}}</dd>
+{{if .CallLimit}}<dt>Spørsmål i dag</dt><dd>{{.Calls}} av {{.CallLimit}}{{if ge .Calls .CallLimit}}. Nye bilder venter til i morgen{{end}}</dd>{{end}}
+<dt>Kopi</dt><dd>{{if .Backup.IsZero}}Ingen funnet{{else}}{{day .Backup}}{{if .Late}}. Den er for gammel{{end}}{{end}}</dd>
+</dl></div>
+{{if .Events}}<h2>Sist gjort</h2>
+<ul class="list">{{range .Events}}{{template "eventrow" .}}{{end}}</ul>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "install"}}<aside class="install" id="install" hidden><img src="/static/icon-192.png" alt=""><div>
+<strong>Ha Vinskap på telefonen</strong>
+<p class="android" hidden>Da åpner du det som en vanlig app.</p>
+<ol class="iphone" hidden><li>Trykk på <b>Del</b> i nettleseren</li><li>Velg <b>Legg til på Hjem-skjerm</b></li><li>Åpne Vinskap derfra</li></ol>
+<div class="line"><button type="button" class="primary android" hidden>Installer</button><button type="button" class="quiet later">Ikke nå</button></div>
+</div></aside>{{end}}
+
+{{define "welcome"}}{{template "head" .}}
+<header><h1>Velkommen</h1></header>
+<main>
+<form class="placeform" method="post" action="/velkommen">
+<p class="lead">Hvor har du flaskene? Velg det som ligner mest. Alt kan endres senere, og du kan legge til flere steder.</p>
+<div class="kinds">{{range $i, $b := beginnings}}<label><input class="hidden-input" type="radio" name="slag" value="{{.Key}}"{{if not $i}} checked{{end}}><svg class="cabinet" viewBox="0 0 44 64" aria-hidden="true"><rect x="4" y="4" width="36" height="56" rx="3"/>{{if eq .Key "skap"}}<path d="M4 13h36M4 22h36M4 32h36M4 41h36M4 50h36"/>{{else if eq .Key "kjol"}}<path d="M4 22h36M4 41h36"/>{{else}}<path d="M4 40h36M14 40V24h4v-6h4v6h4v16"/>{{end}}</svg><span>{{.Label}}<small>{{.Text}}</small></span></label>{{end}}</div>
+<div class="shelving">
+<h2><label for="hyller">Hvor mange hyller?</label></h2>
+{{template "step" 6}}
+</div>
+<p><button class="big primary">Ferdig</button></p>
+<p><small>{{if .CallLimit}}Bildene av etikettene leses av en tjeneste i Frankrike (OVH). {{end}}Den som driver serveren, kan se filene der, men ikke åpne hjemmet ditt i appen.</small></p>
+</form>
+{{template "foot" .}}{{end}}
+
+{{define "homes"}}{{template "head" .}}
+<header><h1>Alle hjem</h1><a class="quiet button" href="/admin">Administrasjon</a></header>
+<main>
+{{with .Invited}}<section class="ask invite"><strong>Send dette til {{.Name}}</strong>
+<p id="invitation">Hei! Du har fått ditt eget sted i Vinskap, der du holder oversikt over flaskene ved å ta bilde av etiketten. Åpne https://{{$.Host}} på telefonen og logg inn med {{.Email}}. Du får en kode på e-post.</p>
+<div class="line"><button type="button" class="primary" data-share="invitation">Del eller kopier</button></div>
+<p><small>Slipp inn {{.Email}} hos Cloudflare først. Ellers kommer det ingen kode.</small></p></section>{{end}}
+<p class="lead">Her står det at de finnes og er i bruk, ikke hva som er i dem.</p>
+<ul class="list homes">{{range .Homes}}<li><span class="row"><span><strong>{{.Name}}</strong>
+<small>{{if .Paused}}Stengt · {{end}}{{if .Used.IsZero}}Ikke tatt i bruk{{else}}Brukt {{lower (date .Used)}}{{end}} · {{megabytes .Size}} MB{{if $.CallLimit}} · {{.Calls}} av {{$.CallLimit}} spørsmål i dag{{end}} · {{if .Backup.IsZero}}ingen kopi ennå{{else}}kopi {{day .Backup}}{{end}}</small>
+{{range .People}}<small>{{.Name}}, {{.Email}}</small>{{end}}</span></span>
+{{if gt .ID 1}}<form method="post" action="/hjem/{{.ID}}"><button name="steng" value="{{if .Paused}}0{{else}}1{{end}}" aria-label="{{if .Paused}}Åpne{{else}}Steng{{end}} {{.Name}}">{{if .Paused}}Åpne{{else}}Steng{{end}}</button></form>{{end}}</li>{{end}}</ul>
+<h2>Nytt hjem</h2>
+<form method="post" action="/hjem"><div class="fields">
+<label for="name">Navn</label><input id="name" name="name" maxlength="40" autocomplete="off" required>
+<label for="email">E-post</label><input id="email" name="email" type="email" maxlength="254" autocomplete="off" required>
+<label for="home">Hjemmet</label><input id="home" name="home" maxlength="24" placeholder="Hjemme" autocomplete="off">
+</div><p><button class="big">Lag invitasjon</button></p></form>
+<p><small>Den som får invitasjonen, eier hjemmet og kan slippe inn flere i det. Du kommer ikke inn i det selv.</small></p>
+{{template "foot" .}}{{end}}
+
+{{define "step"}}<div class="step"><button type="button" data-step="-1" aria-label="Én hylle mindre">−</button><input id="hyller" name="hyller" type="number" min="0" max="40" value="{{.}}" inputmode="numeric"><button type="button" data-step="1" aria-label="Én hylle til">+</button></div>{{end}}
+
+{{define "cabinet"}}<svg class="cabinet" viewBox="0 0 44 64" aria-hidden="true"><rect x="4" y="4" width="36" height="56" rx="3"/>{{range boards .}}<path d="M4 {{.}}h36"/>{{else}}<path d="M4 40h36M14 40V24h4v-6h4v6h4v16"/>{{end}}</svg>{{end}}
+
+{{define "placelist"}}{{template "head" .}}
+<header><h1>Steder</h1><a class="quiet button" href="/">Flasker</a></header>
+<main>
+<ul class="list placelist">{{range .All}}<li><a class="row" href="/sted/{{.ID}}">{{template "cabinet" .}}<span><strong>{{.Name}}</strong><small>{{holds .}} · {{shelving .}} · {{$n := .Bottles}}{{if $n}}{{$n}} {{if eq $n 1}}flaske{{else}}flasker{{end}}{{else}}tom{{end}}</small></span></a></li>{{end}}</ul>
+<p><a class="button big" href="/sted/ny">Nytt sted</a></p>
+<p><small>Når dere setter inn en vin, åpnes stedet dere brukte sist.</small></p>
+{{template "foot" .}}{{end}}
+
+{{define "place"}}{{template "head" .}}{{$p := .Here}}{{$n := $p.Numbered}}
+<header><h1>{{.Title}}</h1><a class="quiet button" href="/steder">Steder</a></header>
+<main>
+<form class="placeform" method="post" action="/sted{{if $p.ID}}/{{$p.ID}}{{end}}">
+<h2><label for="navn">Navn</label></h2>
+<input id="navn" name="navn" value="{{$p.Name}}" maxlength="40" placeholder="Kjøleskapet, kjelleren, hytta" autocomplete="off" required>
+<fieldset><legend>Hva står der?</legend><div class="seg three">
+<label><input class="hidden-input" type="radio" name="innhold" value="vin"{{if and $p.Wine (not $p.Other)}} checked{{end}}>Vin</label>
+<label><input class="hidden-input" type="radio" name="innhold" value="annet"{{if and $p.Other (not $p.Wine)}} checked{{end}}>Annet</label>
+<label><input class="hidden-input" type="radio" name="innhold" value="begge"{{if and $p.Wine $p.Other}} checked{{end}}>Begge</label>
+</div></fieldset>
+<div class="shelving">
+<h2><label for="hyller">Hyller</label></h2>
+{{template "step" $n}}
+<p><small>0 er et sted uten hyller. Hyller legges til og tas bort nederst, og en hylle med flasker kan ikke tas bort.</small></p>
+{{if $n}}<details><summary>Navn på hyllene</summary><div class="fields">{{range $p.Shelves}}{{if .N}}<label for="hylle{{.ID}}">{{.N}}{{if eq .N 1}}, øverst{{end}}</label><input id="hylle{{.ID}}" name="hylle{{.ID}}" value="{{.Own}}" maxlength="14" placeholder="Hylle {{.N}}" autocomplete="off">{{end}}{{end}}</div></details>{{end}}
+</div>
+<p><button class="big primary">Lagre</button></p>
+</form>
+{{if and $p.ID (not $p.Bottles) (not $p.Only)}}<form method="post" action="/sted/{{$p.ID}}/fjern"><button class="quiet">Fjern stedet</button></form>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "error"}}{{template "top" .}}
+<p class="notice" role="alert">{{.Message}}</p>
+<div class="stack">{{if ne .Status 404}}<button type="button" class="big primary" id="refused" hidden>Gå tilbake og rett</button>{{end}}
+<a class="button big" href="/">Til flaskene</a></div>
+{{template "foot" .}}{{end}}

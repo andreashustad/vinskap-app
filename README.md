@@ -1,0 +1,93 @@
+# Vinskap
+
+A wine cabinet inventory that takes almost no effort. Photograph the label to put a bottle in. Photograph it again to take it out. A vision model reads the label, and the app finds the right bottle.
+
+It is made for a phone, and the pages are in Norwegian. The code and the documents are in English.
+
+| Put a bottle in | What is in the cabinet | Wine for tonight | The lexicon |
+|---|---|---|---|
+| ![A label that has been read, and buttons for the shelves](docs/pictures/in.png) | ![The list of wines, with type, vintage and shelf](docs/pictures/home.png) | ![Three wines that suit a dish](docs/pictures/food.png) | ![The page about the grape Syrah, with a painting](docs/pictures/grape.png) |
+
+The wines, labels and people in the pictures are invented.
+
+## Why
+
+A list of wines is only right as long as somebody keeps it up to date, and typing in every bottle is work. So every choice here is judged by the number of taps it costs:
+
+| Task | Taps |
+|---|---|
+| Bottle in | 4: Inn, shutter, OK in the camera, shelf |
+| Bottle out | 3: Ut, shutter, OK in the camera. One more when the app is not sure |
+| Wine for tonight | Write the dish, then 1 tap |
+| Undo | 1 |
+
+## What it does
+
+- **Reads the label:** producer, wine, vintage and region. When the model is off, the photo is kept and read later.
+- **Takes out the right bottle:** by itself only when the match is certain. Otherwise it shows a short list, because a wrong removal is worse than an extra tap.
+- **Suggests wine to a dish,** only from the bottles you have. What you wrote about a wine earlier counts.
+- **Remembers what you drank,** with a score and a few words from each person, and keeps a shopping list.
+- **Says when to drink it,** and what is typical for that type of wine.
+- **Has a lexicon:** 36 grapes, 24 wine areas and 40 types of spirits, with short stories to tell guests.
+- **Keeps track of the rest:** spirits and boxes of wine, where they stand and how much is left.
+- **Serves several homes,** each with its own database file and its own people. No home can see what is in another.
+
+## Try it
+
+You need git and Go 1.27.5 or newer. There is no database server to set up, and no Node.
+
+    git clone https://github.com/andreashustad/vinskap-app
+    cd vinskap-app
+    go run . -db /tmp/vinskap-test.db
+
+Open `http://127.0.0.1:8095`. The first start takes a while, because Go downloads and builds what it needs.
+
+Without a model, labels are not read. You can still try the rest: choose a photo with "Inn fra bilder", then "Skriv inn selv", and type the name.
+
+The first home starts with one cabinet: 11 shelves and "Bunn" for standing bottles. Change that at `http://127.0.0.1:8095/steder`.
+
+One home is enough to try it. More homes need the login from [docs/PUBLIC.md](docs/PUBLIC.md), because the login decides which home you see.
+
+To have labels read, start a model on your own machine or use a hosted one. [docs/RUN.md](docs/RUN.md) shows both.
+
+## Where the photos go
+
+Everything is in SQLite files on your machine, photos too. With a model on your own machine, no photo leaves it. With a hosted model, the photos of the labels go to that service, without the place and time that the phone writes in the file. The name of a new wine is sent once more, to ask what type it is. For wine to a dish, the service gets the dish and the names, vintages and types of the wines. Names of people, shelves and history are not sent.
+
+## How it is built
+
+One Go program that makes the pages on the server, with one small JavaScript file. It has three direct dependencies: a SQLite driver, a library that checks logins, and one that scales pictures.
+
+| Package | What it does |
+|---|---|
+| `label` | turns a photo into text through the model |
+| `match` | compares what was read with the bottles. Pure functions |
+| `guide` | what is typical for a type of wine or spirits, and the lexicon |
+| `store` | SQLite, the queue of photos, the history |
+| `web` | pages, forms and uploads |
+| `access` | checks the signed login of Cloudflare Access |
+| `main.go`, `worker.go` | startup, and the worker that reads photos in the background |
+
+Run the tests like this. They never call a real model. The race detector needs a C compiler.
+
+    go vet ./...
+    go test -race ./...
+
+## Read more
+
+- [docs/SPEC.md](docs/SPEC.md): how the app behaves, screen by screen, with the matching rules, the failure cases and the security. Start here to understand the choices.
+- [docs/RUN.md](docs/RUN.md): the settings, a model, starting with the PC, the phone, and backup.
+- [docs/PUBLIC.md](docs/PUBLIC.md): opening it to the internet, with a login.
+- [Areas](docs/area-facts.txt), [types of wine](docs/type-facts.txt) and [spirits](docs/spirit-facts.txt): the working notes behind the lexicon, with sources and what a second check found.
+
+## About this repository
+
+This is a personal project, shared as it is. It is a snapshot from December 2026 of an app in daily use. The notes about how that one is run are left out. The code and the texts are written with Claude Code.
+
+## Licence
+
+Copyright (C) 2026 Andreas Hustad.
+
+The code and the texts are under the [GNU Affero General Public License, version 3](LICENSE). You may use, change and share them. If you share a changed version, or let others use one over a network, you must offer them its source under the same licence.
+
+The pictures and the fonts have their own licences. [PICTURES.md](PICTURES.md) lists every picture with its maker, source and licence. The fonts, Instrument Sans and Newsreader, are under the SIL Open Font License, and its text is in `web/static/fonts`.

@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily copy of the Vinskap database
+
+[Timer]
+OnCalendar=*-*-* 16:45
+Persistent=true
+
+[Install]
+WantedBy=timers.target

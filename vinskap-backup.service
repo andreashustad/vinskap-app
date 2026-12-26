@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily copy of the Vinskap database
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+# The minus lets the other copy be made when one disk is missing. The error is in the journal.
+ExecStart=-%h/.local/bin/vinskap -backup %h/.local/share/vinskap/daily -keep 3
+ExecStart=%h/.local/bin/vinskap -backup /mnt/backup/vinskap

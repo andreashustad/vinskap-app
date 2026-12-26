@@ -1,0 +1,1120 @@
+Facts about types of spirits, gathered on 2026-12-25 by one group of agents and checked against the sources by another. The entries in guide/whisky.go, guide/clear.go and guide/sweet.go are written from them.
+Where a check says WRONG, OUTDATED or UNSUPPORTED, the check counts and not the line that it is about.
+
+
+======== whisky: AS GATHERED ========
+
+All 12 entries are below. Every source was read as raw page or PDF text with curl (`sitemap.xml` only for islaymuseum.org); no fact rests on a WebFetch or search summary. The weak sources are: Wikipedia for several words, tastes and brands; an unofficial copy (legalfix) of the Tennessee law; and producer or magazine pages for some taste words.
+
+SOURCE KEY (codes used after "|")
+SWR = https://www.legislation.gov.uk/uksi/2009/2890/data.htm
+EU = http://publications.europa.eu/resource/celex/32019R0787
+CFR = https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-27?part=5
+IE = https://assets.publishing.service.gov.uk/media/5fd34980d3bf7f305ffa7ed2/irish-whiskey-spec.pdf
+JP = https://www.yoshu.or.jp/en/files/libs/1491/202303291555304944.pdf
+TN = https://www.legalfix.com/statutes/state-codes/tennessee/title-57/chapter-2/section-57-2-106
+SWA-S = https://www.scotch-whisky.org.uk/discover-scotch/story-of-scotch/
+SWA-C = https://www.scotch-whisky.org.uk/discover-scotch/enjoying-scotch/scotch-whisky-categories/
+SWA-R = https://www.scotch-whisky.org.uk/discover-scotch/enjoying-scotch/scotch-whisky-regions/
+SWA-F = https://www.scotch-whisky.org.uk/discover-scotch/faqs/
+SWE-B = https://www.scotchwhiskyexperience.co.uk/about/about-whisky/blending/
+DG-R = https://www.diffordsguide.com/g/1168/single-malt-scotch-whisky/regions
+DG-W = https://www.diffordsguide.com/beer-wine-spirits/category/550/whiskey
+NTS-T = https://nts.org.uk/stories/tasting-the-water-of-life
+NTS-G = https://www.nts.org.uk/stories/a-guide-to-scottish-whisky
+NRS = https://blog.nrscotland.gov.uk/2018/07/03/dugald-cameron-exciseman/
+IM-P = https://www.islaymuseum.org/port-charlotte-and-lochindaal-distillery/
+IM-B = https://www.islaymuseum.org/history/
+GLA = https://www.gla.ac.uk/explore/avenue/ourpast/japanesewhiskeysroots/
+WP-W = https://en.wikipedia.org/wiki/Whisky
+WP-BO = https://en.wikipedia.org/wiki/Bourbon_whiskey
+WP-RY = https://en.wikipedia.org/wiki/Rye_whiskey
+WP-JP = https://en.wikipedia.org/wiki/Japanese_whisky
+WP-TN = https://en.wikipedia.org/wiki/Tennessee_whiskey
+WP-IC = https://en.wikipedia.org/wiki/Irish_coffee
+WP-SD = https://en.wikipedia.org/wiki/List_of_whisky_distilleries_in_Scotland
+SNL = https://snl.no/whisky
+SMITH-W = https://www.smithsonianmag.com/history/the-spirit-of-george-washington-137911187/
+SMITH-B = https://www.smithsonianmag.com/arts-culture/where-bourbon-really-got-its-name-and-more-tips-on-americas-native-spirit-145879/
+TTB = https://www.ttb.gov/public-information/whiskey-rebellion
+GOV = https://www.govinfo.gov/content/pkg/STATUTE-78/pdf/STATUTE-78-Pg1208.pdf
+UT = https://utianews.tennessee.edu/flavor-research-and-the-lincoln-county-process/
+DEC = https://www.decanter.com/spirits/tennessee-whiskey-for-beginners-eight-to-try-518176/
+TT = https://www.tastingtable.com/1060916/the-most-common-tasting-notes-for-bourbon
+MALTS = https://www.malts.com/en-gb/articles/everything-you-need-to-know-about-japanese-whisky
+SYS = https://www.systembolaget.se/sprit/whisky/whiskylander/svensk-whisky/
+VM = https://www.vinmonopolet.no/english/whisky-from-norway (an article, not a product page or search)
+
+TYPE: Single malt Scotch (general)
+LEAD: Made of malted barley only, in pot stills, at one single distillery in Scotland. | SWR
+MADE: Malted barley and water are mashed and fermented with yeast. The wash is distilled in batches in copper pot stills. It matures in oak casks in Scotland. | SWR, SWA-C
+RULES: At least 3 years in oak casks of at most 700 litres, matured only in Scotland. At least 40 % ABV. Nothing added but water and plain caramel colour. Must be bottled in Scotland. | SWR, SWA-C
+WORDS:
+- Single malt: one distillery, malted barley only | SWR
+- Age in years: the youngest whisky in the bottle | EU, SWR
+- Cask strength: bottled from the cask undiluted or only lightly diluted | WP-W
+- Cask finish: a last, shorter period in casks that held another wine or spirit | SWA-F
+- Non-chill filtered: not filtered cold; may turn cloudy with cold or water | WP-W
+- Single cask: from one individual cask | WP-W
+TASTE: fruit, apple, pear, honey, vanilla, spice, smoke, salt. | SWA-R
+SERVE: Any way you like; in Britain often with a little water. | SWA-F
+KEEPS: Does not deteriorate, even opened, if kept out of direct sunlight. It does not mature in the bottle. | SWA-F
+STORY: The oldest record of distilling in Scotland is a tax roll from 1494. Friar John Cor got eight bolls of malt to make aqua vitae, enough for almost 1,500 bottles. Told by the Scotch Whisky Association. | SWA-S
+STORY: In the smuggling days, even clergymen hid whisky under the pulpit, and the spirit was carried in coffins to get past the taxman. Told by the Scotch Whisky Association. | SWA-S
+BRANDS: see the region lists below; a distillery name points to its region.
+
+TYPE: Islay
+LEAD: An island known for heavily peated whisky. | SWA-R
+MADE: The barley is often dried over a peat fire, which gives the smoke. Otherwise made like other Scotch: pot stills for single malt, at least 3 years in oak. | SWA-F, SWR
+RULES: "Islay" may only be used for Scotch distilled on the Isle of Islay. The general Scotch rules apply. | SWR
+WORDS:
+- Islay: distilled on the island | SWR
+- Single malt: one distillery, malted barley only | SWR
+- Cask strength: undiluted or only lightly diluted | WP-W
+- Cask finish: last period in another kind of cask | SWA-F
+TASTE: peat, smoke, fiery, seaweed, iodine. | SWA-R, DG-R
+SERVE: As for Scotch in general, often with a little water. | SWA-F
+KEEPS: As single malt. | SWA-F
+STORY: The distillery at Port Charlotte sent some of its spirit to the mainland by lashing casks together in groups of ten, which a boatman towed out to ships in the bay. It closed in 1929. Told by the Museum of Islay Life. | IM-P
+STORY: The laird cleared away the old village of Kilarrow to make room for a planned landscape by his house, and Bowmore was built as part of the reorganisation. Bowmore distillery, from 1779, is the oldest on the island. Told by the Museum of Islay Life. | IM-B
+BRANDS: Ardbeg, Lagavulin, Laphroaig, MacLeod's Islay (independent bottling, ?), Ardnahoe, Bowmore, Bruichladdich, Bunnahabhain, Caol Ila, Kilchoman, Port Ellen, Laggan Bay, Octomore?, Port Charlotte (also a Bruichladdich label today, ?). | WP-SD
+
+TYPE: Speyside
+LEAD: The most densely populated whisky region in the world, around the River Spey. | SWA-R
+MADE: Mostly little peat and much fruit, often matured in sherry casks. Single malt is pot distilled and at least 3 years in oak. | SWA-R, SWR
+RULES: "Speyside" is a legally bounded area of certain council wards in Moray and in Badenoch and Strathspey; the whisky must be distilled there. It lies within Highland, so a distiller may use either name. | SWR, SWA-F
+WORDS:
+- Speyside: distilled inside the legal boundary | SWR
+- Single malt: one distillery, malted barley only | SWR
+- Sherry cask: the common cask here, adds to the fruit | SWA-R
+- Age in years: the youngest whisky in the bottle | EU
+TASTE: fruit, apple, pear, honey, vanilla, spice. | SWA-R
+SERVE: As for Scotch in general, often with a little water. | SWA-F
+KEEPS: As single malt. | SWA-F
+STORY: When King George IV visited Scotland in 1822, he asked for Glenlivet whisky, and specifically the contraband kind. Told by the National Trust for Scotland. | NTS-T
+STORY: Some of the finest illicit whisky was made on the Duke of Gordon's lands. The duke proposed in the House of Lords that the government make it profitable to distil legally, and the Excise Act of 1823 followed. Told by the Scotch Whisky Association. | SWA-S
+BRANDS: Aberlour, BenRiach, Singleton of Dufftown, Glenlivet, Glenfiddich, Balvenie, Macallan, Tamnavulin, Allt-A-Bhainne, Auchroisk, Aultmore, Ballindalloch, Balmenach, Benrinnes, Benromach, Braeval, Cabrach, Cairn?, Cardhu, Cragganmore, Craigellachie, Dailuaine, Dalmunach, Dufftown, Dunphail, GlenAllachie, Glenburgie, Glendullan, Glen Elgin, Glenfarclas, Glen Grant, Glen Keith, Glenlossie, Glen Moray, Glenrothes, Glen Spey, Glentauchers, Inchgower, Kininvie, Knockando, Knockdhu, anCnoc?, Linkwood, Longmorn, Mannochmore, Miltonduff, Mortlach, Roseisle, Speyburn, Strathisla, Strathmill, Tamdhu, Tomintoul, Tormore. Closed: Banff, Caperdonich, Coleburn, Convalmore, Dallas Dhu, Parkmore, Pittyvaich. | WP-SD
+
+TYPE: Highland (with the islands)
+LEAD: By far the biggest region, from the mainland north of the Lowland line to islands such as Skye, Orkney and Mull. | DG-R, SWR
+MADE: Styles vary widely. Coastal malts can be salty; many others are lighter or fruity. Single malt is pot distilled and at least 3 years in oak. | SWA-R, SWR
+RULES: "Highland" means Scotland north of a legal line running from the Firth of Clyde to the Tay area. "Islands" is not a legal region name; the islands count as Highland. | SWR, SWA-F
+WORDS:
+- Highland: distilled north of the line | SWR
+- Orkney (or another place name): all distilled in that place | SWA-F
+- Single malt: one distillery, malted barley only | SWR
+- Cask strength: undiluted or only lightly diluted | WP-W
+TASTE: heather, spice, fruit, salt, peat, dry, rounded. | DG-R, SWA-R
+SERVE: As for Scotch in general, often with a little water. | SWA-F
+KEEPS: As single malt. | SWA-F
+STORY: The legal Ferintosh distillery on the Black Isle made whisky tax free from 1688 to 1788. Robert Burns, himself an exciseman, noted the loss when the privilege ended. Told by the National Trust for Scotland. | NTS-T
+STORY: Exciseman Dugald Cameron was such a terror to illicit distillers that he was once met by around 100 armed people in Mugdock wood. In May 1822, months after he was reported missing, he was found dead at a farm in Kippen. Told by National Records of Scotland. | NRS
+BRANDS: Talisker, Highland Park, Jura (also a French wine region), Dalwhinnie, Glenmorangie, Aberfeldy, Arbikie, Ardmore, Ardnamurchan, Ardross, Balblair, Balmaud, Ben Nevis, Blair Athol, Brora, Burn O'Bennie, Clynelish, Dalmore, Deanston, Dornoch, Edradour, Fettercairn, Glencadam, GlenDronach, Glen Garioch, Glenglassaugh, Glengoyne, Glen Ord, Glenturret, GlenWyvis, Loch Lomond, Macduff, Glen Deveron?, Nc'nean, North Point, Oban, Pulteney, Old Pulteney?, Royal Brackla, Royal Lochnagar, Stannergill, Strathearn, Teaninich, Tomatin, Toulvaddie, Tullibardine, Uile-bheist, Wolfburn, 8 Doors. Islands: Abhainn Dearg, Benbecula, Isle of Harris, Isle of Raasay, Kimbland, Lagg, Lochranza, Arran, Deerness, Orkney Distilling, Lerwick, North Uist, Saxa Vord, Scapa, Tiree, Tobermory, Ledaig?, Torabhaig. Closed: Ben Wyvis, Glen Albyn, Glenesk, Glenlochy, Glen Mhor, Glenugie, Glenury, Lochside, Millburn, North Port. | WP-SD
+
+TYPE: Lowland and Campbeltown
+LEAD: Lowland: the south of Scotland, known for soft whisky. Campbeltown: a small port on Kintyre that once had over thirty distilleries. | SWA-R, NTS-G, DG-R
+MADE: Lowland malts show the softness of the malt, with little peat or sea salt. Campbeltown malts are full and varied, with some smoke and salt. | DG-R, SWA-R
+RULES: Lowland is Scotland south of the Highland line. Campbeltown is the South Kintyre ward of Argyll and Bute. The general Scotch rules apply. | SWR
+WORDS:
+- Lowland: distilled south of the line | SWR
+- Campbeltown: distilled in South Kintyre | SWR
+- Single malt: one distillery, malted barley only | SWR
+TASTE: Lowland: soft, smooth, gentle, malty. Campbeltown: salt, smoke, fruit, vanilla, toffee. | NTS-G, DG-R, SWA-R
+SERVE: Lowland is suggested as a drink before dinner. | NTS-G
+KEEPS: As single malt. | SWA-F
+STORY (Lowland): The Lowlands once used very large wash stills that favoured quantity over quality. Highland whisky, often the illicit kind, was held to be better. Told by the National Trust for Scotland. | NTS-T
+STORY (Campbeltown): In 1918 Masataka Taketsuru came from Japan to study chemistry in Glasgow. He learnt the craft as an apprentice at Hazelburn distillery in Campbeltown and became the father of Japanese whisky. Told by the University of Glasgow. | GLA
+BRANDS Lowland: Aberargie, Ailsa Bay, Annandale, Ardgowan, Auchentoshan, Bladnoch, Bonnington, The Borders distillery?, Clydeside, Daftmill, Eden Mill, Falkirk, Galloway, Glasgow distillery?, Glenkinchie, Holyrood, InchDairnie, Jackton, Kingsbarns, Kythe, Leven, Lindores Abbey, Lochlea, Moffat, Port of Leith, Rosebank, Stirling. Closed: Glen Flagler, Inverleven, Kinclaith, Ladyburn, Littlemill, St. Magdalene. BRANDS Campbeltown: Springbank, Glen Scotia, Glengyle, Kilkerran?, Longrow?, Hazelburn (the last two are current Springbank labels, ?). | WP-SD
+
+TYPE: Blended Scotch
+LEAD: Malt whisky from pot stills mixed with lighter grain whisky; almost nine of ten bottles of Scotch are blends. | SWA-F, SWA-S
+MADE: Single malts and single grain whiskies from several distilleries are combined, up to 60 of them. Grain whisky is distilled continuously. The aim is the same character every time. | SWA-F, SWA-S, SWE-B
+RULES: One or more single malts with one or more single grains. At least 3 years in oak, at least 40 % ABV; an age statement gives the youngest whisky. | SWR, EU
+WORDS:
+- Blended Scotch Whisky: malt and grain together | SWR
+- Blended malt: only single malts, from more than one distillery | SWA-C
+- Single grain: one distillery, may use other cereals than malted barley | SWA-C
+- Age in years: the youngest whisky in the blend | EU
+TASTE: light, consistent, balanced between grain and malt. (Only these could be sourced.) | SWA-S, DG-W
+SERVE: With a little water is common; in Spain with cola, in Japan with much water and ice, in China with cold green tea. | SWA-F
+KEEPS: Does not deteriorate, even opened, if kept out of direct sunlight. | SWA-F
+STORY: Andrew Usher in Edinburgh pioneered blending in the early 1860s. Only after blends became common did the taste for Scotch spread to England and then the world. Told by the Scotch Whisky Experience. | SWE-B
+STORY: In the 1880s the vine louse phylloxera wrecked French vineyards, and wine and brandy became scarce. By the time France recovered, Scotch had taken brandy's place. Told by the Scotch Whisky Association. | SWA-S
+BRANDS: Famous Grouse, Bell's, Highland Queen?, Glenwood?, Peter Dawson?, The Fat Trout?, Upper Ten?, Ballantine's, Glen Scanlan?, Chivas Regal, Lochlins?, Lauder's?, Label 5, Maclean's Nose?, For Peat's Sake?, Islay Mist? (contains "Islay", so must win over the region), Grant's, Monkey Shoulder (blended malt), Dewar's, Cutty Sark, J&B, Whyte & Mackay, Teacher's, White Horse, Black & White, VAT 69, William Lawson's, Black Bottle, Royal Salute, Old Parr, Dimple?, Haig, Passport, 100 Pipers, Clan MacGregor, Compass Box (independent blender).
+
+TYPE: Irish whiskey
+LEAD: Whiskey from the island of Ireland, where pot still whiskey of both malted and unmalted barley is a speciality. | IE
+MADE: A mash of malted cereals, with or without other cereals, is fermented and distilled in pot or column stills. Triple distillation is traditional but not required. It matures in wooden casks, often ones that held bourbon, sherry or port. | IE
+RULES: Distilled and matured on the island of Ireland, including Northern Ireland. At least 3 years in wooden casks (such as oak) of at most 700 litres. At least 40 % ABV; only water and plain caramel added. | IE
+WORDS:
+- Single pot still: malted and unmalted barley, pot distilled at one distillery | IE
+- Single malt: malted barley only, one distillery | IE
+- Single grain: grain whiskey from one distillery | IE
+- Blended: two or more of the varieties | IE
+- Age in years: the youngest whiskey in the bottle | IE
+TASTE: smooth, soft, mellow, fruity, honey, floral, woody, spicy (pot still). | IE
+SERVE: A classic is Irish coffee: whiskey, hot coffee and sugar with cream on top, drunk through the cream. | WP-IC
+STORY: Dublin distillers began spelling it "whiskey" with an e to set their product apart from Scotch and from other Irish distillers. Told by Ireland's Department of Agriculture in the official technical file. | IE
+STORY: Aeneas Coffey, once a chief excise inspector in Ireland, patented the column still in 1830. Scotland took it up, while the proud Dublin distillers kept to their pot stills. Told by the same file. | IE
+BRANDS: Jameson, Tullamore Dew, Bushmills, Clontarf, Farrell?, Redbreast, Green Spot, Yellow Spot?, Powers, Paddy, Teeling, Kilbeggan, Connemara, Tyrconnell, Midleton, Writers' Tears?, The Irishman?, Slane, Dingle, Roe & Co, Proper No. Twelve?, West Cork.
+
+TYPE: Bourbon
+LEAD: American whiskey of mostly maize, matured in new charred oak. | CFR
+MADE: At least 51 % maize, the rest often rye or wheat and malted barley. Some of an earlier mash is often added (sour mash). Usually column distilled, then redistilled, and matured in new charred American oak. | CFR, WP-BO
+RULES: Made in the USA. Distilled to at most 80 % ABV, into charred new oak at at most 62.5 %, bottled at least 40 %. No colour or flavour added. No minimum age for plain bourbon; "straight" needs 2 years. | CFR
+WORDS:
+- Straight: at least 2 years in charred new oak | CFR
+- Bottled in bond: one distiller, one distillery, one season, at least 4 years, bottled at 50 % | CFR
+- Barrel proof / cask strength: at most 1 % ABV below the strength when emptied from the barrel | CFR
+- Single barrel: from one individual barrel | WP-W
+- Sour mash: part of the previous mash is used again | WP-BO
+- Kentucky: distilled in Kentucky | CFR
+TASTE: vanilla, caramel, oak, nuts, spice, apple, banana, sweet. | TT, WP-BO
+SERVE: Neat, with water, on ice, or in an Old Fashioned, mint julep or whiskey sour. | WP-BO
+STORY: On 4 May 1964 the US Congress declared bourbon a distinctive product of the United States and asked that imports calling themselves bourbon be stopped. Told by the official statute book. | GOV
+STORY: Historian Michael Veach of the Filson Historical Society doubts that the name comes from Bourbon County. He thinks buyers in New Orleans asked for the whiskey sold on Bourbon Street. Told in Smithsonian Magazine; it is a theory. | SMITH-B
+BRANDS: Buffalo Trace, Maker's Mark, Rebel (too common a word alone), Kentucky Gentleman, Wild Turkey (also rye), Four Roses, Woodford Reserve, Knob Creek (also rye), Basil Hayden?, Booker's, Baker's, Blanton's, Eagle Rare, Elijah Craig, Evan Williams, Heaven Hill, Old Forester, Old Grand-Dad, Old Crow, Weller, Pappy Van Winkle, 1792, Larceny?.
+
+TYPE: Tennessee whiskey
+LEAD: Like bourbon, but the new spirit is filtered through maple charcoal before it goes into the barrel. | TN, DEC
+MADE: At least 51 % maize. The clear spirit passes through sugar maple charcoal (the Lincoln County Process) and then matures in new charred oak. | TN, UT
+RULES: Made and aged in Tennessee; distilled to at most 80 % ABV; maple charcoal filtering before ageing; new charred oak, filled at at most 62.5 %; bottled at least 40 %. The statute sets no minimum age. One exemption from the charcoal rule exists. | TN
+WORDS:
+- Tennessee Whiskey: meets the state law | TN
+- Sour mash: part of the previous mash is used again | SNL
+- Charcoal mellowed: the charcoal filtering | UT
+TASTE: sweet, mellow, smooth, caramel, vanilla, toasty, spice. | DEC
+STORY: Scientists at the University of Tennessee found that the only earlier study of what the charcoal does was from 1908. The law demands the step but not how it is done, so in theory a single piece of charcoal could be enough. Told by the University of Tennessee. | UT
+STORY: The law has an exception from the charcoal rule, written so narrowly (county referendum in 1979, distillery licensed in 2000) that it fits one distillery, Prichard's. Told by the statute; the name is from Wikipedia. | TN, WP-TN
+BRANDS: Jack Daniel's (whiskey; also rye and liqueurs, see MIXED), Gentleman Jack?, George Dickel, Uncle Nearest, Prichard's (also other types), Chattanooga (also sells other styles, ?).
+
+TYPE: Rye whiskey
+LEAD: Whiskey of mostly rye, spicier than bourbon. | CFR, WP-RY
+MADE: In the USA at least 51 % rye, matured in new charred oak. Canadian "rye" is usually a blend with much maize and need not contain rye at all. | CFR, WP-RY
+RULES: US rye: at least 51 % rye, distilled to at most 80 %, into charred new oak at at most 62.5 %, bottled at least 40 %; "straight" needs 2 years. Canadian whisky: at least 3 years in wood of at most 700 litres. | CFR, WP-RY
+WORDS:
+- Straight rye: at least 2 years in charred new oak | CFR
+- Bottled in bond: at least 4 years, bottled at 50 % | CFR
+- Canadian rye whisky: a Canadian whisky, with no required rye share | WP-RY
+- Single barrel: from one barrel | WP-W
+TASTE: spicy, fruity, drier and less full than bourbon. | WP-RY
+SERVE: The original whiskey for the Manhattan, Old Fashioned and whiskey sour. | WP-RY
+STORY: George Washington's Scottish overseer talked him into distilling in 1797. By 1799 the distillery made 11,000 gallons a year, mostly from a mash of 60 % rye. Told in Smithsonian Magazine. | SMITH-W
+STORY: In 1791 the new US government taxed spirits, and western farmers who turned grain into whiskey to get it over the mountains revolted. Tax collectors were tarred and feathered, and in 1794 Washington had to act against the rebellion. Told by the US Alcohol and Tobacco Tax and Trade Bureau. | TTB
+BRANDS: Rittenhouse, Rossville Union?, Sazerac, Old Overholt, Pikesville, WhistlePig, Templeton.
+
+TYPE: Japanese whisky
+LEAD: Began as a deliberate effort to recreate Scotch, and became known for delicate, balanced whisky. | WP-JP, MALTS
+MADE: Malted grain must be used, other cereals may be. Mashed, fermented and distilled in Japan and matured there in wooden casks; some use Japanese mizunara oak. | JP, WP-JP
+RULES: A trade standard from 2021, not a law: water from Japan, distilled below 95 %, at least 3 years in wooden casks of at most 700 litres in Japan, bottled in Japan at least 40 %, plain caramel allowed. Whisky sold as Japanese before this could follow other rules. | JP
+WORDS:
+- Japanese whisky: meets the association's standard | JP
+- Malt whisky / Grain whisky / Blended whisky: types that may stand with the name | JP
+- Mizunara: Japanese oak casks | WP-JP
+TASTE: delicate, balanced, sandalwood, coconut, cinnamon, cedar (the last four from mizunara). | MALTS, WP-JP
+SERVE: As a highball with soda, with cold water (mizuwari) in summer or hot water (oyuwari) in winter, often with food. | WP-JP
+STORY: Masataka Taketsuru went to Glasgow in 1918 to learn whisky, and came home with the knowledge and a Scottish wife, Rita. They married in secret, against both families' wishes. Told by the University of Glasgow. | GLA
+STORY: When Taketsuru built his own distillery in Yoichi on Hokkaido, he chose a place that reminded him of Scotland. He even planted heather there. Told by the University of Glasgow. | GLA
+BRANDS: Suntory, Yamazaki, Hakushu, Hibiki, Toki?, Chita, Yoichi, Miyagikyo, Taketsuru, Chichibu, Ichiro's? (also makes world blends), Akashi, Mars?, Togouchi? (may contain imported whisky), Kurayoshi? (same), Fuji.
+
+TYPE: Nordic and other whisky
+LEAD: Young whisky nations that often try their own grain, yeast, smoke and casks. | SYS, VM
+MADE: Mostly malted barley. Norwegian makers may use other stills than Scotch rules allow, and some use kveik yeast or Norwegian oak; Swedish makers use Swedish oak and also smoke with juniper or birch. | VM, SYS
+RULES: In the EU and EEA, whisky is a cereal distillate, distilled below 94.8 %, at least 3 years in wooden casks of at most 700 litres, at least 40 %, not sweetened or flavoured, only plain caramel added. Canada also requires 3 years. | EU, VM, WP-RY
+WORDS:
+- Single malt: in practice malted barley from one distillery (not defined in the EU whisky category, ?) | SYS
+- Peated / smoked: the malt was dried over smoke | SYS
+- Swedish oak: casks that can give a spicy, firm character | SYS
+- Kveik: Norwegian farmhouse yeast | VM
+TASTE: malty, fruity, spicy, smoky. | SYS
+STORY: Cajsa Warg's cookbook from 1755 already mentions "uisge beatha". In 1961 Sweden got its own Skeppets whisky, named in honour of the warship Vasa, raised the same year; it was smokier than Swedes were used to and never caught on. Told by Systembolaget. | SYS
+STORY: Norway had a state monopoly on making spirits until the early 2000s. Today seventeen distilleries make whisky, nine of them with bottles on sale. Told by Vinmonopolet (count undated). | VM
+BRANDS: Norway: Feddie, Myken?, Det Norske Brenneri, Eiktyrne, Aurora?, Bivrost?, Arcus?, Oslo Håndverksdestilleri?. Sweden: Mackmyra, High Coast?, Box?, Smögen. Denmark: Stauning. Finland: Kyrö, Teerenpeli. Canada: Original Lord Calvert?, Hamilton?, Canadian Club, Crown Royal, Alberta Premium. Rest: Kavalan, Amrut, Paul John, Penderyn, Cotswolds, The English, Starward?, Sullivans Cove, Milk & Honey. (Arcus, Aurora, Det Norske Brenneri, Kyrö and Oslo also make other spirits, so move them to MIXED for type matching.)
+
+BRAND CHECK: Scottish distilleries are verified against WP-SD (region per table; "Island" there is put under Highland). For other brands, no "?" means only that the name occurs in the text of Wikipedia's brand or type pages, SYS, VM or detnorskebrenneri.no; it was matched by script, so common words (Paddy, Rebel, Fuji) are weakly checked.
+
+MIXED
+- Johnnie Walker: all Scotch blends (Red, Black); Green Label is a blended malt. Goes to the blended page.
+- Jack Daniel's: "Tennessee" = Tennessee; "rye" = rye; "honey", "apple", "fire" = liqueur.
+- Jim Beam, Bulleit, Wild Turkey, Knob Creek, Michter's?: "rye" = rye, otherwise bourbon.
+- Heaven Hill and Sazerac names: check for "rye".
+- Nikka: Japanese (From The Barrel, Coffey Grain, Yoichi, Miyagikyo, Taketsuru); Nikka also owns Ben Nevis in Scotland.
+- Singleton: "Dufftown" or "Glendullan" = Speyside; "Glen Ord" = Highland.
+- Compass Box: "malt" = blended malt, otherwise blend or grain.
+- Independent bottlers (region or name on the label decides): Gordon & MacPhail, Signatory, Douglas Laing, Hunter Laing, Adelphi, Ian Macleod / MacLeod's (?). Several also own distilleries. Words: "Islay", "Speyside", "Highland", "Lowland", "Campbeltown".
+- Generic distillery words that can misfire: Jura, Harris, Orkney, Glasgow, Borders, Galloway, Cairn, Stirling, Leven, Oban.
+- Maker's Mark is bourbon only; "Grant's" is a blend and "Glen Grant" is Speyside.
+
+MISSING PER TYPE
+- Single malt: no food pairing.
+- Islay, Speyside, Highland: no food pairing; SERVE and KEEPS are the general Scotch ones.
+- Lowland/Campbeltown: no Campbeltown serving advice.
+- Blended: taste words thin (3); no food.
+- Irish: no KEEPS, no food; neat/water serving not sourced.
+- Bourbon: no KEEPS, no food.
+- Tennessee: no SERVE, no KEEPS. The Tennessee Encyclopedia answered HTTP 429 and the Smithsonian African American museum page (Nearest Green story) HTTP 403, so Nearest Green is left out. UT's news article says at least 2 years' ageing is required by law; the statute text I read says no such thing, so I followed the statute. The statute copy is unofficial; check the official Tennessee Code.
+- Rye: no KEEPS, no food.
+- Japanese: no KEEPS; MALTS is a Diageo brand site.
+- Nordic/other: no SERVE, no KEEPS, no Danish or rest-of-world story.
+- General: the EU regulation was read in its original 2019 version, not a consolidated one.
+
+
+======== whisky: THE CHECK ========
+
+**Result:** 4 wrong claims (EU single malt, Ferintosh end date, Banff distillery region, Kythe region), several unsupported or incomplete ones, and many brand-match traps. The Scottish numbers, ages and shares and the Tennessee statute hold. All pages were re-fetched and read as raw HTML or PDF text unless marked "search summary".
+
+URL codes: SWR legislation.gov.uk/uksi/2009/2890/data.htm; SWA = scotch-whisky.org.uk/discover-scotch/...; EU = publications.europa.eu/resource/celex/32019R0787 (needs `Accept: application/xhtml+xml`); WP = en.wikipedia.org/wiki/...
+
+## Regions of the disputed distilleries
+The law is SWR reg. 10. Speyside is the Moray wards plus the Badenoch and Strathspey ward. Council areas come from api.postcodes.io (current wards; SWR uses the 2006 wards).
+- Knockdhu (AB54 7LJ): Moray, Keith and Cullen ward, so legally Speyside. The file is right in law. The maker labels anCnoc "Highland Single Malt" (ancnoc.com), which is also allowed (SWA FAQ). I recommend Highland so the app agrees with the label.
+- Glenglassaugh, GlenDronach, Ardmore: Aberdeenshire, so Highland. File right.
+- Macduff: Highland (WP-SD table; OSM/postcode gives Aberdeenshire). Loch Lomond (Alexandria): north of the SWR line by my map reading, and WP says Highland. File right.
+- Dalwhinnie: Badenoch and Strathspey, so both names are legal. Highland is fine.
+
+## Per type
+**Single malt**
+- STORY 1494: UNSURE. SWA says 1494 and "almost 1,500 bottles". WP/Whisky cites the Exchequer Rolls for 1495 and "about 500 bottles". "Tax roll" is loose: these are crown accounts. Use "According to the Scotch Whisky Association" and drop the bottle count.
+- OK: LEAD, MADE, RULES, WORDS, TASTE, SERVE, KEEPS, smuggling story.
+
+**Islay**
+- OK: LEAD, RULES, WORDS, TASTE, SERVE, KEEPS, both stories. MADE holds, but SWA's peat sentence is about "certain" Scotch, not Islay specifically.
+
+**Speyside**
+- BRANDS: WRONG. Banff (closed) was in Banff, Aberdeenshire, outside legal Speyside. WP/Banff_distillery calls it Speyside, but SWR makes it Highland. Move it.
+- WORDS Sherry cask: "adds to the fruit" UNSUPPORTED. SWA regions says only "commonly matured in Sherry casks".
+- OK: LEAD, MADE, RULES, other WORDS, TASTE, both stories.
+
+**Highland**
+- STORY Ferintosh: WRONG date. The file (from NTS) says tax free 1688 to 1788. WP/Ferintosh_Distillery and clan-forbes.org/whisky say the privilege rests on a 1690 Act and ended with the 1784 Wash Act (compensation awarded December 1785). It was a small fixed excise (400 merks a year), not tax free. Burns lamented it in "Scotch Drink" (1785-86), before becoming an exciseman in 1788-89 (WP/Robert_Burns). Corrected: "For about a century, until 1784-85, Ferintosh made whisky almost free of duty; Robert Burns lamented the loss in verse."
+- OK: LEAD, MADE, RULES, WORDS, TASTE, Cameron story.
+
+**Lowland and Campbeltown**
+- BRANDS: WRONG. Kythe is listed Lowland (WP-SD), but WP places it at Blairgowrie, north of the Tay, which is Highland under SWR. The maker says "highland" (kythedistillery.com). Production began in 2026.
+- Glengyle: the whisky is sold as Kilkerran. WP/Glengyle_distillery says the name "Glengyle" is owned by Loch Lomond for a vatted malt.
+- OK: LEAD, MADE, RULES, WORDS, TASTE, SERVE, both stories, Springbank/Longrow/Hazelburn/Kilkerran.
+
+**Blended Scotch**
+- TASTE "balanced between grain and malt": UNSUPPORTED. Difford's says "consistent style"; SWA's "lighter" describes grain whisky. Use "light, consistent".
+- SERVE: UNSUPPORTED as blend-specific. SWA FAQ says this about Scotch in general.
+- OK: LEAD, MADE, RULES, WORDS, KEEPS, both stories.
+
+**Irish**
+- WORDS Single pot still: incomplete. The technical file requires at least 30% malted and 30% unmalted barley (up to 5% other cereals).
+- OK: LEAD, MADE, RULES, other WORDS, TASTE, SERVE, both stories.
+
+**Bourbon**
+- WORDS Kentucky: incomplete. CFR requires distilled **and aged** in Kentucky.
+- MADE "new charred American oak": UNSUPPORTED as a rule. CFR says charred new oak; WP says American oak "in practice". Drop "American".
+- OK: LEAD, RULES, other WORDS, TASTE, SERVE, both stories.
+
+**Tennessee**
+- No official text opened. Two unofficial copies agree (legalfix, and codes.findlaw.com/tn/title-57-intoxicating-liquors/tn-code-sect-57-2-106/, "current as of January 2, 2024"); Justia returned 403. Neither has a minimum age, and Decanter says the same. The UT article says 2 years by law, which the text does not support. Say "The statute text sets no minimum age".
+- MADE "sugar maple": the statute says only "maple charcoal"; UT says usually sugar maple.
+- OK: LEAD, RULES, WORDS, TASTE, both stories.
+
+**Rye**
+- OK: LEAD, MADE, RULES, WORDS, TASTE ("drier" is said of cocktails), SERVE, both stories.
+
+**Japanese**
+- RULES: incomplete. It is an industry association standard (Nikka: applies to members' whisky), in force 1 April 2021, and existing labels could stay until **31 March 2024** (yoshu.or.jp PDF).
+- MIXED Nikka: WRONG as blanket "Japanese". nikka.com/eng/brands/nikkadays/ and /supernikka/ say those do not meet the definition. From The Barrel: UNSURE. 2021 reporting (search summary) said it fails; the current product page carries no such notice.
+- BRANDS Togouchi: "may contain imported whisky" UNSUPPORTED. The maker sells "Blended Japanese Whisky Togouchi" and a single malt. Toki confirmed blended Japanese whisky.
+- OK: LEAD, MADE, WORDS, TASTE, SERVE, both stories.
+
+**Nordic and other**
+- WORDS Single malt: WRONG. EU category 2(e) does define it: distilled exclusively from malted barley at a single distillery.
+- RULES "and EEA": UNSUPPORTED by the cited sources.
+- OK: LEAD, MADE, other RULES and WORDS, TASTE, both stories.
+
+## BRANDS and MIXED
+Changes to the file's lists:
+- Speyside: remove Banff; Knockdhu/anCnoc to Highland (recommended).
+- Highland: add Banff, Kythe (and Knockdhu/anCnoc). Glen Deveron, Old Pulteney and Ledaig confirmed.
+- Lowland: remove Kythe. Campbeltown: Kilkerran and Longrow confirmed.
+- Islay: Octomore and Port Charlotte confirmed. Drop "MacLeod's Islay" (not verified).
+- Blended: Dimple confirmed (Haig blend); Glen Scanlan and Fat Trout are blends (search summary). Highland Queen also sells single malts ("Highland Queen Majesty"). Haig Club is single grain. Not verified, so drop or keep marked: Glenwood, Peter Dawson, Upper Ten, Lochlins, Lauder's, Maclean's Nose, For Peat's Sake, Islay Mist.
+- Tennessee: remove Chattanooga (WP: its "Tennessee High Malt" is bourbon without charcoal filtering). Move Uncle Nearest, George Dickel and Prichard's to MIXED, since each has rye and/or other types.
+- Nordic: remove Box (ordinary word, would catch bag-in-box). "Aurora" is a High Coast whisky (Sweden) as well as a Norwegian company name; match "High Coast"/"Bivrost" instead. "The English" is also risky.
+
+Match traps (owners are from the WP-SD table unless noted):
+- "Grant" catches Glen Grant, and "William Grant & Sons" as maker catches Glenfiddich and Balvenie.
+- "Dewar" catches John Dewar & Sons malts (Aberfeldy, Aultmore, Craigellachie, Macduff, Royal Brackla).
+- "Chivas" catches Chivas Brothers malts; "Whyte & Mackay" catches Jura, Dalmore, Fettercairn, Tamnavulin.
+- "Sazerac" as maker catches its bourbons (Weller, Eagle Rare, Pappy; WP/Sazerac_Company).
+- So a distillery or brand in the name must beat the maker.
+- Distilleries that also make gin or vodka would be typed as whisky (verified: Sakurao, Dingle, West Cork; Scottish ones not checked). Require that no other spirit word is present.
+- "1792", "Baker's", "Rebel", "Passport", "Fuji" and "Leven" are weak alone.
+
+## Not opened or not checked
+- Official Tennessee Code; any amendment to the EU regulation after 2019.
+- Most unmarked non-Scottish brands and most Scottish table names beyond WP's table.
+- Still unsure: Farrell, Yellow Spot, Writers' Tears, The Irishman, Proper No. Twelve, Basil Hayden, Larceny, Rossville Union, Ichiro's, Mars, Kurayoshi, Akashi (search summary says one export version uses imported whisky), Myken, Arcus, Oslo Håndverksdestilleri, Hamilton, Original Lord Calvert, Starward.
+
+
+
+======== brandy, aquavit, gin, vodka: AS GATHERED ========
+
+ENTRIES (14). Source aliases are not used: every URL is written out.
+
+TYPE: Cognac
+LEAD: A French grape spirit from the delimited Cognac region, distilled twice in copper pot stills and aged in oak. | https://info.agriculture.gouv.fr/boagri/document_administratif-fc8cd791-4785-4693-9b85-07b0debf6497/telechargement
+MADE: White wine, mostly from Ugni Blanc, is distilled in two runs in a Charentais still. The new spirit comes off at no more than 73.7% and ages in oak casks, often of Limousin or Tronçais oak. | https://info.agriculture.gouv.fr/boagri/document_administratif-fc8cd791-4785-4693-9b85-07b0debf6497/telechargement ; https://snl.no/konjakk
+RULES: At least 2 years in oak and at least 40%. Distilling must end by 31 March after the harvest. The stills must be copper. EU wine spirit may hold at most 20 g sugar per litre. | https://info.agriculture.gouv.fr/boagri/document_administratif-fc8cd791-4785-4693-9b85-07b0debf6497/telechargement ; http://publications.europa.eu/resource/celex/32019R0787
+WORDS:
+- VS / 3 Étoiles: youngest spirit at least 2 years. | https://info.agriculture.gouv.fr/boagri/document_administratif-fc8cd791-4785-4693-9b85-07b0debf6497/telechargement
+- VSOP / Réserve: at least 4 years. | same URL
+- Napoléon: at least 6 years. | same URL
+- XO / Hors d'âge / Extra: at least 10 years (XXO: 14). | same URL
+- Grande Champagne: only grapes from that growing area. | same URL
+- Fine Champagne: Grande and Petite Champagne only, at least half Grande. | same URL
+TASTE: floral, fruity, oak, almond, cherry, jasmine, rancio, spice. | https://www.cognac.fr/en/discover/a-unique-spirit/exceptional-spirit/ ; https://www.cognac.fr/en/tasting/the-art-of-tasting/aroma-wheel/
+SERVE: As an aperitif, after dinner, with a meal or in cocktails; customs differ between countries. | https://www.cognac.fr/en/tasting/
+STORY:
+- The Dutch distilled the region's thin wines so that they survived the voyage, and called the result brandwijn, burnt wine. Told by the Cognac trade body (cognac.fr). | https://www.cognac.fr/en/history-of-cognac/
+- Legend says the Chevalier de la Croix Maron dreamt that the Devil had to boil his soul twice to get it out, and woke with the idea of distilling twice. Told as a legend by cognac.fr. | https://www.cognac.fr/en/history-of-cognac/
+BRANDS: Braastad, Bache-Gabrielsen, Soerlie, Montifaud?, Thor Heyerdahl?, Hennessy, De Luze?, Aukrust Solan?, Martell, Larsen, Brillet?, Leyrat (Cognac entries only per best-seller list), Baron Otard, Rémy Martin, Courvoisier, Camus, Delamain, Hine, Frapin, Pierre Ferrand, Meukow, Augier.
+
+TYPE: Armagnac
+LEAD: A grape spirit from Gascony that is usually distilled only once, in contrast to Cognac. | https://snl.no/armagnac
+MADE: Wine from grapes such as Ugni Blanc, Folle Blanche, Colombard and Baco, mostly distilled in a continuous Armagnac still. The spirit leaves the still at 52 to 72.4% and ages in oak; Blanche Armagnac rests in inert tanks instead. | https://info.agriculture.gouv.fr/boagri/document_administratif-22aec213-de3a-450a-b4bb-5d17b539e5a9/telechargement
+RULES: At least 1 year in oak (Blanche: at least 3 months in inert vessels), at least 40%, made in the Armagnac area. | https://info.agriculture.gouv.fr/boagri/document_administratif-22aec213-de3a-450a-b4bb-5d17b539e5a9/telechargement
+WORDS:
+- VS / 3 Étoiles: at least 1 year. | https://www.armagnac.fr/qu-est-ce-qu-un-3-etoiles
+- VSOP: at least 4 years. | https://www.armagnac.fr/qu-est-ce-qu-un-vsop
+- XO: at least 10 years. | https://www.armagnac.fr/xo-et-hors-d-age
+- Hors d'Âge: youngest more than 10 years. | https://www.armagnac.fr/comment-lire-une-etiquette
+- Millésime: one harvest year, the one printed, at least 10 years old. | same URL
+- Blanche Armagnac: unaged, clear. | https://www.armagnac.fr/la-blanche-armagnac-aoc
+TASTE: cooked fruit, prune, apricot, orange peel, wood, spice, vanilla, rancio. | https://www.armagnac.fr/xo-et-hors-d-age ; https://www.armagnac.fr/savoir-apprecier
+SERVE: VS neat or with one ice cube, or in cocktails; older ones after the meal. With foie gras or blue cheese. | https://www.armagnac.fr/qu-est-ce-qu-un-3-etoiles ; https://www.armagnac.fr/les-alliances-gourmandes
+STORY:
+- In 1310 Vital Dufour, prior of Eauze, listed 40 virtues of this "burning water" in a Latin book on staying healthy. Told by the trade body (armagnac.fr). | https://www.armagnac.fr/700-ans-d-histoire
+- When Bordeaux stopped Gascon wine from passing down the river, the growers distilled it, because spirit was not covered by the ban, and the Dutch bought it. Told by armagnac.fr. | https://www.armagnac.fr/700-ans-d-histoire
+BRANDS: Janneau, Larressingle, Laubade, Darroze, Delord, Chabot?, Samalens?, Tariquet? (also wine, see MIXED), Sempé?
+
+TYPE: Brandy (Brandy de Jerez, Weinbrand and others)
+LEAD: Wine spirit aged in oak, made in many countries without the region rules of Cognac. | http://publications.europa.eu/resource/celex/32019R0787 ; https://snl.no/brandy
+MADE: Distilled from wine; up to half the alcohol may come from a stronger wine distillate (below 94.8%). Brandy de Jerez ages in sherry-seasoned oak casks, usually in the solera system, where part of each cask is drawn off and topped up from a younger one. | http://publications.europa.eu/resource/celex/32019R0787 ; https://www.juntadeandalucia.es/sites/default/files/inline-files/2023/11/Pliego_Brandy_Jerez_consolidado.pdf
+RULES: EU Brandy/Weinbrand: at least 36%, at least 1 year in oak of 1,000 litres or more, or 6 months in smaller casks, at most 35 g sugar per litre, no flavouring. Deutscher Weinbrand: at least 38%, 12 months in casks under 1,000 litres. Brandy de Jerez: made and aged in Jerez, El Puerto de Santa María and Sanlúcar. | http://publications.europa.eu/resource/celex/32019R0787 ; https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/55724 ; https://www.juntadeandalucia.es/sites/default/files/inline-files/2023/11/Pliego_Brandy_Jerez_consolidado.pdf
+WORDS:
+- Solera: average age over 6 months (Jerez). | https://www.juntadeandalucia.es/sites/default/files/inline-files/2023/11/Pliego_Brandy_Jerez_consolidado.pdf
+- Solera Reserva: average over 1 year. | same URL
+- Solera Gran Reserva: average over 3 years. | same URL
+- Weinbrand: the German legal name for brandy. | http://publications.europa.eu/resource/celex/32019R0787
+- Deutscher Weinbrand: at least 85% of the wine distillate distilled in Germany. | https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/55724
+TASTE: soft, mild, vanilla, wine aroma, wood (stated for Deutscher Weinbrand). | https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/55724
+STORY:
+- After the Treaty of Versailles in 1919, German producers could no longer use the word Cognac, and the 1923 wine law took "Weinbrand" instead. Told in Germany's official technical file. | https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/55724
+- Jerez shipped spirit in the oak vessels that were at hand, and in the late 1800s that trade gave rise to aged brandy. Told by the Brandy de Jerez specification (Junta de Andalucía). | https://www.juntadeandalucia.es/sites/default/files/inline-files/2023/11/Pliego_Brandy_Jerez_consolidado.pdf
+BRANDS: St. Rémy, Tronnes, Pettersen, Concorde, Bardinet, Fernando de Castilla, Metaxa (Greek, a brand-specific style), Asbach, Chantré, Vecchia Romagna, Stock 84, Cardenal Mendoza?, Carlos I?, Lepanto?, Soberano?
+
+TYPE: Calvados and other apple brandy
+LEAD: Calvados is a Normandy spirit distilled from cider, sometimes with pear cider, and aged in oak. | https://info.agriculture.gouv.fr/boagri/document_administratif-3301ef31-997a-4b7a-bab3-d8742cbffc5b/telechargement
+MADE: Apples and pears are pressed, fermented to cider and distilled, in pot stills or column stills. Pays d'Auge is distilled twice in a pot still; Domfrontais uses a column and at least 30% pears. | https://www.vinmonopolet.no/fag/artikler/calvados
+RULES: Calvados: at least 2 years in oak (Domfrontais 3), at least 40%, delimited area in Normandy and its borders. EU cider spirit in general: at least 37.5%, at most 15 g sugar per litre, no added alcohol. | https://info.agriculture.gouv.fr/boagri/document_administratif-3301ef31-997a-4b7a-bab3-d8742cbffc5b/telechargement ; https://snl.no/calvados ; http://publications.europa.eu/resource/celex/32019R0787
+WORDS:
+- VS / Trois étoiles / Trois pommes: at least 2 years. | https://info.agriculture.gouv.fr/boagri/document_administratif-3301ef31-997a-4b7a-bab3-d8742cbffc5b/telechargement
+- Vieux / Réserve: at least 3 years. | same URL
+- VSOP / VO / Vieille Réserve: at least 4 years. | same URL
+- XO / Hors d'Âge / Napoléon / Extra: at least 6 years. | same URL
+- Fermier: made on the farm from the farm's own cider. | same URL
+- Pays d'Auge: double distilled, its own appellation. | https://snl.no/calvados
+TASTE: apple, pear, herbs, citrus; with age baked apple, dried fruit, nuts, vanilla, caramel. | https://www.vinmonopolet.no/fag/artikler/calvados
+SERVE: With tonic or ginger ale, or in place of whisky in an Old Fashioned. | https://www.vinmonopolet.no/fag/artikler/calvados
+STORY:
+- A Norman squire, Gilles de Gouberville, wrote about apple spirit in his diary in 1553, the first known mention. Told by snl.no. | https://snl.no/calvados
+- In 1690 the king's tax farmers took control of the distilling, and cider spirit was largely kept inside the apple provinces. Told by the Calvados specification (French Ministry of Agriculture). | https://info.agriculture.gouv.fr/boagri/document_administratif-3301ef31-997a-4b7a-bab3-d8742cbffc5b/telechargement
+NOTE FOR THE PAGE: Norwegian eplebrennevin is made from cider, per snl.no; no protected name for it was found (UVERIFISERT that none exists). | https://snl.no/eplebrennevin
+BRANDS: Château du Breuil, Coquerel, Doz de Dauzanges?, Boulard?, Père Magloire?, Busnel?, Christian Drouin?, Daron?, Lecompte?, Dupont? (common surname)
+
+TYPE: Grappa and marc
+LEAD: Distilled from grape pomace, the skins, seeds and stalks left after wine pressing; grappa is the Italian one, marc the French. | https://snl.no/grappa ; https://snl.no/marc
+MADE: Fermented pomace is distilled, often with steam, in pot or column stills to below 86%. Most grappa is bottled unaged and clear; some rests in wood. | https://www.vinmonopolet.no/fag/artikler/grappa
+RULES: Grappa: only from grapes grown and made into wine in Italy, distilled in Italy, at least 37.5%, at most 20 g sugar per litre. EU grape marc spirit: at least 37.5%, no added alcohol, lees at most 25 kg per 100 kg pomace. | https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=1&art.codiceRedazionale=16A00865&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2016-02-08&art.progressivo=0 ; http://publications.europa.eu/resource/celex/32019R0787
+WORDS:
+- Vecchia / Invecchiata: at least 12 months in wood. | https://www.vinmonopolet.no/fag/artikler/grappa
+- Riserva / Stravecchia: at least 18 months. | https://www.diffordsguide.com/bws/1287/grappa/classifications-and-styles
+- Monovitigno / di vitigno: at least 85% from the named grape. | same URL
+- Giovane: young, aroma from grape and fermentation only. | same URL
+- Aromatizzata: flavoured with plants. | same URL
+TASTE: apple, pear, citrus, grape, herbs, spice; aged: coconut, vanilla. | https://www.vinmonopolet.no/fag/artikler/grappa
+SERVE: Neat or mixed; a shot in espresso is a caffè corretto. | https://www.vinmonopolet.no/fag/artikler/grappa
+STORY:
+- On 1 December 1973 Benito and Giannola Nonino made the first commercial grappa from a single grape variety, Picolit. It is about one family, but it is how single-grape grappa began. Told by Difford's Guide. | https://www.diffordsguide.com/bws/1287/grappa/origins-and-history
+- Italy requires wine makers to sell their pomace to approved distilleries, so that it is not used for home distilling. Told by Vinmonopolet. | https://www.vinmonopolet.no/fag/artikler/grappa
+BRANDS: Jacopo Poli, Nonino, Nardini, Marzadro, Bertagnolli?, Berta?, Sibona?, Candolini?
+
+TYPE: Fruit spirits (Kirsch, Williams, Slivovitz)
+LEAD: Fermented and distilled fresh fruit, usually clear, with the taste coming from the fruit alone. | http://publications.europa.eu/resource/celex/32019R0787
+MADE: Fresh fruit or its must is fermented, with or without stones, and distilled below 86%. Kirsch is often stored in vessels that add no colour. | http://publications.europa.eu/resource/celex/32019R0787 ; https://snl.no/kirsch
+RULES: At least 37.5%, no added alcohol or flavouring, at most 18 g sugar per litre, no colouring except caramel after at least a year on wood. Schwarzwälder Kirschwasser: at least 40%, no sugar or colour, Black Forest cherries. | http://publications.europa.eu/resource/celex/32019R0787 ; https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/66090
+WORDS:
+- Kirsch: cherry spirit. | http://publications.europa.eu/resource/celex/32019R0787
+- Williams: only Williams pears. | same URL
+- Slivovitz / Quetsch: plum spirit. | same URL
+- Wasser (after a fruit name): fruit spirit. | same URL
+- Obstler: at least 85% of the mash is apples, pears or both. | same URL
+- Mirabelle: spirit of mirabelle plums. | same URL
+TASTE: cherry, bitter almond (Kirsch, from the stones). | https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/66090
+STORY:
+- The first written record of cherry distilling in the Black Forest is a 1726 decree from the Bishop of Strasbourg allowing the people of Oberkirch to distil cherries. Told in Germany's technical file. | https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/66090
+- In Serbia families distil plum spirit from their own orchards, and the customs around it have been on UNESCO's intangible heritage list since 2022. Told by UNESCO. | https://ich.unesco.org/en/RL/social-practices-and-knowledge-related-to-the-preparation-and-use-of-the-traditional-plum-spirit-ljivovica-01882
+BRANDS: Schladerer?, Massenez?, Miclo?, Etter? (the word also means "after" in Norwegian), Jelínek, Maraska?, Morand?, Zwack?
+
+TYPE: Cask-matured Norwegian aquavit
+LEAD: Norsk Akevitt is made from Norwegian potato spirit, flavoured with caraway or dill and matured in wood. | https://winewitandwisdomswe.com/wp-content/uploads/2020/02/Norwegain-Aquait-PGI.pdf
+MADE: Potatoes are fermented and distilled to at least 96%, herbs and spices are distilled separately in pot stills, and the blend matures in casks, traditionally ones that held sherry, madeira or port. | https://winewitandwisdomswe.com/wp-content/uploads/2020/02/Norwegain-Aquait-PGI.pdf
+RULES: At least 95% Norwegian potatoes, made and matured in Norway, at least 6 months in casks under 1,000 litres or 12 months in larger ones, 37.5 to 60%, at most 15 g dry matter per litre, plain caramel allowed for colour. | https://winewitandwisdomswe.com/wp-content/uploads/2020/02/Norwegain-Aquait-PGI.pdf
+WORDS:
+- Norsk Akevitt: all the rules above. | https://www.vinmonopolet.no/fag/artikler/akevitt
+- Linie: has crossed the equator twice by ship. | https://snl.no/linjeakevitt
+- Juleakevitt: a Christmas edition, not a legal style; usually brown and cask-marked. | https://www.vinmonopolet.no/fag/artikler/akevitt
+- Fatlagret: matured in cask. Some brown aquavits are only coloured. | same URL
+TASTE: caraway, dill, anise, citrus peel, vanilla, toffee, dried fruit, nuts. | https://winewitandwisdomswe.com/wp-content/uploads/2020/02/Norwegain-Aquait-PGI.pdf ; https://www.vinmonopolet.no/fag/artikler/akevitt
+SERVE: Neat at room temperature in a small tulip glass, often with rich food and beer. | https://www.vinmonopolet.no/fag/artikler/akevitt ; https://lokalhistoriewiki.no/wiki/Akevitt
+STORY:
+- Linie: the documented part is that Jørgen B. Lysholm sent casks on ships carrying clipfish to Brazil and sold the result commercially in the 1840s; the first documented cargo sailed in 1842. The well-known tale of the unsold casks on the Trondhiems Prøve in 1805-1807 is, per snl.no, disproven. Today the casks travel in containers on deck for about four months. Told by snl.no. | https://snl.no/linjeakevitt
+- Christmas aquavit is young as a custom: the first came in 1988 from Vinmonopolet's distiller, seasoned with caraway, star anise, anise, fennel, violet root and angelica seed, and aged in oloroso casks. Told by Vinmonopolet. | https://www.vinmonopolet.no/fag/artikler/akevitt
+BRANDS: Lysholm, Linie, Opland, Gammel Opland, Gammel Reserve, Hellstrøm?, Hadeland, Håvaldsen, Egge, Inderøy, Ein Aquavit, Kjellermesterens, Drammens Aquavit, Meir, OHD Ryggsekk? (Oslo Håndverksdestilleri), Fjøllmat?, Gardsbrenneriet, Sve Gard, Aasgaard, Wettre, Nissedram, Fisker Snaps, Jeger Snaps, Julefeiring?, Strand (ambiguous word), O.P. Anderson, Skåne Akvavit. Norwegian names beyond the best-seller list were seen in the index of https://norsk-akevitt.org/akevitter/ (names read from URL slugs, not product pages).
+
+TYPE: Clear aquavit (taffel), with Danish and Swedish aquavit
+LEAD: Aquavit with little or no cask time, so the caraway, dill or fennel comes through; often called taffel. | https://www.vinmonopolet.no/fag/artikler/akevitt
+MADE: Neutral spirit, in Denmark and Sweden usually from grain, is flavoured with a distillate of herbs and spices and bottled, mostly unaged. | https://snl.no/akevitt
+RULES: EU aquavit: at least 37.5%, flavour mainly from distilled caraway and/or dill, essential oils forbidden, dry extract at most 1.5 g per 100 ml. Svensk Aquavit: 37.5 to 50%, always fennel as well, Swedish alcohol, spices pot-distilled in Sweden. Dansk Akvavit is a protected name; its own rules are UVERIFISERT. | http://publications.europa.eu/resource/celex/32019R0787 ; https://www.livsmedelsverket.se/globalassets/foretag-regler-kontroll/livsmedelsinformation-markning-halsopastaenden/skyddade-beteckningar/kravspecifikation-svensk-akvavit.pdf ; http://publications.europa.eu/resource/celex/32008R0110
+WORDS:
+- Taffel: clear, uncasked table aquavit. | https://www.vinmonopolet.no/fag/artikler/akevitt
+- Dansk Akvavit: protected Danish name. | http://publications.europa.eu/resource/celex/32008R0110
+- Svensk Aquavit: protected, Swedish-made, with fennel. | https://www.livsmedelsverket.se/globalassets/foretag-regler-kontroll/livsmedelsinformation-markning-halsopastaenden/skyddade-beteckningar/kravspecifikation-svensk-akvavit.pdf
+TASTE: caraway, dill, fennel, herbs, fresh, sometimes slight sweetness. | https://www.vinmonopolet.no/fag/artikler/akevitt ; Swedish file above
+SERVE: Lightly chilled (12 to 14 degrees), with herring, shellfish and open sandwiches. | https://www.vinmonopolet.no/fag/artikler/akevitt
+STORY:
+- The first Norwegian mention of aqua vitae is from 1531, when Eske Bille in Bergen sent some to the archbishop in Trondheim, saying it helped against all inner illness, and regretting that there was no more because the herbs had run out. Told by snl.no. | https://snl.no/akevitt
+- A Swedish cookbook by Kajsa Warg from 1755 holds about 20 aquavit recipes; the drink had by then moved from the pharmacy to the kitchen. Told by the Swedish Food Agency's specification. | Swedish file above
+BRANDS: see MIXED (Simers, Arvesølvet, Aalborg, Gilde, Atlungstad, Løiten all make both clear and cask-aged). Clear-only from the list: "Gran Sommerakevitt" (match the whole phrase; "gran" alone collides with "Gran Reserva"), Brøndum?
+
+TYPE: London dry gin
+LEAD: Gin where all flavour comes from distilling together with the botanicals, with nothing flavouring added afterwards. | http://publications.europa.eu/resource/celex/32019R0787
+MADE: Agricultural alcohol is redistilled with juniper and other plants to at least 70%, then diluted with water. | http://publications.europa.eu/resource/celex/32019R0787
+RULES: At least 37.5%, no colour, at most 0.1 g sugar per litre, juniper predominant. It does not have to be made in London. | http://publications.europa.eu/resource/celex/32019R0787 ; https://www.vinmonopolet.no/fag/artikler/gin
+WORDS:
+- London dry / London gin: the rules above. | http://publications.europa.eu/resource/celex/32019R0787
+- Dry: at most 0.1 g sugar per litre. | same URL
+- Navy strength: about 57-58% (not a legal term). | https://www.vinmonopolet.no/fag/artikler/gin
+- Botanical: many botanicals (not a legal term). | same URL
+TASTE: juniper, citrus peel, coriander, angelica, spice, dry. | https://www.vinmonopolet.no/fag/artikler/gin ; https://snl.no/gin
+SERVE: With tonic, or in a dry martini or negroni. | https://snl.no/gin ; https://www.vinmonopolet.no/fag/artikler/gin
+STORY:
+- Who first mixed gin and tonic is unknown. The first known print mention is from 1868, in a sporting magazine in India, at a horse race; the story of officers inventing it to take their quinine has no records behind it. Told by Country Life, reporting Walker and Nesbitt's book from Kew. | https://www.countrylife.co.uk/food-drink/curious-questions-invented-gin-tonic-206058
+- In the 1830s London distillers paid for "gin palaces", gas-lit bars with carved mahogany, brass and mirrors; by the late 1840s London had more than 5,000. Told by Difford's Guide. | https://www.diffordsguide.com/g/1108/gin/history-of-gin-1800-1830
+BRANDS: Bombay Sapphire; others in MIXED.
+
+TYPE: Other gin (distilled gin, flavoured gin, Old Tom)
+LEAD: Juniper still leads, but flavour may be added after distilling, and there may be sugar and colour. | http://publications.europa.eu/resource/celex/32019R0787 ; https://www.vinmonopolet.no/fag/artikler/gin
+MADE: Simple gin is neutral spirit flavoured with juniper; distilled gin is redistilled with juniper and other botanicals. Some is rested in casks, often ex-bourbon. | http://publications.europa.eu/resource/celex/32019R0787 ; https://www.vinmonopolet.no/fag/artikler/gin
+RULES: Gin and distilled gin: at least 37.5%, juniper predominant. Essence in alcohol may not be called distilled gin. Sloe gin is a liqueur, not a gin. | http://publications.europa.eu/resource/celex/32019R0787 ; https://www.vinmonopolet.no/fag/artikler/gin
+WORDS:
+- Distilled gin: redistilled with botanicals. | http://publications.europa.eu/resource/celex/32019R0787
+- Old Tom: a somewhat sweeter, older style. | https://www.vinmonopolet.no/fag/artikler/gin
+- Pink gin: today usually flavoured with red berries, dry or up to 70 g sugar per litre. | same URL
+- Cask / oak gin: rested in wood. | same URL
+- Sloe gin: liqueur of gin and sloes, 25-30%. | same URL
+TASTE: juniper, berries, citrus, flowers, spice, sweet. | https://www.vinmonopolet.no/fag/artikler/gin
+SERVE: With tonic; Old Tom in a Tom Collins; sloe gin with sparkling wine. | https://www.vinmonopolet.no/fag/artikler/gin
+STORY:
+- Old Tom: one tale says a cat fell into a vat; a more likely one is that the style was named after the distiller "old" Thomas Chamberlain. A related tale has Captain Dudley Bradstreet in the 1730s selling gin through a pipe under the paw of a cat sign to get round the Gin Act. Told by Difford's Guide. | https://www.diffordsguide.com/g/1108/gin/old-tom-gin
+- The navy is said to have wanted gin strong enough that gunpowder soaked in it would still light; Vinmonopolet, which tells it, says it is probably not true. | https://www.vinmonopolet.no/fag/artikler/gin
+BRANDS: Harahorn, Bareksten (gin side, see MIXED), Lyng, Hendrick's, Monkey 47?, Myken, Feddie, Golden Cock, Whitley Neill, Malfy?, Ki No Bi?, Roku?, Elsker (also aquavit, see MIXED), Sipsmith, Plymouth.
+
+TYPE: Genever
+LEAD: The Dutch and Belgian juniper spirit that gin grew out of; it contains malt wine, a grain distillate that tastes of the grain. | https://www.diffordsguide.com/beer-wine-spirits/category/413/genever/jenever
+MADE: A mash of rye, maize, wheat or barley is pot-distilled three or four times to malt wine, blended with neutral spirit flavoured with juniper and other botanicals. Some is aged in oak. | same URL
+RULES: Protected name for the Netherlands, Belgium and parts of northern France and north-western Germany. At least 30%; jonge and oude at least 35%. Jonge: at most 15% malt wine, 10 g sugar per litre. Oude: at least 15% malt wine, at most 20 g sugar. (Secondary source, not the product specification.) | same URL ; http://publications.europa.eu/resource/celex/32008R0110
+WORDS:
+- Jonge: the modern, light, clear style, not young in age terms. | https://www.diffordsguide.com/beer-wine-spirits/category/413/genever/jenever
+- Oude: the old style, more malt wine; need not be aged. | same URL
+- Korenwijn: at least 51% malt wine, at least 38%. | same URL
+- Graanjenever: all the alcohol from grain. | same URL
+TASTE: malt, grain, juniper, bread, wood. | https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/66075 (describes the East Flanders genever)
+SERVE: Neat in a small tulip glass filled to the brim, often chilled; a "kopstoot" is genever with a beer beside it. | https://www.diffordsguide.com/beer-wine-spirits/category/413/genever/jenever
+STORY:
+- Schiedam had almost four hundred distilleries at the peak between 1850 and 1900, in a town of about twelve thousand people. Told by the Dutch intangible heritage register. | https://www.immaterieelerfgoed.nl/en/schiedamsemoutwijnstoken
+- In East Flanders surplus grain was distilled, the slops fed cattle, and the cattle's manure fertilised the poor soil for more grain. Told in Belgium's technical file. | https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/66075
+BRANDS: Bokma, Filliers, Rutte, Wenneker, Zuidam; Bols, De Kuyper and Ketel 1 in MIXED.
+
+TYPE: Vodka
+LEAD: Spirit made to have little taste of its raw material. | http://publications.europa.eu/resource/celex/32019R0787
+MADE: Potatoes, grain or other farm produce are fermented and distilled to very high strength, sometimes filtered through charcoal, and diluted with water. | http://publications.europa.eu/resource/celex/32019R0787
+RULES: At least 37.5% (USA 40%), no colour, at most 8 g sugar per litre. If not only potato or grain, the label says "produced from ...". Svensk Vodka: Swedish raw material and water. | http://publications.europa.eu/resource/celex/32019R0787 ; https://snl.no/vodka ; https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/66175
+WORDS:
+- Produced from [raw material]: made from something other than grain or potato. | http://publications.europa.eu/resource/celex/32019R0787
+- Svensk / Swedish Vodka: entirely Swedish, with a light grain or potato taste. | https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/66175
+- Vodka: at least 37.5%, no predominant added flavour. | http://publications.europa.eu/resource/celex/32019R0787
+TASTE: neutral, mild, soft, faint grain or potato. | https://snl.no/vodka ; Swedish Vodka file above
+SERVE: Very cold, or neat with and after meals, or as a base for mixed drinks. | https://physicstoday.aip.org/news/dmitri-mendeleev-and-the-science-of-vodka ; Swedish Vodka file above
+STORY:
+- It is often said that the chemist Mendeleev, of the periodic table, fixed vodka at 40%. The 1865 doctoral thesis about alcohol and water argues nothing of the kind. Told by Physics Today (American Institute of Physics). | https://physicstoday.aip.org/news/dmitri-mendeleev-and-the-science-of-vodka
+- The method used today to make spirit from potatoes was found in 1746 by a Swedish woman, Eva Ekeblad. Told by snl.no. | https://snl.no/brennevin
+BRANDS: Smirnoff, Kalinka, Koskenkorva (also MIXED), Vanlig Vodka (phrase), Grey Goose, Finlandia, Stoli?, Nemiroff, Khortytsa?, Three Sixty?, Skyy, Dovre? (common word), Pure Divine?, Belvedere, Cîroc, Wyborowa, Moskovskaya, Russian Standard, Tito's.
+
+TYPE: Flavoured vodka
+LEAD: Vodka given a predominant taste other than that of its raw material. | http://publications.europa.eu/resource/celex/32019R0787
+MADE: Plain vodka is flavoured by adding aromas or steeping plants; it may also be sweetened, coloured or matured. | http://publications.europa.eu/resource/celex/32019R0787
+RULES: At least 37.5%, under 100 g sugar per litre. | http://publications.europa.eu/resource/celex/32019R0787
+WORDS:
+- Flavoured vodka: the legal name. | http://publications.europa.eu/resource/celex/32019R0787
+- [Flavour] vodka (lemon, pear and so on): that flavour predominates. | same URL
+- Bison grass / Żubrówka: flavoured with Hierochloe grass. | https://www.diffordsguide.com/beer-wine-spirits/348/zubrowka-bison-grass-vodka
+TASTE (bison grass only): grassy, herbal, vanilla, citrus, tobacco. | same URL
+STORY:
+- Bison grass vodka is named after the European bison of the Białowieża forest, although, per the source, the bison do not eat this particular grass. The grass is cut by hand in June. Told by Difford's Guide. | https://www.diffordsguide.com/beer-wine-spirits/348/zubrowka-bison-grass-vodka
+BRANDS: Zubrówka (the plain "Biala" is unflavoured, see MIXED); others in MIXED.
+
+TYPE: Neutral spirit and home-flavoured spirit
+LEAD: Spirit with no flavour of its own, sold diluted, and a base that may be flavoured at home for one's own use. | https://snl.no/brennevin ; https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-6-tilvirkning/-6-1.tilvirkning-av-alkoholholdig-drikk
+MADE: The base is agricultural alcohol of at least 96% with no taste beyond that of its raw material, diluted with water. An infusion is bought spirit with berries, sugar or essences added. | http://publications.europa.eu/resource/celex/32019R0787 ; https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-6-tilvirkning/-6-1.tilvirkning-av-alkoholholdig-drikk
+RULES: In Norway any drink of 22% or more is brennevin. Making spirit without a licence is forbidden, also for own use. Flavouring a finished, bought spirit for own use (for example berries and sugar for a liqueur) is allowed. EU 2019/787 applies in Norway through forskrift om alkoholsterke drikker § 2. A legal definition of "rent brennevin" was not found (UVERIFISERT). | https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser/-1-3.definisjoner ; https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-8-spesielle-pabud-og-forbud/-8-1.forbud-mot-tilvirkning-og-omdestillering-av-brennevin ; https://lovdata.no/dokument/SF/forskrift/2006-10-11-1148
+WORDS:
+- Brennevin: in Norway, 22% or more (or distilled alcohol in any mix). | https://www.helsedirektoratet.no/rundskriv/alkoholloven/kapittel-1-alminnelige-bestemmelser/-1-3.definisjoner
+- Nøytral sprit: rectified, raw-material character removed. | https://snl.no/brennevin
+- Ethyl alcohol of agricultural origin: at least 96%, from farm produce. | http://publications.europa.eu/resource/celex/32019R0787
+TASTE: neutral. | https://snl.no/brennevin
+STORY:
+- In 1816 every owner of registered farmland in Norway was allowed to distil; by 1833 there were almost 10,000 distilleries, and after the 1848 law and higher duties on stills only 40 remained in 1850. Told by snl.no. | https://snl.no/hjemmebrenning
+- In 1776 Christopher Blix Hammer published a treatise on Norwegian aquavits, berry tinctures and berry juices. Told in Norway's aquavit specification. | https://winewitandwisdomswe.com/wp-content/uploads/2020/02/Norwegain-Aquait-PGI.pdf
+BRANDS: "Rent Brennevin" (phrase), "Brennevin Seksti" (phrase), Kodiak S.P.R.T. (below 37.5%, shop group "nøytral"), Kirow Tiktak and Vikingfjord Ice Shot and Dworek 20 and Koskenkorva 21% (see MIXED).
+
+MIXED (brand: words that tell them apart)
+- Absolut: no flavour word = Vodka; citron, vanilia, pears, raspberri = Flavoured vodka
+- KGB: vodka = Vodka; lime = Flavoured vodka
+- Kirow: vodka = Vodka; lemon = Flavoured vodka; tiktak = neutral low strength; gin? = gin
+- Koskenkorva: 60%/vodka = Vodka; 21% = neutral low strength; liqueur flavours = liqueur
+- Vikingfjord: vodka = Vodka; ice shot = neutral low strength
+- Dworek: vodka = Vodka; 20 = neutral low strength
+- Zubrówka: biala = Vodka; bison = Flavoured vodka
+- Amundsen: vodka, arctic = Vodka; expedition, fatmodnet = cask aquavit
+- Explorer: vodka = Vodka; london dry gin = London dry. ("explorer" is a common word)
+- Hammer: vodka = Vodka (match "hammer vodka"; surname and word)
+- Gordon's, Beefeater, Tanqueray, Gibson's: london dry = London dry; pink, flor de sevilla = Other gin
+- Malfy: rosa, arancia = Other gin
+- Arctic Distilled Gin: match the phrase = Other gin
+- Nikka: coffey gin = Other gin; otherwise whisky or vodka
+- Bareksten: gin, pink = gin; aquavit = cask aquavit
+- Bivrost (Aurora Spirit): gin = Other gin; aquavit, cask = cask aquavit; whisky also
+- Arvesølvet: helt klar = Clear aquavit; aquavit, jule = cask aquavit
+- Gilde: taffel, sommer = Clear aquavit (UVERIFISERT whether all sommer editions are clear); jule, non plus ultra, maquavit, rakefisk, lutefisk = cask aquavit
+- Løiten: taffel = Clear aquavit; linie, export, juleaquavit, ***, solvegg, tur = cask aquavit; cream = liqueur
+- Simers: taffel = Clear aquavit; others = cask aquavit
+- Atlungstad: taffel = Clear aquavit; otherwise cask aquavit
+- Aalborg: taffel = Clear aquavit; jubilæums = cask or coloured aquavit
+- Bols, De Kuyper: genever, jenever = Genever; otherwise liqueur
+- Ketel 1 / Ketel One: vodka = Vodka; jenever = Genever
+- Tariquet: armagnac = Armagnac; otherwise wine
+- Torres: imperial, brandy = Brandy; otherwise wine
+
+MISSING AND CHECK BEFORE USE
+
+Per type
+- Cognac: KEEPS.
+- Armagnac: KEEPS.
+- Brandy: KEEPS, SERVE; taste source covers German Weinbrand only; 4th to 6th word.
+- Calvados: KEEPS; TASTE and SERVE nothing on food.
+- Grappa/marc: KEEPS; no separate marc rules or taste beyond EU grape marc and snl.
+- Fruit spirits: KEEPS, SERVE; taste only for Kirsch.
+- Cask aquavit: KEEPS.
+- Clear aquavit: KEEPS; Dansk Akvavit specification not found (two searches, one failed Wikipedia fetch; no attachment located in eAmbrosia); 4th label word.
+- London dry: KEEPS.
+- Other gin: KEEPS.
+- Genever: KEEPS; no primary Dutch specification (rvo.nl productdossier 404, dfat.gov.au copies 403).
+- Vodka: KEEPS; fewer than 4 words with real content.
+- Flavoured vodka: KEEPS, SERVE; second story; TASTE only for bison grass.
+- Neutral spirit: KEEPS, SERVE.
+- KEEPS overall: the search gave only blogs and shop pages that disagreed widely, so every line was left out.
+
+Contradictions and caveats
+- Linie 1805-1807 story: snl.no (https://snl.no/linjeakevitt) says it is disproven and that no written source covers the return to Trondheim. The official Norsk Akevitt specification and Vinmonopolet both still tell it as fact. Do not print it as fact.
+- snl.no/konjakk says minimum 2.5 years and VSOP 4.5 years; the current Cognac specification says 2 and 4. The specification was used.
+- The Norsk Akevitt publication cites § 6a of the Norwegian regulation; Lovdata shows § 6a as repealed. The requirements above come from the publication, read from a copy on a third-party host (winewitandwisdomswe.com).
+- Armagnac: armagnac.fr pages may be old (they cite a 2014 decree); the specification read is the 2025 one and does not itself confirm the VS/VSOP/XO years in the lines I found.
+- Kirschwasser and genever East Flanders files are older technical files (the Kirsch one is marked draft, 2015).
+- Grappa, genever and fruit brand lists are thin. "?" means not seen on an opened page. A brand without "?" is either on the Vinmonopolet best-seller file or matched as text on an opened page (mostly Wikipedia and norsk-akevitt.org); that shows the name exists, not that it makes only that type. Check MIXED before wiring matching, and do not match common words alone (hammer, explorer, strand, meir, etter, jeger, gran, dovre).
+
+How sources were read
+- Raw pages and PDFs fetched with curl and converted to text, then searched or read in the relevant sections (not whole documents).
+- One exception: the UNESCO story comes from a WebFetch summary (curl got a captcha). Verify it before use.
+- eAmbrosia attachment 66175 is the Swedish Vodka file, not a Danish aquavit file.
+
+
+
+======== brandy, aquavit, gin, vodka: THE CHECK ========
+
+RESULT: most numbers and rules hold. Fix these before printing: the Ekeblad story, the Italian pomace story, the certainty in the Linie story, the brandy LEAD, "violet root", and several brand matches.
+
+PROBLEMS (source pages read as raw page or PDF text unless marked "search")
+
+Neutral/vodka
+- Vodka STORY (Ekeblad): WRONG. File: she found the method used today in 1746. snl says so, but skbl.se (Swedish women's biographical lexicon) says the method was already known in Sweden, Lantingshausen published it in 1747, her essay appeared in 1748 and mentions spirit only briefly; hers may have been the first practical attempt in Sweden. https://www.skbl.se/en/article/EvaEkeblad. Value: "Eva Ekeblad wrote in 1748 about making bread, starch and spirit from potatoes. She is often credited with the method, but it was already known."
+- Vodka SERVE: "neat with and after meals" UNSUPPORTED. Swedish file: neat following meals, often alongside other mealtime drinks.
+
+Grappa
+- STORY (pomace): WRONG/OUTDATED. Vinmonopolet says it, but under DM 30 March 2023 art. 6 producers may deliver to a distillery OR withdraw under control for other uses (e.g. agronomic); very small producers are exempt. https://www.regione.veneto.it/web/agricoltura-e-foreste/uso-agronomico-sottoprodotti-vinificazione (regional page quoting the decree; decree text not opened). Value: drop the story.
+
+Cask aquavit
+- STORY Linie: WRONG in certainty. snl says Lysholm is PROBABLY ("nok") behind it; only the 1842 cargo is called documented. Value: "Jørgen B. Lysholm is probably the man behind it; he sold it commercially in the 1840s after years of trials, among them casks sent on clipfish ships to Brazil. The first documented cargo sailed in 1842." The 1805-07 tale as disproven, and containers on deck for about four months, hold. https://snl.no/linjeakevitt
+- STORY Christmas: "violet root" WRONG. "Fiolrot" is orris root (iris). This is a translation point, not from the page. Year 1988, distiller, other spices, oloroso casks hold. https://www.vinmonopolet.no/fag/artikler/akevitt
+
+Brandy
+- LEAD: WRONG as written for this type. "Without the region rules of Cognac": Brandy de Jerez and Deutscher Weinbrand, both in the type, have their own protected rules. Value: "Wine spirit aged in oak, made in many countries; some, like Brandy de Jerez, have their own region rules."
+
+Genever
+- WORDS Korenwijn: UNSURE/misleading. The file's own source says korenwijn is not officially a genever and need not contain juniper. 51%/38% hold. https://www.diffordsguide.com/beer-wine-spirits/category/413/genever/jenever
+- TASTE: "juniper" UNSUPPORTED by the cited taste sentence (grain, malt, bread, wood).
+- RULES: 32008R0110 is the old, replaced regulation: OUTDATED source for the protected area.
+
+Clear aquavit
+- WORDS Dansk Akvavit: OUTDATED source (same old regulation). Current register not opened.
+
+Gin
+- Other gin STORY: "A related tale" about Bradstreet: UNSUPPORTED link. Difford says nothing connects Bradstreet to the name Old Tom. Say "Another story, not connected to the name".
+- London dry and Other gin WORDS "Navy strength ... not a legal term": the Vinmonopolet page does not say this (the word "Navy" is absent from 2019/787).
+
+Neutral spirit
+- STORY 1816: "every owner" WRONG in detail. snl: every user or holder ("brukere og besittere") of registered farmland. Numbers hold. https://snl.no/hjemmebrenning
+
+NORWEGIAN LAW: holds. 22% or more is brennevin; unlicensed spirit making is banned also for own use; flavouring finished spirit for own use is allowed (Helsedirektoratet §§ 1-3, 6-1, 8-1); § 2 of forskrift 2006-10-11-1148 implements 2019/787 (heading and EEA references read); § 6a is repealed. Two additions: drinks with distilled alcohol are brennevin at ANY strength (RULES gives only the 22% half), and Helsedirektoratet treats charcoal cleaning of spirit as manufacture, so it is banned without a licence.
+
+OTHER STORIES: gin and tonic holds (1868, Oriental Sporting Magazine, Sialkot; no records for the officers tale; "first known" is as of the 2019 article). Mendeleev holds. UNESCO holds from raw HTML (Serbia, 2022), so the file's WebFetch caveat is cleared. Linie 1805 tale is still told as fact by Vinmonopolet and the Official Journal text: do not print it. Gouberville 1553, Calvados 1690, Dufour 1310, Gascon river ban, Weinbrand 1919/1923, Jerez late 1800s, Kirsch 1726, gin palaces, gunpowder, bison grass, Nonino 1973 (family story via Difford only), Schiedam, East Flanders, 1531, Kajsa Warg, Hammer 1776, Dutch brandwijn and Croix Maron all match their sources.
+
+OK PER TYPE (opened and holding)
+- Cognac OK: LEAD, MADE, RULES, all WORDS, TASTE, SERVE, STORY. (snl's 2.5/4.5 years conflicts; the specification is right to use.)
+- Armagnac OK: all fields. VS/VSOP/XO years rest on armagnac.fr only.
+- Brandy OK: MADE, RULES, WORDS, TASTE (German Weinbrand only), STORY.
+- Calvados OK: all fields and the page note.
+- Grappa OK: LEAD, MADE, RULES, WORDS, TASTE, SERVE, Nonino story.
+- Fruit OK: LEAD, MADE, RULES, WORDS, TASTE, both stories.
+- Cask aquavit OK: LEAD, MADE, RULES, WORDS, TASTE, SERVE.
+- Clear aquavit OK: LEAD, MADE, RULES (2019 and Swedish), Taffel/Svensk, TASTE, SERVE, STORY.
+- London dry OK: LEAD, MADE, RULES, WORDS (except the note above), TASTE, SERVE, STORY (taste is stated for gin generally).
+- Other gin OK: LEAD, MADE, RULES, WORDS, TASTE, SERVE, navy and cat/Chamberlain stories.
+- Genever OK: LEAD, MADE, Difford's numbers, jonge/oude/graan, SERVE, both stories.
+- Vodka OK: LEAD, MADE, RULES, WORDS, TASTE, Mendeleev.
+- Flavoured vodka OK: all fields.
+- Neutral OK: LEAD, MADE, RULES, WORDS, TASTE, Hammer story.
+
+BRAND MATCHING (checked against match/match.go words(); assumes brand matching reuses it, which I did not verify)
+- "Ein Aquavit": "ein" is a stop word, so only "aquavit" remains and EVERY aquavit matches. Remove.
+- "O.P. Anderson": single letters are dropped, leaving "anderson". Match as a special case or remove.
+- "Soerlie": if the label says Sørlie, it folds to "sorlie". Write it as Sørlie (spelling on the label not checked). Same care for Trønnes (file has "Tronnes", which does match).
+- words() returns a sorted set, so "phrase" matches need separate code.
+
+CORRECTED BRANDS
+"Sure" here means: no collision found. Apart from names marked *, I did NOT re-verify existence (the author's best-seller file was not opened).
+- Cognac: Braastad, Sørlie, Hennessy, Martell, Baron Otard, Rémy Martin, Courvoisier, Delamain, Frapin, Meukow. Risky surnames/words: Larsen, Camus, Hine, Augier. Bache-Gabrielsen to MIXED (cognac, aquavit, pineau; search*). Pierre Ferrand: house also has rum and gin under other names*; confirm before use.
+- Armagnac: Janneau, Larressingle, Laubade, Darroze, Delord.
+- Brandy: St. Rémy, Bardinet, Asbach, Chantré, Vecchia Romagna, Stock 84, Metaxa. Remove or narrow: Pettersen (common surname), Concorde (ordinary word), Fernando de Castilla (name suggests sherry too; unchecked).
+- Calvados: Château du Breuil, Coquerel. Christian Drouin to MIXED (also gin, pommeau; search*). Dupont: remove.
+- Grappa: Jacopo Poli* (snl; house also sells gin "Marconi", so require no "gin"), Marzadro. To MIXED: Nonino (also amaro*), Nardini (also liqueurs, search*).
+- Fruit: Jelínek. Remove Zwack (Unicum liqueur*), Maraska (maraschino liqueur*), Etter.
+- Cask aquavit: Lysholm, Linie*, Opland, Gammel Opland, Gammel Reserve, Hadeland, Håvaldsen, Inderøy, Kjellermesterens, Drammens Aquavit, Gardsbrenneriet, Sve Gard, Aasgaard, Wettre, Nissedram, Fisker Snaps, Jeger Snaps, Skåne Akvavit. Require "aquavit/akevitt" with: Egge*, Strand, Meir.
+- Clear aquavit: Gran Sommerakevitt (whole phrase).
+- London dry: Bombay Sapphire.
+- Other gin: Harahorn* (require "gin"; akevitt under same name unchecked), Hendrick's, Whitley Neill, Sipsmith, Plymouth, Golden Cock*. To MIXED: Feddie (whisky, gin, aquavit; search*), Myken (whisky, gin; search*). "Lyng" (heather) only with "gin".
+- Genever: Bokma. To MIXED: Filliers (genever, gin, whisky, vodka*), Zuidam (genever, gin, rum*), Rutte and Wenneker (genever and liqueurs*). Require "genever/jenever".
+- Vodka: Smirnoff, Kalinka, Koskenkorva, Vanlig Vodka, Grey Goose, Finlandia, Nemiroff, Skyy, Cîroc, Wyborowa, Moskovskaya, Russian Standard, Tito's. Require "vodka" with Belvedere (ordinary place name) and Dovre.
+- Flavoured vodka: Zubrówka (with the Biala exception).
+- Neutral: the file's phrases, unchecked.
+Every "?" name not listed above is UNSURE and should be left out.
+
+NOT OPENED / NOT CHECKED
+Vinmonopolet product pages and search (a WebSearch result list showed product links; none opened); the best-seller file; the norsk-akevitt.org brand index and most maker pages; the MIXED block beyond the points above; Metaxa; the current EU register for Dansk Akvavit and Genever; DM 30 March 2023 itself. Wikipedia rate-limited part of the brand lookups. Sources were read in the relevant passages, not whole documents.
+
+
+
+======== rum, agave, liqueur, vermouth: AS GATHERED ========
+
+All 14 types are below. I read every cited page as raw HTML or PDF text via curl, except where marked UVERIFISERT. Britannica and UNESCO answered 403 and are not used. Wikipedia keys are used only for some serving lines and brand checks.
+
+SOURCE KEY (replace [KEY] with the URL)
+[EU] http://publications.europa.eu/resource/celex/32019R0787 (Annex I)
+[EU251] http://publications.europa.eu/resource/celex/32014R0251
+[CFR] https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-27?part=5
+[MART] https://info.agriculture.gouv.fr/boagri/document_administratif-d3e1b28b-d5dc-49ee-8147-82a9a3fe6890/telechargement
+[DEC] https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6871.htm
+[FAQ] https://www.gov.br/agricultura/pt-br/assuntos/inspecao/produtos-vegetal/dipov-1/duvidas-da-inspecao-vegetal/faq-portaria-mapa-539_2022-aguardente-de-cana-e-cachaca.pdf
+[NOM6] https://www.crt.org.mx/wp-content/uploads/2024/01/NOM-006-SCFI-2012%20-%20INGLES.pdf
+[CRT] https://www.crt.org.mx/en/our-tequila/
+[NOM70] https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/070scfi2017.pdf
+[IRC] https://assets.publishing.service.gov.uk/media/5fd363a88fa8f54d5f67a7cb/pfn-irish-cream-technical-file.pdf
+[RMG] https://www.rmg.co.uk/stories/maritime-history/curatorial/rum-deal-origins-nelsons-blood
+[HLS] https://hls-dhs-dss.ch/fr/articles/028682/2020-02-14/
+[SHI] https://www.sciencehistory.org/stories/magazine/the-devil-in-a-little-green-bottle-a-history-of-absinthe/
+[TRE] https://www.treccani.it/enciclopedia/vermut/
+[SNL:x] https://snl.no/x
+[LEX:x] https://lex.dk/x
+[DD:x] https://www.diffordsguide.com/x
+[W:x] https://en.wikipedia.org/wiki/x
+
+----------------------------------------
+
+TYPE: Rum (white and aged)
+LEAD: Distilled from sugar cane molasses, syrup or juice, and in the EU never flavoured. | [EU]
+MADE: Molasses or cane juice is fermented and distilled below 96 %. It can be bottled unaged or aged in wood. | [EU] [DD:encyclopedia/335/bws/rum-lexicon-of-rum-terms]
+RULES: EU: at least 37.5 %, no added alcohol, caramel for colour only, at most 20 g sweetening per litre. US: at least 40 %, and a stated age is that of the youngest rum. | [EU] [CFR]
+WORDS:
+- traditionnel / tradicional: from a protected origin, distilled below 90 %, rich in aroma compounds, not sweetened. [EU]
+- overproof: over 50 %. [DD:encyclopedia/335/bws/rum-lexicon-of-rum-terms]
+- naval / navy: a dark, strong, heavy style, with no legal meaning. (same)
+- "12 years" (US rules): the youngest rum in the bottle. [CFR]
+TASTE: toffee, vanilla, banana, honey, oak, spice (aged rum) | [DD:beer-wine-spirits/6595/appleton-estate-8-reserve] [DD:beer-wine-spirits/1491/mount-gay-xo]
+STORY:
+1. British sailors had a daily tot of rum until 31 July 1970, called Black Tot Day. Some wore black armbands and held mock funerals. Told by Royal Museums Greenwich. | [RMG]
+2. Legend says rum got the name Nelson's Blood because his body was brought home from Trafalgar in a cask of spirits, and sailors drank from it. It is a legend. Told by Royal Museums Greenwich. | [RMG]
+BRANDS: Plantation, Planteray, Zacapa, Diplomatico, Panamonte, Appleton, Mount Gay, El Dorado, Brugal, Barcelo, Matusalem, Pusser's, Myers's, Wray & Nephew, Flor de Cana, Abuelo, Foursquare, Botran, Santa Teresa, Pampero, Cacique, Havana Club, Doorly's?, Goslings?, Don Papa?
+
+TYPE: Rhum agricole
+LEAD: Rum made from fresh cane juice, not molasses. | [EU]
+MADE (Martinique AOC): Cane is pressed and the juice fermented in open vats for at most 120 hours. It is distilled in continuous columns to 65-75 %. Aged rum lies in oak. | [MART]
+RULES: EU: "agricultural" rum with a protected origin is only for French overseas departments and Madeira. Martinique AOC: at least 40 %; blanc rests at least 6 weeks; élevé sous bois at least 12 months; vieux at least 3 years in oak under 650 litres. | [EU] [MART]
+WORDS (all [MART]):
+- blanc: colourless, rested in tank.
+- élevé sous bois: at least 12 months in oak.
+- vieux, VO: at least 3 years.
+- VSOP, Réserve Spéciale, Très Vieux: at least 4 years.
+- XO, Extra Vieux, Hors d'Age: at least 6 years.
+- a vintage year on a vieux: at least 6 years in oak.
+TASTE: grassy, herbal, earthy, black pepper (blanc); dried fruit, vanilla, coffee (vieux) | [DD:en-au/beer-wine-spirits/7202/clement-blanc-rhum-agricole-40, host diffordsguide.com] [MART]
+STORY:
+1. A sugar overproduction crisis in 1884-1896 closed the weaker Martinique estates. Several gave up sugar and made rum from cane juice instead, which started rhum agricole. Told by the official product specification. | [MART]
+2. Jacques Bally drove the making of aged rhum in the early 1900s. It was soon copied in mainland France with coloured, falsely aged rum, so bottling on the island became the guarantee. Told by the same specification. | [MART]
+BRANDS: Clement, Neisson, Trois Rivieres, La Mauny, Bally, Saint James, Dillon, La Favorite, Damoiseau, Bologne, J.M?, Depaz?, HSE?
+
+TYPE: Spiced and flavoured rum drinks
+LEAD: Rum with spices or flavour added, which in the EU may then not be sold as plain "rum". | [DD:beer-wine-spirits/category/917/spiced-rums/spirit-drinks] [EU]
+MADE: Mostly light column-distilled rum infused with spices, often sweetened and coloured with caramel. | [DD:beer-wine-spirits/category/917/spiced-rums/spirit-drinks]
+RULES: EU: rum shall not be flavoured, and many of these are labelled "spirit drink", often under 37.5 %. US: "flavored rum" must be at least 30 %. | [EU] [DD:beer-wine-spirits/category/917/spiced-rums/spirit-drinks] [CFR]
+WORDS:
+- spirit drink: does not meet the rules for rum. [DD:beer-wine-spirits/category/917/spiced-rums/spirit-drinks]
+- based on rum: made with rum, but may not be called rum. (same)
+- spiced: flavoured with spices such as ginger, cinnamon or clove. (same)
+- flavored rum (US): rum plus natural flavour, sugar optional. [CFR]
+TASTE: vanilla, cinnamon, ginger, clove, nutmeg, allspice, caramel | [DD:beer-wine-spirits/category/917/spiced-rums/spirit-drinks]
+SERVE: Mostly mixed with cola or ginger beer. | (same)
+BRANDS: Captain Morgan (MIXED), Kraken, Bumbu, Sailor Jerry?
+
+TYPE: Cachaça
+LEAD: Brazil's own cane spirit, from fresh cane juice; the name is reserved for Brazil. | [DEC]
+MADE: Cane juice is fermented and distilled. It is usually unaged, though some is aged in wood. | [DEC] [SNL:cachaça]
+RULES: 38-48 %. Up to 6 g sugar per litre; over 6 and under 30 g it is "adoçada". "Envelhecida" needs at least 50 % spirit aged one year or more. | [DEC]
+WORDS:
+- adoçada: sweetened. [DEC]
+- envelhecida: at least half of it aged a year or more. [DEC]
+- armazenada: kept in wood, but does not qualify as aged. [FAQ]
+- cachaça de alambique: distilled only in copper pot stills. [FAQ]
+- prata / ouro (silver / gold): allowed traditional terms; the FAQ does not define what they promise. [FAQ]
+TASTE: fruit, grass, stronger than rum | [SNL:cachaça]
+SERVE: Above all in a caipirinha: lime muddled with sugar, cachaça and ice. In Brazil cubed ice is used rather than crushed. | [DD:encyclopedia/1232/cocktails/caipirinhas-styles-flavours-and-how-to-make]
+STORY:
+1. Portuguese authorities tried to ban cachaça in 1649 because it outcompeted imports from Portugal. It was already so much part of daily life that the ban came to nothing. Told by Store norske leksikon. | [SNL:cachaça]
+2. In 1828 the Irish clergyman Robert Walsh wrote it off as an inferior rum. Today it is hugely popular and since 2001 a protected name. Told by SNL. | [SNL:cachaça]
+BRANDS: Cachaca 51, Ypioca, Pitu?, Sagatiba?, Leblon?, Velho Barreiro?, Germana?, Abelha?
+
+TYPE: Tequila
+LEAD: Mexican spirit from one plant, the blue Weber agave, grown in a protected area. | [CRT]
+MADE: The agave hearts are cooked to turn the starch into sugar, shredded or milled, fermented and distilled. Aged classes rest in oak. | [CRT] | Corrected 2026-12-26: it is fructans and not starch, and cooking gives mostly fructose. https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00324/full and https://doi.org/10.1016/j.foodchem.2007.10.028 (abstract)
+RULES: 35-55 %. At least 51 % of the sugar from blue agave, unless it says 100 % agave. Reposado at least 2 months, añejo 1 year, extra añejo 3 years; añejo casks at most 600 litres. Sweeteners, colour and flavour may be added. | [NOM6]
+WORDS (all [NOM6]):
+- 100% de agave: all sugar from blue agave, bottled in the area.
+- blanco / plata / silver: under 2 months in oak at most.
+- joven / oro / gold: blanco mellowed with additives or mixed with aged tequila; no age promise.
+- reposado: at least 2 months in oak.
+- añejo: at least 1 year.
+- extra añejo: at least 3 years.
+TASTE: sweet cucumber, agave (blanco); wood (reposado); coffee, eucalyptus (añejo) | [SNL:tequila]
+SERVE: Often neat with salt and lemon, or in a Margarita or Tequila Sunrise. | [SNL:tequila]
+STORY:
+1. Mexicans already made pulque, a fermented agave drink. The Spaniards brought distilling in the 16th century, and something like today's tequila followed. Told by the Tequila Regulatory Council. | [CRT]
+2. A bottle can be 5 to 8 years in the making, counted from the field. Told by the same council. | [CRT]
+BRANDS: Jose Cuervo, Sauza, Don Julio, Olmeca, El Jimador, Herradura, 1800, Espolon, Casamigos, Patron (MIXED), Sierra?, La Chica?, Pasote?, Cazadores?, Fortaleza?, Ocho?, Milagro?
+
+TYPE: Mezcal
+LEAD: Mexican agave spirit that may use many kinds of agave, wild or cultivated. | [NOM70]
+MADE: The agave is cooked, crushed, fermented and distilled. Artisanal mezcal is cooked in pits or masonry ovens and distilled over direct fire. Ancestral mezcal uses pit ovens and clay pot stills. | [NOM70]
+RULES: 35-55 %. Three categories: Mezcal, Artesanal, Ancestral. Reposado 2-12 months in wood; añejo over 12 months in wood casks under 1000 litres; madurado en vidrio over 12 months in glass. | [NOM70]
+WORDS (all [NOM70]):
+- joven / blanco: nothing done after distilling.
+- artesanal: traditional equipment, direct fire.
+- ancestral: the strictest method, clay pot.
+- madurado en vidrio: rested over a year in glass.
+- destilado con: distilled with something added, such as turkey breast (pechuga) or plums.
+- abocado con: flavour added afterwards, such as maguey worm or honey.
+TASTE: earthy, smoke, roast agave, black pepper (from one bottling) | [DD:beer-wine-spirits/5018/del-maguey-vida-clasico-mezcal]
+SERVE: In Mexico generally neat, with orange slices and salt mixed with chili and ground larvae. | [W:Mezcal]
+STORY:
+1. Some mezcal is distilled with a turkey or chicken breast, or with rabbit, mole or plums, and the official standard says so. Told by the Mexican standard. | [NOM70]
+2. Some kinds of mezcal are known for having a larva in the bottle; tequila is a different drink. Told by Lex, the Danish encyclopedia. | [LEX:tequila]
+BRANDS: Del Maguey, Montelobos?, Ilegal?, Los Amantes?, Alipus?, Creyente?, 400 Conejos?, Monte Alban?
+
+TYPE: Bitter and amaro
+LEAD: Drinks where bitterness leads, from herbs, roots and bark. | [EU] [SNL:bitter]
+MADE: Alcohol is flavoured with botanicals such as gentian, wormwood or cinchona, often by steeping. Amari are sweetened and often aged. | [DD:beer-wine-spirits/category/1211/amari]
+RULES: EU "bitter": predominantly bitter, at least 15 %. Bitter liqueurs may also use the word. "Amaro" has no legal definition in the EU. | [EU] [DD:beer-wine-spirits/category/1211/amari]
+Neat or mixing: Amari are traditionally drunk chilled and neat after food, or with tonic and ice before it [DD:beer-wine-spirits/category/1211/amari]. Campari is an aperitif, often with soda or juice, or in a Negroni [SNL:Campari]. Gammel Dansk is drunk with coffee or beer and at celebrations [https://gammeldansk.dk/en/gammel-dansk-bitter-dram]. Cocktail bitters such as Angostura are used by the dash [https://angosturabitters.com/our-story/].
+WORDS:
+- amaro (plural amari): Italian bittersweet liqueur. [DD:beer-wine-spirits/category/1211/amari]
+- Fernet: a particularly bitter amaro. (same)
+- rabarbaro / carciofo: made with rhubarb / artichoke. (same)
+- aromatic bitters: concentrate for dashing into drinks and food. [https://angosturabitters.com/our-story/]
+TASTE: herbs, liquorice, citrus peel, spice, cola, chocolate, aniseed | [DD:beer-wine-spirits/category/1211/amari] [DD:beer-wine-spirits/308/jagermeister]
+SERVE: See "Neat or mixing". Jägermeister is often taken as a frozen shot. | [DD:beer-wine-spirits/308/jagermeister]
+STORY:
+1. Many amari began in monasteries or pharmacies and were sold as tonics in the 1800s. Told by Difford's Guide. | [DD:beer-wine-spirits/category/1211/amari]
+BRANDS: Jagermeister, Campari, Fernet Branca, Gammel Dansk, Underberg, Averna, Cynar, Montenegro, Ramazzotti, Braulio, Lucano, Unicum, Suze, Becherovka, Aperol, Peychaud's, Dr. Nielsen?, Balder?, Valhalla?, Original Bitter?, Sarti?
+
+TYPE: Cream liqueur
+LEAD: A liqueur with dairy cream or milk, and therefore with a limited life. | [EU] [DD:encyclopedia/3911/bws/irish-cream-liqueur-and-other-whiskey-cream-liqueurs]
+MADE (Irish cream): Fresh cream is blended with Irish whiskey, other alcohol, sugar and flavourings such as cocoa and vanilla. | [IRC] [DD:encyclopedia/3911/bws/irish-cream-liqueur-and-other-whiskey-cream-liqueurs]
+RULES: EU liqueur: at least 15 % and 100 g sweetening per litre; with milk it may be called "cream" plus the flavour. Irish Cream: made on the island of Ireland, at least 15 %, 10 % milk fat, 1 % Irish whiskey, 100 g sugar per litre. | [EU] [IRC]
+WORDS:
+- Irish Cream: protected name, rules above. [IRC]
+- cream (after a flavour): contains milk or milk products. [EU]
+- crème de ...: NOT a cream liqueur. Very sweet (250 g/l) and without milk. [EU]
+TASTE: velvety, chocolate, vanilla, caramel, whiskey, coffee | [DD:encyclopedia/3911/bws/irish-cream-liqueur-and-other-whiskey-cream-liqueurs]
+SERVE: Neat, over ice or in coffee. It tends to curdle with citrus. | (same)
+KEEPS: Usually two years from bottling. Once open, store at 5-22 °C, preferably in the fridge, and follow the use-by date. | (same)
+STORY:
+1. The category is young: Irish cream was first unveiled in Dublin in 1974. Told by the official technical file. | [IRC]
+BRANDS: Baileys, Sheridan's, Amarula, Dooley's, Carolans, Saint Brendan's, Kerrygold, Coole Swan, RumChata, Shannon's?, Five Farms?, Fjording?
+
+TYPE: Egg liqueur
+LEAD: A liqueur thick with egg yolk and sugar. | [EU]
+MADE: Alcohol (traditionally brandy) is blended with egg yolk, sugar and usually vanilla. | [DD:encyclopedia/59/bws/advocaat]
+RULES: EU egg liqueur / advocaat: at least 14 %, 140 g egg yolk and 150 g sugar or honey per litre. "Liqueur with egg": at least 15 % and only 70 g yolk. | [EU]
+WORDS:
+- advocaat / avocat / advokat: the full egg liqueur. [EU]
+- liqueur with egg: half the minimum yolk. [EU]
+- eggelikør: the same as advocaat. [SNL:eggelikør]
+- Eierlikör: German for advocaat. [DD:encyclopedia/59/bws/advocaat]
+TASTE: custard, vanilla, creamy, brandy, cooked yolk | [DD:beer-wine-spirits/1124/warninks-advocaat-liqueur]
+SERVE: Eaten or drunk as aperitif or digestif, sometimes with whipped cream, or as a topping on waffles and ice cream [W:Advocaat]. A classic drink is the Snowball [DD:encyclopedia/59/bws/advocaat].
+KEEPS: Once open, keep in the fridge and use within six months (said of Warninks). | [DD:beer-wine-spirits/1124/warninks-advocaat-liqueur]
+STORY:
+1. One explanation: Dutch colonists drank a mix made with avocado, and at home, with no avocados, they used eggs. The origin is unclear. Told by Difford's Guide. | [DD:encyclopedia/59/bws/advocaat]
+2. The rival explanation: the name is Dutch for "advocate", because it was seen as a lawyer's drink. Told by the same page, citing the Oxford English Dictionary. | (same)
+BRANDS: Warninks, Verpoorten, Vov, Zabov, Kremgull?, Roros Eggelikor?
+
+TYPE: Coffee and cocoa liqueur
+LEAD: A sweet liqueur that tastes of roasted coffee or cocoa beans. | [SNL:kakaolikør] [DD:beer-wine-spirits/248/kahlua-coffee-liqueur]
+MADE: Brown cocoa liqueur is roasted beans steeped in alcohol; white is the extract distilled. Kahlúa, as an example of coffee liqueur, blends coffee, water, cane spirit, vanilla and caramel. | [SNL:kakaolikør] [DD:beer-wine-spirits/248/kahlua-coffee-liqueur]
+RULES: General EU liqueur rules: at least 15 % and 100 g sweetening per litre. "Crème de" needs 250 g. | [EU]
+WORDS:
+- crème de (cacao, café): extra sweet, no milk. [EU]
+- liqueur: at least 100 g sweetening per litre. [EU]
+- brown / white (cacao): steeped / distilled. [SNL:kakaolikør]
+TASTE: coffee, dark chocolate, vanilla, mocha | [DD:beer-wine-spirits/248/kahlua-coffee-liqueur]
+SERVE: Neat over ice, or with milk, lemonade or cola. | (same)
+BRANDS: Kahlua, Tia Maria, Borghetti, Mr Black, Mozart, Godiva
+
+TYPE: Orange liqueur (triple sec, curaçao)
+LEAD: Liqueur flavoured with orange peel; triple sec is the clear, sharp one and curaçao often adds spices. | [DD:beer-wine-spirits/category/176/triple-sec-liqueurs]
+MADE: Dried peel is steeped in neutral alcohol, often from sugar beet, redistilled, then blended with alcohol, water and sugar. | (same)
+RULES: No category of its own in EU Annex I; liqueur rules apply (15 %, 100 g), and citrus liqueurs may use only natural flavourings. US: "Triple Sec" and "Curaçao" are orange liqueurs with at least 2.5 % sugar by weight. | [EU] [CFR]
+WORDS:
+- triple sec: clear orange liqueur, typically 20-40 %; no legal quality promise. [DD:beer-wine-spirits/category/176/triple-sec-liqueurs]
+- curaçao (with a colour): orange liqueur; the colour is in the name. [CFR]
+- dry (US liqueurs): under 10 % sugar. [CFR]
+TASTE: zesty orange, lemon, spice, bitter peel | [DD:beer-wine-spirits/868/cointreau-lunique]
+SERVE: Neat over ice, but more often in cocktails. | [DD:beer-wine-spirits/category/176/triple-sec-liqueurs]
+STORY:
+1. On Curaçao the Laraha, a local orange, gives its peel to the liqueur. Senior & Co. began making it in 1896 in a drugstore. Told by the maker (curacaoliqueur.com/brand). | https://curacaoliqueur.com/brand
+2. Cointreau claims it coined "triple sec" for its three kinds of peel; others read it as triple distillation. Cointreau later took the words off its own label. Told by Difford's Guide. | [DD:beer-wine-spirits/category/176/triple-sec-liqueurs]
+BRANDS: Cointreau, Grand Marnier, Combier, Senior, Pierre Ferrand?
+
+TYPE: Fruit, berry, nut and herb liqueur
+LEAD: Sweet spirit drinks that take their taste from what was put in them. | [EU] [SNL:likør]
+MADE: Alcohol or a spirit is sweetened and flavoured, by steeping or distilling the fruit, herbs or other material. | [EU] [SNL:likør]
+RULES: EU: at least 15 % and 100 g sweetening per litre (cherry 70 g, gentian and wormwood 80 g). Cloudberry, arctic bramble, lingonberry, bilberry and sea buckthorn liqueurs may use only natural flavourings. Sloe gin and maraschino have their own minimums. | [EU]
+WORDS (all [EU]):
+- crème de + fruit: at least 250 g sweetening per litre.
+- crème de cassis: blackcurrant, over 400 g.
+- sloe gin: sloes steeped in gin, at least 25 %.
+- maraschino: colourless marasca cherry, at least 24 %.
+- nocino: green walnuts, at least 30 %.
+- cherry brandy / apricot brandy: a liqueur, despite the word brandy.
+TASTE: sweet, aromatic, distinctive (cloudberry) | [SNL:molte]. THIN: no good source for the whole group.
+SERVE: Limoncello is served chilled after dinner [W:Limoncello]. Amaretto is drunk alone, in mixed drinks or in coffee [W:Amaretto]. Strengths run about 25-30 % for fruit and 40-55 % for herb liqueurs [SNL:likør].
+Note on multelikør: cloudberry liqueur is made both industrially and at home. | [SNL:molte]
+STORY:
+1. Cloudberries are the one exception to free berry picking in Norway: in Nordland, Troms and Finnmark a landowner may forbid taking them away, but you may still eat them on the spot. Told by lokalhistoriewiki. | https://lokalhistoriewiki.no/Molte
+2. The first herb liqueurs came from medieval monks, who made them as medicine; Bénédictine and Chartreuse carry that tradition. Told by Lex. | [LEX:likør]
+BRANDS (fruit, berry): Lapponia, Passoa, Malibu, Midori, Pisang Ambon, Chambord, Heering, Soho, Kwai Feh, Xante?, Sourz?, Peachtree?, Limoncello (a word, not a brand)
+BRANDS (nut): Disaronno, Frangelico, Amaretto (word), Dolce d'Oro?
+BRANDS (herb, spice, other): Drambuie, Benedictine, Chartreuse, Strega, Licor 43, St Germain, Southern Comfort, Fireball, Minttu, St. Hallvard?, Brimi?, Hot n'Sweet?, Fisk?, Wild Garden?
+
+TYPE: Anise spirits and absinthe
+LEAD: Spirits that taste of anise and often turn milky with water. | [EU] [SNL:ouzo]
+MADE: Alcohol is flavoured with anise, star anise or fennel by steeping or distilling; pastis also has liquorice root. Turkish rakı is twice-distilled grape pomace spirit with aniseed. | [EU] [W:Rakı]
+RULES: EU: pastis at least 40 % with liquorice and under 100 g sweetening; pastis de Marseille 45 %; distilled anis 35 %; sambuca at least 38 %, colourless, 350 g sweetening. Greek law: ouzo at least 37.5 %. Absinthe has no category in Annex I. | [EU] [SNL:ouzo]
+WORDS:
+- pastis de Marseille: stronger (45 %), pronounced anise. [EU]
+- distilled anis: at least 20 % of the alcohol distilled with the seeds. [EU]
+- sambuca: colourless, very sweet anise liqueur. [EU]
+- ouzo: at least 20 % of the alcohol from the flavoured distillate. [SNL:ouzo]
+- arak: in Lebanon an anise grape distillate; elsewhere it can be a different spirit. [SNL:arak]
+TASTE: aniseed, liquorice, fennel | [LEX:pastis] [EU]
+SERVE: Ouzo and pastis with water and ice as aperitif; pastis about 2 parts to 5 of cold water [LEX:pastis] [SNL:ouzo]. Ouzo with meze [W:Ouzo]. Rakı with chilled water [W:Rakı]. Sambuca neat, on ice or with coffee, sometimes with coffee beans in the glass [W:Sambuca].
+STORY:
+1. French soldiers in Algeria from the 1830s were given wormwood against fever and took to mixing it with wine. Back home they kept asking for "a green". Told by the Science History Institute. | [SHI]
+2. Arak was once much used in Norway to make punsch, and still is in Sweden. Told by SNL. | [SNL:arak]
+Extra: a distillery was founded in Couvet, Switzerland in 1797 by the Dubieds and Henri-Louis Pernod; Switzerland voted absinthe out in 1908 and lifted the ban in 2005. Historical Dictionary of Switzerland. | [HLS]
+BRANDS: Pernod, Ricard, Pastis 51, Henri Bardouin, Absente, La Fee, Plomari, Yeni Raki, Tekirdag, Efe, Molinari, Ouzo 12?, Sans Rival?, Barbayanni?, Ksarak?, Anis del Mono?
+
+TYPE: Vermouth and aromatised wine
+LEAD: Wine, not spirit: fortified, flavoured with herbs, and in vermouth's case always with wormwood. | [EU251]
+MADE: Wine is sweetened, has alcohol added, and takes flavour from herbs and spices. | [EU251] [TRE]
+RULES: Aromatised wine: at least 75 % wine, 14.5 to under 22 %. Vermouth must be flavoured with Artemisia (wormwood family). | [EU251]
+WORDS:
+- extra-dry: under 30 g sugar per litre. [EU251]
+- dry: under 50 g. [EU251]
+- semi-sweet / sweet: 90-130 g / 130 g or more. [EU251]
+- rosso: Italian, sweet, red-brown, spiced. [SNL:vermut]
+- bianco: white and very sweet. [SNL:vermut]
+- quinquina / americano: other bitter aromatised wines, with quinine or gentian; not vermouth. [EU251]
+TASTE: bitter orange, caramel, honey, grass (from one rosso) | [DD:beer-wine-spirits/2876/martini-rosso-vermouth]
+SERVE: As an aperitif, neat with ice, or in a dry martini or Manhattan. | [LEX:vermouth]
+KEEPS: Once open, keep in the fridge, and no longer than six weeks. | [DD:bws/1252/vermouth/storing-and-serving]
+STORY:
+1. Making vermouth on an industrial scale began in Turin in 1786 with Carpano. Told by the Treccani encyclopedia. | [TRE]
+2. The name comes from German Wermut, wormwood, one of its ingredients. Told by Treccani. | [TRE]
+BRANDS: Martini (MIXED), Cinzano (MIXED), Noilly Prat, Dolin, Carpano, Antica Formula, Cocchi, Punt e Mes, Gancia, Mancino, Lillet, Dubonnet, Byrrh (the last three are aromatised wines, not vermouth), Barbero?
+
+----------------------------------------
+
+MIXED (word on label -> type)
+Bacardi: carta blanca/oro -> rum; spiced, razz, limon, mojito, punch -> flavoured rum drinks
+Havana Club: rum (all ages); Captain Morgan: dark -> rum; spiced, "& cola" -> spiced
+Angostura: aromatic bitters -> bitter; tamboo/spiced -> spiced; amaro -> amaro; otherwise rum
+Bumbu: original -> spiced; cream -> cream
+Patron: silver/reposado/anejo -> tequila; XO cafe -> coffee
+Galliano: vanilla/l'autentico -> herb; ristretto/espresso -> coffee
+Luxardo: sambuca -> anise; limoncello, maraschino -> fruit; aperitivo -> bitter
+Bols / De Kuyper / Vedrenne: advocaat -> egg; curacao, triple sec -> orange; cacao -> coffee; other flavour -> fruit/herb (Bols also genever)
+Martini, Cinzano: bianco/rosso/rosato/extra dry/fiero -> vermouth; asti/prosecco/brut -> sparkling wine
+Jack Daniel's: honey, apple, fire -> liqueur; otherwise whiskey
+Koskenkorva: lemon shot, peach, rhubarb, passionfruit, ginger -> liqueur/flavoured; "long drink"-type and plain vodka are other types
+Fisherstorm: red -> bitter; green -> herb
+Vikingfjord, Smirnoff: ice shot/north -> liqueur; plain -> vodka
+Loitens, Braastad: liqueur/likor/creme -> liqueur; otherwise aquavit/cognac
+Rastoff, Dramm, Sma / Sma Sure, Cuba (Cuba Caramel), Ga-Jol, Frost: shot liqueurs; read the flavour word (caramel, lakrids, sour, raspberry)
+Destillatorens: curacao -> orange; other -> its own word
+Bareksten: hylleblomst -> fruit/herb liqueur; fizz, gin -> other
+
+NOT MY TYPES, or unclear, from the list of names: soju (Jinro, Chum Churum, Good Day), RTD and long drinks (Hartwall, Harahorn, 7 Fjell, Century, Kirow, Ruby Star, Tanqueray G&T, 24 Ice, Flugel, Sma Sure Party-box), Chiyomusubi Yuzu?, Pimm's No. 1?, and the whole "Sterkvin, annen" group (Blossa glogg, Moscatel, Marsala, Pineau, Rivesaltes, Beaumes de Venise): fortified wines, not vermouth. Note: the shop lists Disaronno and Dolce d'Oro under coffee, but amaretto belongs with nut liqueur. Aperol Spritz is an RTD.
+
+BRAND CHECKS: unmarked means the name appeared on a page I fetched (Wikipedia lists and navigation boxes, Difford's, SNL), by automated word match, not read sentence by sentence. It does not prove the brand makes only that type. Matching single common words (ocho, union, sierra, antica) is risky.
+
+MISSING PER TYPE
+Rum: no SERVE (nothing sourced), no KEEPS, no taste source for white rum.
+Rhum agricole: no SERVE, no KEEPS. The MART text is the version published 14 Jan 2021; I did not check that it is still current.
+Spiced: no STORY, no KEEPS.
+Cachaça: no KEEPS. Portaria MAPA 539/2022 itself not read (only the ministry FAQ), so the 2009 decree figures may be superseded in part.
+Tequila: no KEEPS. NOM-006 is the CRT's English translation.
+Mezcal: no KEEPS; TASTE rests on one bottling.
+Bitter: one STORY only; no KEEPS. SNL says Angostura bitters uses angostura bark, other sources say it does not: left out. SNL says rowanberry is the main ingredient of Gammel Dansk, Lex calls rowanberry a rumour: left out.
+Cream: one STORY only.
+Egg: both name stories are contested.
+Coffee: no STORY, no KEEPS.
+Orange: no KEEPS; story 1 is told by a maker.
+Fruit/herb: TASTE thin; no KEEPS; no source for specific multelikør products.
+Anise: no KEEPS; no absinthe legal definition. Sources disagree on the Swiss ban year (1908 vote in HLS, 1910 in SHI and Difford's).
+Vermouth: nothing on Vermouth di Torino or Chambéry labelling.
+Do not reuse from SNL: the tequila article omits Jalisco from the producing states, and the mezcal article names only Agave americana; both conflict with the official standards.
+
+
+
+======== rum, agave, liqueur, vermouth: THE CHECK ========
+
+**Result:** Most figures hold. Real errors: the vermouth TASTE line comes from a beer page, vermouth no longer has to be fortified, one absinthe claim is wrong, two conditions are missing from the EU liqueur minimums, and several brand mappings would mis-sort bottles.
+
+Read as raw HTML or PDF via curl: all cited pages. EU 2019/787 consolidated 02019R0787-20240513 and EU 251/2014 consolidated 02014R0251-20260318 (the latest Cellar listed), at http://publications.europa.eu/resource/celex/<that id>. Brand lookups rest mostly on search summaries.
+
+## Problems
+
+**Vermouth**
+- TASTE: WRONG. File gives "bitter orange, caramel, honey, grass (from one rosso)". The URL served "Thwaites Wainright", an English golden ale, 4.1 % (https://www.diffordsguide.com/beer-wine-spirits/2876/martini-rosso-vermouth, dd_martini.html.txt). Drop the line; I have no replacement.
+- LEAD and MADE: OUTDATED. File says "fortified" and "has alcohol added". Annex II: vermouth is aromatised wine "to which alcohol may have been added". Use "Wine flavoured with herbs, always including wormwood; often fortified".
+- RULES: incomplete. 75 % and 14.5 to under 22 % hold (plus total strength at least 17.5 %), but de-alcoholised versions may be lower (Art. 3(5)).
+- WORDS: the sugar limits hold (semi-dry 50 to under 90 g is missing). Americano is defined by wormwood and gentian, not "quinine or gentian" alone for the pair. Use "quinquina: quinine; americano: wormwood and gentian".
+
+**Anise and absinthe**
+- STORY 1: WRONG. File says soldiers back home kept asking for "a green". SHI says soldiers brought the taste home and named it "une verte", and civilians began asking for "a green" (https://www.sciencehistory.org/stories/magazine/the-devil-in-a-little-green-bottle-a-history-of-absinthe/).
+- WORDS ouzo: UNSUPPORTED. File says 20 % "of the alcohol". SNL says it must contain at least 20 % "ouzo-gjær" and gives no alcohol basis (https://snl.no/ouzo). Use "at least 20 % distillate".
+
+**Fruit, berry, nut, herb**
+- RULES: WRONG (conditions dropped). 70 g applies only to cherry or sour cherry liqueur whose alcohol is exclusively cherry spirit. 80 g applies only to liqueur flavoured exclusively with gentian or similar, or wormwood (cat. 33).
+- STORY 1: incomplete. You may eat cloudberries on the spot "i rimelege mengder" (in reasonable amounts) (https://lokalhistoriewiki.no/Molte).
+- TASTE: "sweet" UNSUPPORTED. SNL says aromatic and distinctive (https://snl.no/molte).
+
+**Rhum agricole**
+- STORY 1: UNSURE. The 1884-1896 account is there, but the same specification says the first agricultural rums are reported at the very start of the 19th century (Fonds Préville, Macouba). Use "which made rhum agricole take off", not "started".
+
+**Cachaça**
+- RULES and WORDS envelhecida: OUTDATED (incomplete). Portaria 539/2022: at least 50 % aged in wood, in vessels of at most 700 L, at least 1 year. 38-48 %, up to 6 g and over 6 to under 30 g "adoçada" still hold. Read from an unofficial copy (https://legislacao.regoola.io/portaria-mapa-no-539-de-26-de-dezembro-de-2022); the official gazette answered 403.
+- TASTE: "stronger than rum" is misleading. SNL says stronger flavour ("kraftigere smak"), not strength.
+
+**Orange**
+- WORDS triple sec "no legal quality promise": UNSUPPORTED. The Difford's page does not say it. Cut it.
+
+**Bitter**
+- WORDS aromatic bitters "concentrate": UNSUPPORTED. The Angostura page does not use the word; it does support adding a dash.
+
+## What holds
+- Rum OK: LEAD, MADE, RULES, WORDS, TASTE, both STORIES (Nelson told as legend).
+- Rhum agricole OK: LEAD, MADE, RULES, all WORDS ages (blanc 6 weeks, élevé sous bois 12 months, vieux and VO 3, VSOP 4, XO 6, vintage 6), TASTE, STORY 2. A search found no later amendment to the 2020 specification.
+- Spiced OK: LEAD, MADE, RULES, WORDS, TASTE, SERVE.
+- Cachaça OK: LEAD, MADE, SERVE, both STORIES, other WORDS.
+- Tequila OK: LEAD, MADE, RULES, WORDS, TASTE, SERVE, both STORIES. I found no replacement for NOM-006-SCFI-2012 (search only).
+- Mezcal OK: LEAD, MADE, RULES (2-12 months, over 12 months, under 1000 L, glass), WORDS, TASTE, SERVE, STORIES. I did not check for NOM-070 amendments.
+- Bitter OK: LEAD, MADE, RULES, TASTE, SERVE, STORY.
+- Cream OK: all fields; the 1974 story is told as fact.
+- Egg OK: all fields; both stories are hedged.
+- Coffee OK: all fields.
+- Orange OK: LEAD, MADE, RULES, other WORDS, TASTE, SERVE, both STORIES (first told by the maker).
+- Fruit/herb OK: LEAD, MADE, WORDS (cassis over 400 g, sloe gin 25 %, maraschino 24 %, nocino 30 %), SERVE, STORY 2.
+- Anise OK: LEAD, MADE, RULES, other WORDS, TASTE, SERVE, STORY 2, HLS extra. Rakı MADE is a simplification: Wikipedia quotes the law as grape distillate (suma), possibly mixed with other agricultural alcohol.
+- Vermouth OK: KEEPS, SERVE, both STORIES.
+
+## BRANDS and MIXED problems
+- Kremgull: WRONG type. Sources call it a vegan cream liqueur, not egg (search summary of aperitif.no and vinarena.no). Move to cream.
+- Pierre Ferrand: a cognac house that also makes Dry Curaçao. Do not map the name to orange.
+- Havana Club: WRONG as "rum (all ages)". "Cuban Spiced" is a 35 % spirit drink (https://havana-club.com/en-gb/our-rums/cuban-spiced/). Spiced -> spiced.
+- Bumbu: add XO -> rum.
+- Don Papa: mixed. Sources differ by bottling (7 is sold as rum, Baroko and Masskara as spirit drinks).
+- Plantation/Planteray: also flavoured (Stiggins' Pineapple). "Plantation" is an ordinary word.
+- Ramazzotti and Galliano also make sambuca: sambuca -> anise.
+- Mozart: a chocolate cream liqueur, so cream rather than coffee/cocoa.
+- Pernod: a maker field "Pernod Ricard" would catch unrelated brands (Havana Club, Ramazzotti). Match it only in the product name.
+- Martini also appears in cocktail names (espresso martini).
+- Ordinary words that can catch other bottles: 1800 (any year), Senior, Sierra, Ocho (Spanish "eight", as in age names), Fortaleza, Milagro, Montenegro, Ilegal, Abuelo, Original Bitter, Balder, Valhalla, Fisk, Wild Garden.
+
+## Corrected BRANDS
+Unmarked names come from the file; I did not re-verify them. `+` marks a "?" name I confirmed in this run.
+- Rum: Zacapa, Diplomatico, Panamonte, Appleton, Mount Gay, El Dorado, Brugal, Barcelo, Matusalem, Pusser's, Myers's, Wray & Nephew, Flor de Cana, Abuelo, Foursquare, Botran, Santa Teresa, Pampero, Cacique, Doorly's+, Goslings+ (Plantation, Planteray, Havana Club as above)
+- Agricole: Clement, Neisson, Trois Rivieres, La Mauny, Bally, Saint James, Dillon, La Favorite, Damoiseau, Bologne, J.M+
+- Spiced: Kraken, Sailor Jerry+ (Captain Morgan, Bumbu via MIXED)
+- Cachaça: Cachaca 51, Ypioca, Pitu+, Sagatiba+, Leblon+, Velho Barreiro+, Germana+, Abelha+
+- Tequila: Jose Cuervo, Sauza, Don Julio, Olmeca, El Jimador, Herradura, Espolon, Casamigos, Cazadores+
+- Mezcal: Del Maguey, Montelobos+, Los Amantes+, Alipus+, Creyente+, 400 Conejos+
+- Bitter: the file's unmarked list, without Ramazzotti when the label says sambuca
+- Cream: the file's unmarked list, Fjording, Kremgull+, Mozart
+- Egg: Warninks, Verpoorten, Vov, Zabov, Roros Eggelikor+
+- Coffee: Kahlua, Tia Maria, Borghetti, Mr Black, Godiva (cream content unconfirmed)
+- Orange: Cointreau, Grand Marnier, Combier
+- Fruit/nut/herb: the file's unmarked lists, St. Hallvard+, Hot n'Sweet+
+- Anise: the file's unmarked names (Pernod as above)
+- Vermouth: the file's list without Barbero
+
+## Not established
+- UNSURE, leave out: Depaz, HSE, La Chica, Pasote, Monte Alban, Dr. Nielsen, Balder, Valhalla, Original Bitter, Sarti, Shannon's, Five Farms, Dolce d'Oro, Xante, Sourz, Peachtree, Brimi, Fisk, Wild Garden, Ouzo 12, Sans Rival, Barbayanni, Ksarak, Anis del Mono, Barbero.
+- Sierra, Ocho, Fortaleza, Milagro exist as tequilas (search summaries); I left them off only because of the word risk.
+- Search results included Vinmonopolet product pages. I did not open any, but the summaries quoted them (St. Hallvard, Hot n'Sweet, Fjording, Røros, KremGull). For KremGull I searched again with that site blocked.
+

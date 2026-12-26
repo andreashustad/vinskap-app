@@ -1,0 +1,518 @@
+/* The world is the cabinet itself: dark interior, oak shelf edges, white shelf labels. Only those two materials and the photos carry color. */
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Newsreader; src: url(fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --bg: #141415;
+  --card: #1b1b1d;
+  --raised: #262629;
+  --line: rgb(237 237 237 / 0.1);
+  --text: #ededed;
+  --soft: #a9a9ae;
+  --muted: #8d8d93;
+  --oak: #d3a56c;
+  --red: #b0405a;
+  --white: #e4d48e;
+  --spark: #8fb0a3;
+  --rose: #dc8f86;
+  --sweet: #b98a3c;
+  --free: #9ab25f;
+  --unknown: #6f6f76;
+  --oak-top: #c89a63;
+  --oak-low: #a97c48;
+  --label: #f4f1ea;
+  --ink: #1c1a18;
+  --bar: 5.5rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 220ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom)); }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 "Instrument Sans", system-ui, sans-serif;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+main, header { max-width: 36rem; margin-inline: auto; padding-inline: max(1.25rem, env(safe-area-inset-left)); }
+.wide main, .wide header { max-width: 72rem; }
+.task header { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: 0.5rem; align-items: center; }
+.task h1 { font-size: 1.5rem; }
+main { padding-bottom: 2rem; }
+.docked main { padding-bottom: calc(var(--bar) + 2rem + env(safe-area-inset-bottom)); }
+
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: max(1.5rem, env(safe-area-inset-top)); padding-bottom: 1rem; }
+header p { margin: 0; color: var(--soft); text-align: right; }
+header h1 + p { margin-left: auto; }
+.cog { display: grid; place-items: center; align-self: center; width: 2.75rem; height: 2.75rem; margin: 0 -0.75rem 0 -0.625rem; border-radius: 0.75rem; color: var(--soft); }
+.cog + .cog { margin-left: -0.5rem; }
+.book { flex: none; align-self: center; margin-left: auto; }
+.cog { flex: none; }
+.book svg { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 22rem) { .book svg { display: none; } }
+.cog:hover { color: var(--text); }
+h1, h2, h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: 2.25rem; line-height: 1.15; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 2rem 0 0.75rem; }
+p { margin: 0.75rem 0; text-wrap: pretty; }
+a { color: inherit; }
+small { font-size: 0.875rem; color: var(--soft); }
+img { display: block; max-width: 100%; }
+svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--oak); outline-offset: 3px; }
+
+/* Controls */
+button, input, select, .button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--raised); }
+button, .button, summary, .camera { cursor: pointer; touch-action: manipulation; transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
+button:active, .button:active, .camera:active { transform: scale(0.98); }
+button, .button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.5rem 1rem; font-weight: 500; text-decoration: none; }
+.big { width: 100%; min-height: 3.5rem; font-size: 1.0625rem; font-weight: 600; }
+.primary { background: var(--text); color: #171717; border-color: transparent; }
+.quiet { padding-inline: 0; background: none; border-color: transparent; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
+@media (hover: hover) {
+  button:hover, .button:hover { background: #313135; }
+  .primary:hover { background: #ffffff; }
+  .quiet:hover { background: none; color: var(--text); }
+}
+.stack { display: grid; gap: 0.5rem; margin-top: 1.5rem; }
+.stack > form, .pair > form { display: grid; }
+.pair { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; }
+.notice { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; margin: 0 0 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
+.notice > form { margin-left: auto; }
+.notice p { margin: 0; }
+a.notice { text-decoration: none; font-weight: 500; }
+a.notice::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin-left: auto; border: solid var(--soft); border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
+
+/* The white label from the shelf edge marks a shelf everywhere. */
+.tag { display: inline-block; padding: 0 0.5rem; border-radius: 0.125rem; background: var(--label); color: var(--ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.25rem; white-space: nowrap; }
+
+/* Home: one row per wine. */
+.split { display: block; width: 100%; height: 0.375rem; border-radius: 0.1875rem; stroke: none; }
+.split rect { fill: var(--unknown); }
+.split .red { fill: var(--red); }
+.split .white { fill: var(--white); }
+.split .spark { fill: var(--spark); }
+.split .rose { fill: var(--rose); }
+.split .strong { fill: var(--oak); }
+.split .sweet { fill: var(--sweet); }
+.split .free { fill: var(--free); }
+.dot { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--unknown); }
+.dot.red { background: var(--red); }
+.dot.white { background: var(--white); }
+.dot.spark { background: var(--spark); }
+.dot.rose { background: var(--rose); }
+.dot.strong { background: var(--oak); }
+.dot.sweet { background: var(--sweet); }
+.dot.free { background: var(--free); }
+.types { display: flex; flex-wrap: wrap; gap: 0 clamp(0.375rem, 2.2vw, 1.25rem); margin: 0.25rem 0; color: var(--soft); font-size: clamp(0.8125rem, 3.4vw, 0.875rem); }
+.types a { display: inline-flex; align-items: center; gap: clamp(0.25rem, 1.3vw, 0.375rem); min-height: 2.75rem; text-decoration: none; }
+.types a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: 0.375em; }
+.types b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.search { display: flex; align-items: center; gap: 0.625rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--raised); color: var(--soft); }
+.search:focus-within { outline: 2px solid var(--oak); outline-offset: 2px; }
+.search input { flex: 1; min-width: 0; min-height: 3rem; border: 0; background: none; color: var(--text); outline: 0; }
+/* On phones from 384 px wide the types and the sorting each fit on one line. On 360 px only the sorting does. */
+.sort { --side: clamp(0.4375rem, 2.2vw, 0.6875rem); display: flex; flex-wrap: wrap; gap: 0.25rem clamp(0.125rem, 0.6vw, 0.25rem); margin: 0.5rem calc(-1 * var(--side)) 0.25rem; }
+.sort a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 var(--side); border-radius: 0.625rem; color: var(--soft); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
+.sort a[aria-current] { background: var(--raised); color: var(--text); }
+.group h2 { margin: 1.25rem 0 0; font: inherit; }
+.group h2 a { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; border-bottom: 2px solid rgb(211 165 108 / 0.45); color: var(--soft); font-size: 0.875rem; text-decoration: none; }
+.wines { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
+.wines a { display: grid; grid-template-columns: 2.75rem 1fr auto; align-items: center; gap: 0.625rem; height: 100%; min-height: 4.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.pic { width: 2.75rem; height: 3.5rem; border-radius: 0.5rem; overflow: hidden; background: var(--card); }
+/* The label fills the tile: the hand and the shelves behind the bottle are cut away. */
+.pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; scale: 1.5; }
+.what { min-width: 0; }
+.what small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem; line-height: 1.25rem; }
+.kind { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+.kind .dot { width: 0.5rem; height: 0.5rem; }
+.what strong { display: block; font: 400 1.25rem/1.2 Newsreader, Georgia, serif; text-wrap: balance; }
+.what em { font-style: normal; color: var(--oak); font-variant-numeric: lining-nums; white-space: nowrap; }
+.where { display: grid; justify-items: end; gap: 0.25rem; }
+.where b { font: 400 1.75rem/1 Newsreader, Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+.where b span { font: 400 0.8125rem/1 "Instrument Sans", system-ui, sans-serif; color: var(--soft); }
+
+/* What was drunk. The question on the front page, the list, and one row per person with five glasses. */
+.ask { margin: 0 0 1.25rem; padding: 0.875rem 1rem 0.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+.ask .row { min-height: 0; padding: 0 0 0.75rem; }
+.ask strong, .ask label, .drunk strong { display: block; font: 400 1.375rem/1.2 Newsreader, Georgia, serif; text-wrap: balance; }
+.ask em, .drunk em { font-style: normal; color: var(--oak); font-variant-numeric: lining-nums; }
+.who { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.375rem 0; border-top: 1px solid var(--line); font-weight: 500; }
+.five { display: flex; flex: none; margin-right: -0.375rem; }
+.five button { width: clamp(2.25rem, 11vw, 2.75rem); padding: 0; border: 0; background: none; color: var(--muted); }
+.five svg { width: 1.75rem; height: 1.75rem; }
+.five .on { color: var(--oak); }
+.five .on .wine { fill: currentColor; stroke: none; }
+.feet { display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
+.cols { display: flex; justify-content: flex-end; gap: 0.625rem; padding: 0.25rem 0 0.5rem; border-bottom: 2px solid rgb(211 165 108 / 0.45); color: var(--soft); font-size: 0.8125rem; }
+.cols span, .drunk b { flex: none; width: 3.25rem; text-align: center; white-space: nowrap; }
+.drunk { margin: 0; padding: 0; list-style: none; }
+.drunk a { display: flex; align-items: center; gap: 0.625rem; min-height: 4.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.drunk .pic { flex: none; }
+.drunk .what { flex: 1; }
+.drunk b { font: 400 1.75rem/1 Newsreader, Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+.drunk .top { color: var(--oak); }
+.drunk .none { color: var(--muted); }
+.said { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.said li { padding: 0.25rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+.said .who { border: 0; }
+.said p { margin: 0; font: 400 1.1875rem/1.35 Newsreader, Georgia, serif; }
+.said details { margin: 0; }
+.said + .big { margin-top: 0.75rem; }
+.line { display: flex; gap: 0.5rem; padding-bottom: 0.75rem; }
+.line input { flex: 1; min-width: 0; padding: 0.25rem 0.75rem; }
+.ask label + .line { margin-top: 0.625rem; }
+.count + .ask { margin-top: 1rem; }
+.why { display: block; margin: 0.25rem 0 0.375rem; font-size: 0.9375rem; line-height: 1.4; }
+
+/* Words about a wine, "Drukket før" on its page, and the shopping list. */
+.drunk a { flex-wrap: wrap; }
+.words { flex-basis: 100%; padding: 0 0 0.25rem 3.375rem; font: 400 1.0625rem/1.35 Newsreader, Georgia, serif; overflow-wrap: anywhere; }
+.words > span { display: block; }
+.words small { font: 400 0.8125rem/1.35 "Instrument Sans", system-ui, sans-serif; }
+.before h2 { margin: 1rem 0 0; }
+.before ul { margin: 0; padding: 0; list-style: none; }
+.before li a { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.625rem; min-height: 2.75rem; padding: 0.375rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.before .when { flex: 1; color: var(--soft); }
+.before em { font-style: normal; color: var(--oak); font-variant-numeric: lining-nums; }
+.before b { flex: none; width: 3.25rem; text-align: center; font: 400 1.5rem/1 Newsreader, Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+.before .top { color: var(--oak); }
+.before .none { color: var(--muted); }
+.before .words { padding-left: 0; }
+.before + .places, .before + .notice { margin-top: 1rem; }
+.two { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+.two .camera { padding-inline: 1rem; }
+.buy { margin: 0; padding: 0; list-style: none; }
+.buy li { display: flex; align-items: center; gap: 0.75rem; min-height: 4.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.buy .what { flex: 1; overflow-wrap: anywhere; }
+.buy form { flex: none; }
+.buy .pic { display: block; }
+.buy strong a { text-decoration: none; }
+.buy small a { display: inline-block; padding: 0.375rem 0; }
+.gone { margin-top: 1.5rem; }
+.dearer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-top: 0.75rem; }
+.dearer p { margin: 0; }
+.search + .dish { margin-top: 0.75rem; }
+.given { display: block; margin: 0 0 0.375rem; color: var(--oak); font-size: 0.9375rem; line-height: 1.4; }
+.given q { color: var(--text); font: 400 1.0625rem/1.3 Newsreader, Georgia, serif; quotes: "«" "»"; }
+
+/* The two halves of Skapet, and the bottles that are not wine. */
+.seg { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 0.875rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--card); }
+.seg.three { grid-template-columns: repeat(3, 1fr); }
+.seg.four { grid-template-columns: repeat(4, auto); }
+.seg.four a { padding: 0 0.25rem; font-size: clamp(0.8125rem, 3.8vw, 1rem); }
+.seg a { display: grid; place-items: center; min-height: 2.75rem; border-radius: 0.625rem; color: var(--soft); font-weight: 500; text-decoration: none; }
+.seg a[aria-current] { background: var(--raised); color: var(--text); }
+.left { color: var(--soft); font-size: 0.875rem; white-space: nowrap; }
+.left.low { color: var(--oak); font-weight: 600; }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.levels button { flex-direction: column; gap: 0.375rem; min-height: 6.25rem; padding: 0.5rem 0; background: var(--card); font-size: 0.875rem; }
+.levels .on { border-color: var(--oak); background: var(--raised); color: var(--oak); }
+.flask { width: 1.5rem; height: 3rem; color: var(--soft); stroke-width: 2.5; }
+.flask .fill { fill: #c07a2c; stroke: none; }
+.spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.spots button { justify-content: space-between; min-height: 3.75rem; overflow-wrap: anywhere; text-align: left; }
+.spots small { flex: none; }
+.spots .chosen { border-color: var(--oak); }
+
+/* One wine, a reading and a receipt share the large photo. */
+.hero { display: block; margin: 0 -1.25rem; }
+.hero img { width: 100%; height: 52svh; object-fit: cover; object-position: 50% 62%; mask-image: linear-gradient(#000 72%, transparent); }
+/* Where the photo is compared with the text, the whole label must show: no crop and no fade. */
+.hero.low { background: var(--card); }
+.hero.low img { height: 40svh; object-fit: contain; object-position: center; mask-image: none; }
+.hero.low + .name, .hero.low + .notice { margin-top: 0.75rem; }
+.bleed .hero + * { position: relative; margin-top: -2.5rem; }
+.bleed main { padding-top: 0; }
+.name small { display: block; font-size: 1rem; color: #cfcfd3; }
+.name h1, .name h2 { margin: 0; font-size: 2.5rem; line-height: 1.1; }
+.hero.low + .name h2 { font-size: 2rem; }
+.year { margin: 0.25rem 0 0; font: 400 1.75rem/1.25 Newsreader, Georgia, serif; color: var(--oak); font-variant-numeric: lining-nums; }
+.places { display: grid; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.places li { padding: 0.5rem 0.5rem 0.5rem 0.875rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+.place { display: flex; align-items: center; gap: 0.75rem; }
+.place > span:nth-child(2) { flex: 1; color: var(--soft); }
+.place button { border-radius: 0.5rem; }
+.strip { display: flex; gap: 0.375rem; padding: 0.5rem 0 0.375rem; overflow-x: auto; scrollbar-width: none; }
+.strip a { flex: none; border-radius: 0.5rem; }
+.strip img { width: 3.5rem; height: 4.5rem; object-fit: cover; object-position: 50% 58%; border-radius: inherit; }
+.strip a[aria-current] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--oak); margin: 0 0.25rem; }
+.done { margin: 0; color: var(--oak); font-weight: 600; }
+.receipt .hero + * { margin-top: 0.25rem; }
+.status { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; }
+.count { display: block; margin-top: 0.75rem; font-weight: 500; font-size: 1.125rem; }
+
+.guide p { color: var(--text); }
+.scales { display: grid; gap: 0.5rem; margin: 1rem 0; }
+.scales div { display: grid; grid-template-columns: 7rem 1fr; align-items: center; color: var(--soft); }
+.level { height: 0.375rem; border-radius: 0.1875rem; background: linear-gradient(var(--oak), var(--oak)) 0 0 / 100% 100% no-repeat var(--raised); }
+.l1 { background-size: 20% 100%; }
+.l2 { background-size: 40% 100%; }
+.l3 { background-size: 60% 100%; }
+.l4 { background-size: 80% 100%; }
+.guide dl { display: grid; grid-template-columns: 7rem 1fr; margin: 1rem 0; }
+.guide dt, .guide dd { margin: 0; padding: 0.625rem 0; border-top: 1px solid var(--line); }
+.guide dt { color: var(--soft); }
+
+/* Lists */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--line); }
+.list li > form:first-child, .list li > .row { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; justify-content: flex-start; gap: 0.875rem; width: 100%; min-height: 4rem; padding: 0.5rem 0; border: 0; border-radius: 0.5rem; background: none; font-weight: 400; text-align: left; text-decoration: none; }
+.row small { display: block; }
+.notice.row { padding: 0.5rem 1rem 0.5rem 0.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); font-weight: 500; }
+.notice.row.primary { background: var(--text); border-color: transparent; }
+.notice.row.primary small { color: #4a4a4e; }
+.notice small { display: block; }
+.name + .notice, .name + form > .notice { margin-top: 0.75rem; }
+.list + .notice, form + .notice { margin-top: 0.75rem; }
+.row img { width: 3.5rem; height: 4.5rem; object-fit: cover; object-position: 50% 58%; border-radius: 0.5rem; flex: none; }
+.pick { display: grid; gap: 0.5rem; }
+.pick li { border: 0; }
+.pick button strong { display: block; font: 400 1.75rem/1.2 Newsreader, Georgia, serif; font-variant-numeric: lining-nums; }
+.pick .what small { display: flex; }
+.pick .what .tag { margin: 0 0.25rem 0 0; }
+.pick .row { padding: 0.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+
+/* Forms */
+.fields { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 0.5rem 0.875rem; margin: 0.5rem 0 0; }
+.fields + .big { margin-top: 0.75rem; }
+.fields label { color: var(--soft); }
+.fields input, .fields select { width: 100%; min-height: 3rem; padding: 0.25rem 0.75rem; }
+details { margin: 1rem 0; }
+.check { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; margin: 1rem 0; cursor: pointer; }
+.check input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--oak); }
+.check small { display: block; }
+.sure { margin: 0; }
+.sure summary { padding: 0 1rem; color: var(--text); }
+.list li:has(> .sure[open]) { flex-wrap: wrap; padding-bottom: 0.75rem; }
+.sure[open] { flex: 1 0 100%; }
+.sure[open] summary { display: none; }
+#kjop { scroll-margin-top: 50svh; }
+summary { display: flex; align-items: center; min-height: 3rem; color: var(--soft); font-weight: 500; }
+fieldset { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
+legend small { display: block; font: 400 0.875rem/1.4 "Instrument Sans", system-ui, sans-serif; color: var(--soft); }
+legend { padding: 0; margin-bottom: 0.5rem; font: 400 1.375rem/1.25 Newsreader, Georgia, serif; }
+.shelves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.shelf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; min-height: 4rem; padding: 0.375rem 0; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--raised); text-decoration: none; }
+nav .shelf { min-height: 3rem; }
+.shelf b { min-width: 2.25rem; padding: 0 0.5rem; border-radius: 0.125rem; background: var(--label); color: var(--ink); font-size: 1.125rem; font-weight: 600; line-height: 1.625rem; text-align: center; }
+.shelf b { max-width: calc(100% - 0.5rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shelf small { font-size: 0.8125rem; line-height: 1rem; }
+.shelf.empty { opacity: 0.55; }
+/* Oak marks the shelf where the same wine already is. */
+.shelf.same { border-color: transparent; background: linear-gradient(var(--oak-top), var(--oak-low)); }
+.shelf.same small { color: #21170b; font-weight: 600; }
+.shelf.chosen { outline: 2px solid var(--text); outline-offset: 2px; }
+.shelf.whole { grid-column: 1 / -1; }
+nav.shelves { margin-top: 1.5rem; }
+h3 { margin: 1.5rem 0 0.5rem; font: 500 1rem/1.5 "Instrument Sans", system-ui, sans-serif; color: var(--soft); }
+h3 + nav.shelves { margin-top: 0; }
+
+/* More than one place: the names are radio buttons, and only the shelves of the chosen one show. */
+.choice { position: relative; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.choice label { display: flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.6875rem; border-radius: 0.625rem; color: var(--soft); font-weight: 500; cursor: pointer; }
+.choice input:checked + label { background: var(--raised); color: var(--text); text-decoration: underline; text-decoration-color: var(--oak); text-decoration-thickness: 2px; text-underline-offset: 0.375em; }
+.choice label small { color: var(--oak); }
+.choice .shelves { display: none; order: 1; width: 100%; margin-top: 0.25rem; }
+.choice input:checked + label + .shelves { display: grid; }
+.choice input:focus-visible + label, .seg label:focus-within, .step input:focus-visible { outline: 2px solid var(--oak); outline-offset: 2px; }
+
+/* The name of the home can be long: two lines at most, beside the buttons. */
+h1.home { display: -webkit-box; overflow: hidden; min-width: 0; margin-right: auto; font-size: clamp(1.375rem, 6vw, 2rem); line-height: 1.15; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* A long one has a line of its own above the buttons. */
+header:has(> h1.home.long) { flex-wrap: wrap; row-gap: 0.5rem; }
+h1.home.long { flex: 1 0 100%; font-size: 1.75rem; }
+.lead { margin: 0 0 1rem; color: var(--soft); }
+.kinds { display: grid; gap: 0.5rem; }
+.kinds label { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 5.25rem; padding: 0.625rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--raised); font-weight: 500; cursor: pointer; }
+.kinds label:has(:checked) { border-color: var(--oak); }
+.kinds label:focus-within { outline: 2px solid var(--oak); outline-offset: 2px; }
+.kinds small { display: block; font-weight: 400; }
+.placeform:has([value="sted"]:checked) .shelving { display: none; }
+.homes strong { font-weight: 500; }
+.install { display: flex; align-items: flex-start; gap: 0.875rem; margin: 0 0 1.25rem; padding: 1rem; border: 1px solid var(--oak); border-radius: 1rem; background: var(--card); }
+.install[hidden] { display: none; }
+.install img { flex: none; width: 3rem; height: 3rem; border-radius: 0.75rem; }
+.install strong { display: block; font: 400 1.375rem/1.2 Newsreader, Georgia, serif; }
+.install p, .install ol { margin: 0.25rem 0 0.75rem; color: var(--soft); }
+.install ol { padding-left: 1.25rem; }
+.install b { color: var(--text); }
+.install .line { align-items: center; gap: 1rem; padding: 0; }
+.install .line [hidden], .install .android[hidden] { display: none; }
+
+.types-list strong { display: block; font: 400 1.375rem/1.25 Newsreader, Georgia, serif; }
+.types-list .row { justify-content: space-between; min-height: 5rem; }
+.types-list .tag { flex: none; }
+
+/* The places */
+.cabinet { flex: none; width: 2.75rem; height: 4rem; stroke: var(--oak); fill: none; }
+.cabinet rect { fill: var(--card); }
+.placelist .row { min-height: 5.5rem; }
+.placelist strong { display: block; font: 400 1.375rem/1.2 Newsreader, Georgia, serif; }
+.placeform fieldset, .shelving { margin-top: 1.5rem; }
+.placeform > input { width: 100%; min-height: 3.25rem; padding: 0.25rem 0.875rem; }
+.seg label { position: relative; display: grid; place-items: center; min-height: 2.75rem; border-radius: 0.625rem; color: var(--soft); font-weight: 500; cursor: pointer; }
+.seg label:has(:checked) { background: var(--raised); color: var(--text); }
+.step { display: grid; grid-template-columns: 3.5rem 1fr 3.5rem; gap: 0.5rem; }
+.step button { min-height: 3.25rem; padding: 0; font-size: 1.5rem; }
+.step input { min-width: 0; border-color: transparent; background: none; font: 400 2rem/1 Newsreader, Georgia, serif; font-variant-numeric: lining-nums; text-align: center; appearance: textfield; }
+.step input::-webkit-inner-spin-button { display: none; }
+/* What is not wine has a place, but no shelf. */
+.placeform:has([value="annet"]:checked) .shelving { display: none; }
+
+/* The camera buttons stay within reach of the thumb. */
+.dock { position: fixed; inset: auto 0 0; z-index: 1; padding: 0.75rem max(1rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border-top: 1px solid var(--line); background: var(--bg); view-transition-name: dock; }
+.dock nav { display: grid; grid-template-columns: 4rem 1fr 1fr 4rem; align-items: center; gap: 0.5rem; max-width: 34rem; margin: 0 auto; }
+.tab { display: grid; justify-items: center; gap: 0.25rem; padding: 0.375rem 0; border-radius: 0.5rem; color: var(--muted); font-size: 0.8125rem; line-height: 1rem; text-decoration: none; }
+.tab[aria-current] { color: var(--text); }
+.camera { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.75rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--raised); font-size: 1.125rem; font-weight: 600; }
+.camera.primary { background: var(--text); color: #171717; border-color: transparent; }
+.camera.small { min-height: 3rem; font-size: 1rem; font-weight: 500; }
+.camera:focus-within { outline: 2px solid var(--oak); outline-offset: 3px; }
+.cameras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+/* Covers the page from the shutter until the answer is here. */
+.busy .quiet { order: 2; font: 500 1rem/1.5 "Instrument Sans", system-ui, sans-serif; }
+.busy { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 1.25rem; background: rgb(20 20 21 / 0.96); font: 400 1.75rem/1.25 Newsreader, Georgia, serif; }
+.busy p { margin: 0; }
+.busy::after { order: 1; content: ""; width: 9rem; height: 0.25rem; border-radius: 0.125rem; background: linear-gradient(var(--oak), var(--oak)) 0 0 / 40% 100% no-repeat var(--raised); }
+@media (prefers-reduced-motion: no-preference) {
+  .busy::after { animation: sweep 1.4s ease-in-out infinite alternate; }
+  @keyframes sweep { to { background-position: 100% 0; } }
+}
+
+@media (min-width: 48rem) {
+  .hero { margin: 1.5rem 0 0; }
+  .hero img { border-radius: 1rem; }
+}
+
+/* The lexicon. The wine in the glass is seen from above: the core, the middle, the rim and the edge. */
+.glass { --s: 1.25rem; display: block; flex: none; position: relative; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, var(--core) 0 38%, var(--mid) 62%, var(--rim) 88%, var(--edge) 97%); box-shadow: 0 0 0 calc(var(--s) * 0.035) #1d1d20, 0 0 0 calc(var(--s) * 0.043 + 0.5px) rgb(255 255 255 / 0.32); }
+.glass::before, .glass::after { content: ""; position: absolute; border-radius: 50%; rotate: 38deg; background: radial-gradient(closest-side, rgb(255 255 255 / 0.42), transparent); }
+.glass::before { top: 7%; right: 9%; width: 34%; height: 20%; }
+.glass::after { bottom: 13%; left: 15%; width: 16%; height: 7%; opacity: 0.5; }
+.glass.melon { --core: #dcd691; --mid: #e6e2ab; --rim: #efedcb; --edge: #f8f7e4; }
+.glass.riesling { --core: #d9cf74; --mid: #e4dc8e; --rim: #eee9b4; --edge: #f7f5d8; }
+.glass.arneis { --core: #d9c669; --mid: #e4d584; --rim: #eee5ae; --edge: #f7f2d6; }
+.glass.chardonnay { --core: #d8b84c; --mid: #e3c967; --rim: #efdf97; --edge: #f7efc8; }
+.glass.cinsaut { --core: #a3283a; --mid: #b8414e; --rim: #d0686c; --edge: #e6a39f; }
+.glass.pinot-noir { --core: #8f1a2c; --mid: #a72f3c; --rim: #c4555a; --edge: #dd908c; }
+.glass.nebbiolo { --core: #7a1a20; --mid: #96302a; --rim: #bb5a33; --edge: #d58a52; }
+.glass.frappato { --core: #7d1534; --mid: #9a2747; --rim: #bb4c69; --edge: #d78ba0; }
+.glass.grenache { --core: #6f1024; --mid: #8b2032; --rim: #b0434a; --edge: #cf7d76; }
+.glass.tempranillo { --core: #4d0a1a; --mid: #6f1524; --rim: #a53a38; --edge: #c9705a; }
+.glass.graciano { --core: #3c0720; --mid: #5a0f31; --rim: #8c2a55; --edge: #b9688c; }
+.glass.barbera { --core: #2c0512; --mid: #4d0a20; --rim: #9c1f46; --edge: #d4557d; }
+.glass.carignan { --core: #2a0510; --mid: #450a1c; --rim: #74182f; --edge: #a34256; }
+.glass.mourvedre { --core: #230410; --mid: #3c0819; --rim: #661529; --edge: #96394c; }
+.glass.glera { --core: #e2dc9a; --mid: #eae6b2; --rim: #f2efd0; --edge: #faf9e8; }
+.glass.garganega { --core: #dccb72; --mid: #e6d98c; --rim: #f0e8b6; --edge: #f8f4da; }
+.glass.semillon { --core: #dabd55; --mid: #e5cd70; --rim: #f0e09d; --edge: #f8f0cd; }
+.glass.meunier { --core: #87192a; --mid: #a02e38; --rim: #c25a50; --edge: #dc9280; }
+.glass.pinotage { --core: #33061a; --mid: #500e27; --rim: #88263f; --edge: #b85f6a; }
+.glass.touriga-franca { --core: #1e0412; --mid: #360a22; --rim: #641a40; --edge: #9a4268; }
+.glass.sauvignon-blanc { --core: #dfd98f; --mid: #e8e4a8; --rim: #f0edc8; --edge: #f9f8e2; }
+.glass.albarino { --core: #e0d385; --mid: #e9dfa0; --rim: #f1eac2; --edge: #f9f6df; }
+.glass.gruner-veltliner { --core: #d6d583; --mid: #e1e09c; --rim: #ecebc0; --edge: #f7f6de; }
+.glass.pinot-gris { --core: #d9c274; --mid: #e4d08e; --rim: #eee0b2; --edge: #f7f0d8; }
+.glass.chenin-blanc { --core: #dcc566; --mid: #e6d381; --rim: #f0e3aa; --edge: #f8f2d3; }
+.glass.gewurztraminer { --core: #d4ab3a; --mid: #e0be58; --rim: #edd58c; --edge: #f7ebc4; }
+.glass.gamay { --core: #a11d45; --mid: #b8375c; --rim: #d06480; --edge: #e8a5b5; }
+.glass.cabernet-franc { --core: #841a30; --mid: #9f3042; --rim: #bf5a5f; --edge: #dd9b92; }
+.glass.corvina { --core: #7a1526; --mid: #942b36; --rim: #b8524c; --edge: #d6907a; }
+.glass.sangiovese { --core: #64111f; --mid: #82262a; --rim: #ad5038; --edge: #cd8258; }
+.glass.zinfandel { --core: #5a0d22; --mid: #781c30; --rim: #a63d48; --edge: #cb7a76; }
+.glass.nero-davola { --core: #4a0819; --mid: #681327; --rim: #98303e; --edge: #c06869; }
+.glass.merlot { --core: #3c0715; --mid: #5a1020; --rim: #8f2f2c; --edge: #b96648; }
+.glass.cabernet-sauvignon { --core: #26040f; --mid: #420a1d; --rim: #7d1a3c; --edge: #b64a74; }
+.glass.malbec { --core: #1f0418; --mid: #380a2a; --rim: #6d1a52; --edge: #a8467f; }
+.glass.syrah { --core: #1b0314; --mid: #310724; --rim: #5a1444; --edge: #8c3c72; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.chips a { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 1rem 0 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); font-weight: 500; text-decoration: none; }
+.plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: 1.25rem 0.75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.plates a { display: block; text-decoration: none; }
+.plates strong, .spectrum strong { display: block; font: 400 1.375rem/1.2 Newsreader, Georgia, serif; }
+.plates strong { margin-top: 0.625rem; }
+.plate { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 0.375rem; overflow: hidden; background: #f3ecd9; }
+.plate img { width: 100%; height: 100%; object-fit: cover; }
+.dark { background: var(--card) !important; }
+.lands { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1.5rem 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.lands a { display: block; text-decoration: none; }
+.lands img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.75rem; background: var(--card); }
+.lands strong { display: block; margin-top: 0.625rem; font: 400 1.5rem/1.2 Newsreader, Georgia, serif; }
+.guide .terms { grid-template-columns: minmax(7rem, 9rem) 1fr; }
+.guide .terms dt { padding-right: 1rem; color: var(--text); font-weight: 500; }
+.terms dd { color: var(--soft); }
+.plate .glass { --s: 8rem; }
+.spectrum { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.spectrum a { display: flex; align-items: center; gap: 1.125rem; padding: 0.75rem 0.25rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.spectrum .glass { --s: 3.5rem; }
+.spectrum span { min-width: 0; }
+.spectrum small { display: block; line-height: 1.35; }
+.spectrum .tag, .row .tag { margin-left: auto; }
+.row .tag { flex: none; }
+.painting { margin: 0 -1.25rem; }
+.painting img { width: 100%; background: #f3ecd9; }
+.painting figcaption { padding: 0.5rem 1.25rem 0; color: var(--muted); font-size: 0.8125rem; }
+.poured { display: grid; place-items: center; padding: max(2.25rem, env(safe-area-inset-top)) 0 1.5rem; }
+.poured .glass { --s: 17rem; }
+.grape { position: relative; margin-top: 1.25rem; font-size: 3rem; }
+.say { margin: 0.25rem 0 0; color: var(--soft); }
+.say b { color: var(--text); font-weight: 600; }
+.lead { margin: 0.5rem 0 1.25rem; font: 400 1.375rem/1.35 Newsreader, Georgia, serif; }
+.steps { margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 0; border-top: 1px solid var(--line); }
+.steps b { flex: none; align-self: start; width: 3.75rem; font: 400 1.375rem/1.5rem Newsreader, Georgia, serif; color: var(--oak); }
+.steps p { flex: 1; margin: 0; }
+.steps .glass { --s: 4rem; }
+.tell { margin: 1rem 0; padding: 1.125rem 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+.tell h2 { margin: 0; font-size: 1.25rem; color: var(--oak); }
+.tell p { margin: 0.5rem 0; font: 400 1.25rem/1.4 Newsreader, Georgia, serif; }
+.deck { display: flex; max-width: none; height: 100svh; padding: 0; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.deck section { flex: 0 0 100%; display: flex; flex-direction: column; scroll-snap-align: center; scroll-snap-stop: always; overflow-y: auto; padding: max(0.5rem, env(safe-area-inset-top)) max(1.25rem, calc(50vw - 16.75rem)) max(1rem, env(safe-area-inset-bottom)); }
+.deckbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.deckbar .button { color: var(--text); }
+.pictures { flex: 1 0 14rem; display: flex; gap: 0.5rem; min-height: 0; }
+.pictures figure { position: relative; flex: 1; display: grid; place-items: center; min-width: 0; min-height: 0; margin: 0; border-radius: 0.5rem; overflow: hidden; background: #f3ecd9; }
+.pictures img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.pictures .glass { --s: min(15rem, 34vw); }
+.pictures figure:only-child .glass { --s: min(17rem, 60vw, 34svh); }
+.pictures .tag { position: absolute; left: 0.625rem; bottom: 0.625rem; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); }
+.deck h1 { margin: 1.25rem 0 0; }
+.deck p { margin: 0.625rem 0; font-size: 1.125rem; }
+.deck .big { flex: none; margin-top: 0.875rem; }
+@media (prefers-reduced-motion: no-preference) { .deck { scroll-behavior: smooth; } }
+@media (min-width: 48rem) { .painting { margin: 1.5rem 0 0; } .painting img { border-radius: 1rem; } .painting figcaption { padding-inline: 0; } }
+
+/* Prices: the field with "kr" in it, and the page with all of them. */
+.number { font-style: normal; white-space: nowrap; color: var(--soft); }
+.where > .number { font-size: 0.875rem; line-height: 1.75rem; }
+.kr { position: relative; display: block; flex: 1; min-width: 0; }
+.kr input { width: 100%; min-height: 3rem; padding: 0.25rem 2.25rem 0.25rem 0.75rem; text-align: right; font-variant-numeric: tabular-nums; }
+.kr input:user-invalid { border-color: var(--rose); }
+.kr i { position: absolute; top: 50%; right: 0.75rem; translate: 0 -50%; font-style: normal; color: var(--soft); pointer-events: none; }
+.ask.cost p { margin: 0.25rem 0 0.5rem; color: var(--soft); }
+.costs { margin: 1rem 0; padding: 0; list-style: none; }
+.costs li { display: grid; grid-template-columns: 2.75rem 1fr 6.25rem; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.costs img { width: 2.75rem; height: 3.5rem; border-radius: 0.375rem; object-fit: cover; }
+.costs small, .costs label { display: block; }
+.costs label { font: 400 1.1875rem/1.25 Newsreader, Georgia, serif; overflow-wrap: anywhere; }
+.costs em { font-style: normal; color: var(--oak); }
+.costs a, .saved { color: var(--soft); font-size: 0.875rem; }
+.saved { margin-left: 0.5rem; color: var(--oak); }
+
+/* A wine that is saved for an occasion. */
+.keep { color: var(--oak); }

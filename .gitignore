@@ -1,0 +1,12 @@
+*.db
+*.db-*
+*.jpg
+*.jpeg
+*.png
+/vinskap
+/vinskap-arm64
+!web/static/*.png
+!docs/pictures/*.png
+# The pictures in the lexicon are free and belong to the app. Photos of labels stay out.
+!web/static/areas/*.jpg
+!web/static/plates/*.jpg
