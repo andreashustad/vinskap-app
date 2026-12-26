@@ -22,6 +22,11 @@ func drinkURL(id int64) string { return "/annet/" + strconv.FormatInt(id, 10) }
 var drinkKinds = []sorting{{label.Boxed, "Vin på boks"}, {"whisky", "Whisky"}, {"cognac or brandy", "Cognac og brandy"}, {"aquavit", "Akevitt"}, {"gin", "Gin"}, {"rum", "Rom"},
 	{"tequila", "Tequila"}, {"vodka", "Vodka"}, {"liqueur", "Likør"}, {"beer or cider", "Øl og sider"}, {"other spirit", "Annet brennevin"}}
 
+// drinkTypes are the parts of the bar over the list, with names that are short enough for a phone.
+var drinkTypes = map[string]wineType{label.Boxed: {"boxed", "Boks"}, "whisky": {"whisky", "Whisky"}, "cognac or brandy": {"cognac", "Cognac"}, "aquavit": {"aquavit", "Akevitt"},
+	"gin": {"gin", "Gin"}, "rum": {"rum", "Rom"}, "tequila": {"tequila", "Tequila"}, "vodka": {"vodka", "Vodka"}, "liqueur": {"liqueur", "Likør"}, "beer or cider": {"beer", "Øl"},
+	"other spirit": {"other", "Annet"}}
+
 func drinkKind(key string) string {
 	if i := slices.IndexFunc(drinkKinds, func(k sorting) bool { return k.Key == key }); i >= 0 {
 		return drinkKinds[i].Label
@@ -39,7 +44,7 @@ func levelName(level int) string { return levels[store.FullLevel-level].Label }
 
 // drinkMaker and drinkTitle are the small and the large line. Many bottles have only one name.
 func drinkMaker(d store.Drink) string {
-	if d.Name == "" {
+	if d.Name == "" || strings.HasPrefix(strings.ToLower(d.Name), strings.ToLower(d.Maker)) { // Soerlie XO
 		return ""
 	}
 	return pretty(d.Maker)
@@ -134,7 +139,11 @@ func (s *server) drinks(w http.ResponseWriter, r *http.Request, _ int64) error {
 		}
 		return byKind
 	})
+	v.fillDrinkTypes(all, r.URL.Query().Get("type"))
 	for _, d := range all {
+		if v.Type != "" && drinkTypes[d.Kind].Key != v.Type {
+			continue
+		}
 		switch d.Level {
 		case 0:
 			v.Empty = append(v.Empty, d)
@@ -146,6 +155,30 @@ func (s *server) drinks(w http.ResponseWriter, r *http.Request, _ int64) error {
 	}
 	render(w, http.StatusOK, "drinks", v)
 	return nil
+}
+
+// fillDrinkTypes makes the bar: the kinds of the bottles that are not empty, the most common first. A type that is not there counts
+// as none.
+func (v *view) fillDrinkTypes(all []store.Drink, only string) {
+	count := map[string]int{}
+	for _, d := range all {
+		if d.Level > 0 {
+			count[d.Kind]++
+		}
+	}
+	for _, k := range drinkKinds {
+		if n := count[k.Key]; n > 0 {
+			v.Types = append(v.Types, typeCount{wineType: drinkTypes[k.Key], Count: n})
+		}
+	}
+	slices.SortStableFunc(v.Types, func(a, b typeCount) int { return cmp.Compare(b.Count, a.Count) })
+	for i, t := range v.Types {
+		v.Types[i].Start = v.Total
+		v.Total += t.Count
+		if t.Key == only {
+			v.Type = only
+		}
+	}
 }
 
 // drink shows one bottle. Until it has a place, the page is the last step of the intake.

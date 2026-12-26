@@ -432,8 +432,11 @@
 <main>
 {{template "waits" .}}
 {{template "halves" "annet"}}
-{{if .Drinks}}{{$sort := .Sort}}<label class="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="search" type="search" placeholder="Søk i {{len .Drinks}} {{if eq (len .Drinks) 1}}flaske{{else}}flasker{{end}}" aria-label="Søk etter navn, slag eller sted" autocomplete="off"></label>
-<nav class="sort" aria-label="Sortering">{{range .Sorts}}<a href="/annet?sort={{.Key}}"{{if eq .Key $sort}} aria-current="true"{{end}}>{{.Label}}{{if and $.Count (eq .Key "igjen")}} ({{$.Count}}){{end}}</a>{{end}}</nav>
+{{if .Drinks}}{{$sort := .Sort}}{{$type := .Type}}
+<svg class="split" viewBox="0 0 {{.Total}} 1" preserveAspectRatio="none" aria-hidden="true">{{range .Types}}<rect class="{{.Key}}" x="{{.Start}}" width="{{.Count}}" height="1"/>{{end}}</svg>
+<nav class="types swipe" aria-label="Slag">{{range .Types}}<a href="/annet?sort={{$sort}}{{if ne .Key $type}}&amp;type={{.Key}}{{end}}"{{if eq .Key $type}} aria-current="true"{{end}}><i class="dot {{.Key}}"></i>{{.Label}} <b>{{.Count}}</b></a>{{end}}</nav>
+<label class="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="search" type="search" placeholder="Søk i {{len .Drinks}} {{if eq (len .Drinks) 1}}flaske{{else}}flasker{{end}}" aria-label="Søk etter navn, slag eller sted" autocomplete="off"></label>
+<nav class="sort" aria-label="Sortering">{{range .Sorts}}<a href="/annet?sort={{.Key}}{{if $type}}&amp;type={{$type}}{{end}}"{{if eq .Key $sort}} aria-current="true"{{end}}>{{.Label}}{{if and $.Count (eq .Key "igjen")}} ({{$.Count}}){{end}}</a>{{end}}</nav>
 {{if eq $sort "sted"}}<p><a class="quiet button" href="/steder">Endre steder</a></p>{{end}}
 <section class="group"><ul class="wines">{{range .Drinks}}{{template "drinkrow" .}}{{end}}</ul></section>
 <p id="none" class="notice" hidden>Ingen flasker passer til søket.</p>
@@ -453,7 +456,7 @@
 {{if not .Boxed}}<label for="age">Alder</label><input id="age" name="age" value="{{with .Age}}{{.}}{{end}}" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" title="Antall år, eller tomt" placeholder="år på fat" autocomplete="off">{{end}}
 <label for="alcohol">Prosent</label><input id="alcohol" name="alcohol" value="{{with .Alcohol}}{{percent .}}{{end}}" inputmode="decimal" maxlength="7" placeholder="står på etiketten" autocomplete="off">
 {{if not .Boxed}}<label for="cl">Størrelse</label><input id="cl" name="size" value="{{with .Size}}{{.}}{{end}}" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" title="Antall centiliter, eller tomt" placeholder="cl, for eksempel 70" autocomplete="off">{{end}}
-</div>{{if or .Maker .Name}}<p><a class="quiet button" href="https://www.vinmonopolet.no/search?q={{with .Name}}{{.}}+{{end}}{{.Maker}}" target="_blank" rel="noopener">Sjekk produsent og prosent hos Vinmonopolet</a></p>{{end}}
+</div>{{if or .Maker .Name}}<p><a class="quiet button" href="https://www.vinmonopolet.no/search?q={{or .Name .Maker}}" target="_blank" rel="noopener">Sjekk produsent og prosent hos Vinmonopolet</a></p>{{end}}
 <p><button class="big">Lagre teksten</button></p></form></details>{{end}}
 
 {{define "drink"}}{{$d := .Drink}}{{if $d.Draft}}{{template "top" .}}

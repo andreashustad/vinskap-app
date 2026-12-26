@@ -137,6 +137,9 @@ addEventListener("pageshow", () => {
   recall();
 });
 
+// A type that was chosen far out on the line is still in sight.
+document.querySelector(".swipe [aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });
+
 // Search in the overview: every word must be somewhere in the wine. Accents do not matter.
 const search = document.querySelector("#search");
 const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();

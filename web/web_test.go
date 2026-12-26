@@ -1708,8 +1708,10 @@ func TestDrinks(t *testing.T) {
 	add("3", label.Drink{Maker: "Gilde", Name: "Jule <b>", Kind: "aquavit", Alcohol: 41.5}, " barskapet ")
 	if body := a.get("/annet/3"); !strings.Contains(body, "41,5 %") {
 		t.Error("the percentage that was read is not kept")
-	} else if !strings.Contains(body, `vinmonopolet.no/search?q=Jule%20%3cb%3e+Gilde"`) {
+	} else if !strings.Contains(body, `vinmonopolet.no/search?q=Jule%20%3cb%3e"`) {
 		t.Error("the link to the shop:", body)
+	} else if !strings.Contains(a.get(gin), `vinmonopolet.no/search?q=Hendrick%27s"`) {
+		t.Error("the link to the shop, without a name:", a.get(gin))
 	}
 
 	order := func(sort string, names ...string) {
@@ -2071,6 +2073,51 @@ func TestOldPage(t *testing.T) {
 	a.do(post("/drukket/1", old))
 	if x, err := a.st.Tasting(1); err != nil || x.Bottle.Wine.Vintage != 2018 || x.Place != "Hytta" || x.At.Year() != 2024 {
 		t.Errorf("%+v %v", x, err)
+	}
+}
+
+// The bar over the list under Annet, with the most common kind first, and what a tap on a kind leaves in the list.
+func TestBarOfDrinks(t *testing.T) {
+	a := newApp(t)
+	for i, d := range []label.Drink{{Maker: "Hendrick's", Kind: "gin"}, {Maker: "Soerlie", Name: "Soerlie XO", Kind: "cognac or brandy"}, {Maker: "Talisker", Kind: "whisky"},
+		{Maker: "Nikka", Name: "Coffey", Kind: "whisky"}, {Maker: "Vikingfjord", Kind: "vodka"}, {Maker: "Bowmore", Kind: "whisky"}} {
+		if err := a.st.SuggestDrink(a.read(store.In, strconv.Itoa(i), label.Reading{Producer: d.Maker}), d); err != nil {
+			t.Fatal(err)
+		}
+		if err := a.st.PlaceDrink(int64(i+1), "Barskapet"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, empty := range []int64{5, 6} { // the vodka and one whisky
+		if err := a.st.SetLevel(empty, 0); err != nil {
+			t.Fatal(err)
+		}
+	}
+	shows := func(path string, want []string, not ...string) {
+		t.Helper()
+		body := a.get(path)
+		for _, part := range want {
+			if !strings.Contains(body, part) {
+				t.Errorf("%s lacks %q: %s", path, part, body)
+			}
+		}
+		for _, part := range not {
+			if strings.Contains(body, part) {
+				t.Errorf("%s has %q: %s", path, part, body)
+			}
+		}
+	}
+	bar := `viewBox="0 0 4 1" preserveAspectRatio="none" aria-hidden="true"><rect class="whisky" x="0" width="2" height="1"/><rect class="cognac" x="2" width="1" height="1"/><rect class="gin" x="3" width="1" height="1"/></svg>`
+	shows("/annet?sort=sted", []string{bar, `href="/annet?sort=sted&amp;type=whisky"`, "Hendrick", "Coffey", "<span>Cognac og brandy</span></small>"}, `aria-current="true"><i`)
+	shows("/annet?sort=sted&type=whisky", []string{bar, `href="/annet?sort=sted" aria-current="true"><i class="dot whisky">`, `href="/annet?sort=igjen&amp;type=whisky"`,
+		"Talisker", "Coffey", "Søk i 2 flasker", "Tomme flasker (1)", "Bowmore"}, "Hendrick", "Soerlie", "Vikingfjord")
+	for _, none := range []string{"vodka", "red", "%3Cb%3E"} { // only empty ones, a wine, and nonsense
+		shows("/annet?type="+none, []string{bar, "Hendrick", "Coffey", "Tomme flasker (2)"}, "type="+none)
+	}
+	for _, k := range drinkKinds {
+		if drinkTypes[k.Key].Key == "" {
+			t.Errorf("%s has no part in the bar", k.Key)
+		}
 	}
 }
 
