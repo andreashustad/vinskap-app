@@ -2,7 +2,9 @@ package web
 
 import (
 	"cmp"
+	"context"
 	"errors"
+	"log"
 	"net/http"
 	"slices"
 	"strconv"
@@ -77,6 +79,9 @@ func drinkFacts(d store.Drink) string {
 	}
 	if d.Alcohol != 0 {
 		parts = append(parts, percent(d.Alcohol))
+	}
+	if d.Size != 0 && !d.Boxed() {
+		parts = append(parts, strconv.Itoa(d.Size)+" cl")
 	}
 	return strings.Join(parts, " · ")
 }
@@ -344,7 +349,19 @@ func (s *server) editDrink(w http.ResponseWriter, r *http.Request, id int64) err
 			return store.ErrInvalid
 		}
 	}
-	if err := s.st.EditDrink(id, d); err != nil {
+	size := 0
+	if r.PostForm.Has("size") {
+		if v := strings.TrimSpace(r.PostFormValue("size")); v != "" {
+			if size, err = strconv.Atoi(v); err != nil {
+				return store.ErrInvalid
+			}
+		}
+	} else if now, err := s.st.Drink(id); err != nil { // a page from before there was a size
+		return err
+	} else if !now.Boxed() {
+		size = now.Size
+	}
+	if err := s.st.EditDrink(id, d, size); err != nil {
 		return err
 	}
 	s.worker.Wake() // a wine in a box may have another name now
@@ -370,8 +387,29 @@ func (s *server) notWine(w http.ResponseWriter, r *http.Request, id int64) error
 	if r.PostFormValue("boks") != "" {
 		kind = label.Boxed
 	}
-	if err := s.st.NotWine(id, kind); err != nil && !errors.Is(err, store.ErrConflict) {
+	err := s.st.NotWine(id, kind)
+	if err != nil && !errors.Is(err, store.ErrConflict) {
 		return err
 	}
+	if err == nil && kind == "" {
+		if err := s.readDrink(r, id); err != nil {
+			log.Printf("web: photo %d, drink: %v", id, err)
+		}
+	}
 	return seeOther(w, r, photoURL(id)) // leads on to the new page
+}
+
+// readDrink reads the label once more, as that of a bottle that is not wine. When it fails, the words that were read as a wine stay.
+func (s *server) readDrink(r *http.Request, photo int64) error {
+	image, err := s.st.Image(photo)
+	if err != nil {
+		return err
+	}
+	ctx, stop := context.WithTimeout(r.Context(), patience)
+	defer stop()
+	d, err := s.worker.Drink(ctx, image)
+	if err != nil || d.Maker+d.Name == "" {
+		return err
+	}
+	return s.st.SuggestDrink(photo, d)
 }

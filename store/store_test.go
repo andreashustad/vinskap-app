@@ -312,6 +312,29 @@ func check(t testing.TB, s *Store) {
 	}
 }
 
+// Before version 18 every bottle under Annet had the size of a box. Only the boxes keep it.
+func TestSizeOfOldBottles(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "v.db")
+	s, err := Open(path)
+	ok(t, err)
+	upload(t, s, In, 1)
+	upload(t, s, In, 2)
+	_, err = s.db.Exec(`ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER NOT NULL DEFAULT 300 CHECK (size > 0);
+		INSERT INTO drink (photo_id, maker, name, kind, level, level_at) VALUES (1, 'Talisker', '', 'whisky', 3, 1);
+		INSERT INTO drink (photo_id, maker, name, kind, level, level_at, size, price) VALUES (2, 'Concha y Toro', '', 'boxed wine', 3, 1, 500, 430);
+		PRAGMA user_version = 17;`)
+	ok(t, err)
+	ok(t, s.Close())
+	s, err = Open(path)
+	ok(t, err)
+	defer s.Close()
+	list, err := s.Drinks()
+	if ok(t, err); len(list) != 2 || list[0].Size != 0 || list[1].Size != 500 || list[1].Price != 430 {
+		t.Errorf("%+v", list)
+	}
+}
+
 func TestOpen(t *testing.T) {
 	t.Parallel()
 	dir := filepath.Join(t.TempDir(), "share", "vinskap")
@@ -327,7 +350,7 @@ func TestOpen(t *testing.T) {
 			t.Errorf("%s has mode %o, want %o", file, got, want)
 		}
 	}
-	for pragma, want := range map[string]string{"journal_mode": "wal", "synchronous": "2", "foreign_keys": "1", "user_version": "17"} {
+	for pragma, want := range map[string]string{"journal_mode": "wal", "synchronous": "2", "foreign_keys": "1", "user_version": "18"} {
 		var got string
 		ok(t, s.db.QueryRow(`PRAGMA `+pragma).Scan(&got))
 		if got != want {
@@ -352,7 +375,8 @@ func TestOpen(t *testing.T) {
 		t.Errorf("the photo is gone after a reopen: %v", err)
 	}
 	// A database from an older version gets the new tables and keeps its data.
-	const sixteen = `ALTER TABLE wine_type DROP COLUMN said; PRAGMA user_version = 16;`
+	const seventeen = `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER NOT NULL DEFAULT 300 CHECK (size > 0); PRAGMA user_version = 17;`
+	const sixteen = seventeen + `ALTER TABLE wine_type DROP COLUMN said; PRAGMA user_version = 16;`
 	const fifteen = sixteen + `DROP TABLE home; PRAGMA user_version = 15;`
 	const fourteen = fifteen + `ALTER TABLE drink ADD COLUMN place TEXT NOT NULL DEFAULT ''; UPDATE drink SET place = coalesce((SELECT p.name FROM place p WHERE p.id = place_id), '');
 		PRAGMA foreign_keys = OFF; ALTER TABLE drink DROP COLUMN place_id; DROP TABLE shelf; DROP TABLE place; PRAGMA foreign_keys = ON; PRAGMA user_version = 14;`
@@ -366,7 +390,7 @@ func TestOpen(t *testing.T) {
 	const four = six + `DROP TABLE back; PRAGMA user_version = 4;`
 	const three = four + `PRAGMA foreign_keys = OFF; DROP TRIGGER person_kept; ALTER TABLE event DROP COLUMN person_id;
 		ALTER TABLE photo DROP COLUMN person_id; DROP TABLE person; PRAGMA foreign_keys = ON; PRAGMA user_version = 3;`
-	for _, old := range []string{sixteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, four, three, three + `DROP TABLE doubt; PRAGMA user_version = 2`, three + `DROP TABLE doubt; DROP TABLE wine_type; PRAGMA user_version = 1`} {
+	for _, old := range []string{seventeen, sixteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, four, three, three + `DROP TABLE doubt; PRAGMA user_version = 2`, three + `DROP TABLE doubt; DROP TABLE wine_type; PRAGMA user_version = 1`} {
 		_, err = s.db.Exec(old)
 		ok(t, err)
 		ok(t, s.Close())
@@ -479,7 +503,7 @@ func TestOpen(t *testing.T) {
 	if h, err := s.Home(); err != nil || h != (Home{Name: "Hjemme", Ready: true}) {
 		t.Errorf("a cabinet that was in use is not asked where the bottles are: %+v, %v", h, err)
 	}
-	_, err = s.db.Exec(`PRAGMA user_version = 18`)
+	_, err = s.db.Exec(`PRAGMA user_version = 19`)
 	ok(t, err)
 	ok(t, s.Close())
 	if s, err := Open(path); err == nil {

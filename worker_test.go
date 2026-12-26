@@ -1088,11 +1088,18 @@ func TestNotWine(t *testing.T) {
 	page, _ = r.get(r.snap("in"))
 	wine, body := r.get(r.post(page + "/vin"))
 	want(t, body, `value="Muga"`, "Det er ikke vin")
+	r.model.set(func() { r.model.off = true })
 	page, body = r.get(r.post(strings.TrimSuffix(wine, "?ny=1") + "/annet"))
 	want(t, body, "Rioja Seleccion Especial", "Velg</option>")
 	if strings.Contains(body, "Hvor skal den stå?") {
 		t.Error("can be placed before anyone has said what it is")
 	}
+	// When the model answers, a person who says so gets the label read as that of a spirit.
+	r.model.set(func() {
+		r.model.off, r.model.kind, r.model.second = false, "aquavit", `{"maker":"Oplandske","name":"Gammel Opland","age":2,"alcohol":null}`
+	})
+	page, body = r.get(r.post(strings.TrimSuffix(r.post(page+"/vin"), "?ny=1") + "/annet"))
+	want(t, body, "Oplandske · Akevitt", "<h2>Gammel Opland</h2>", "2 år", "Hvor skal den stå?")
 	r.confirm(r.post(page+"/vin"), "2021", "3", "ny", "1")
 	if r.bottles(3) != 1 {
 		t.Error("the wine is not on its shelf")

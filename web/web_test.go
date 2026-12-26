@@ -39,6 +39,9 @@ func (noModel) Wake()                           {}
 func (noModel) ModelOK() bool                   { return false }
 func (noModel) Room(int) bool                   { return true }
 func (noModel) CheckModel(context.Context) bool { return false }
+func (noModel) Drink(context.Context, []byte) (label.Drink, error) {
+	return label.Drink{}, label.ErrUnavailable
+}
 func (noModel) Pair(context.Context, string, []string) ([]label.Pick, error) {
 	return nil, label.ErrUnavailable
 }
@@ -774,6 +777,7 @@ func (reads) ModelOK() bool                                                { ret
 func (reads) Room(int) bool                                                { return true }
 func (reads) CheckModel(context.Context) bool                              { return true }
 func (reads) Pair(context.Context, string, []string) ([]label.Pick, error) { return nil, nil }
+func (reads) Drink(context.Context, []byte) (label.Drink, error)           { return label.Drink{}, nil }
 
 // A second place shows wherever a shelf is chosen or named. With one place, nothing asks for it.
 func TestPlacePages(t *testing.T) {
@@ -1704,7 +1708,7 @@ func TestDrinks(t *testing.T) {
 	add("3", label.Drink{Maker: "Gilde", Name: "Jule <b>", Kind: "aquavit", Alcohol: 41.5}, " barskapet ")
 	if body := a.get("/annet/3"); !strings.Contains(body, "41,5 %") {
 		t.Error("the percentage that was read is not kept")
-	} else if !strings.Contains(body, `vinmonopolet.no/search?q=Gilde+Jule%20%3cb%3e"`) {
+	} else if !strings.Contains(body, `vinmonopolet.no/search?q=Jule%20%3cb%3e+Gilde"`) {
 		t.Error("the link to the shop:", body)
 	}
 
@@ -1758,9 +1762,25 @@ func TestDrinks(t *testing.T) {
 	if w := a.do(edit()); w.Code != 303 || !strings.Contains(a.get(malt), "12 år · 46,5 %") {
 		t.Error("the corrected text:", w.Code, a.get(malt))
 	}
+	// The size, which nobody has to say. A page from before there was a size does not take it away.
+	for _, c := range []struct {
+		form *http.Request
+		want string // the facts on the page
+		list string // what the list says after the kind
+	}{
+		{edit("size", "35"), "12 år · 46,5 % · 35 cl</p>", "Whisky, 35 cl<"},
+		{edit(), "12 år · 46,5 % · 35 cl</p>", "Whisky, 35 cl<"},
+		{edit("size", " "), "12 år · 46,5 %</p>", "Whisky<"},
+		{edit("size", "70", "kind", label.Boxed), "3 liter · ", "Vin på boks"},
+		{edit(), "12 år · 46,5 %</p>", "Whisky<"}, // not the size of the box
+	} {
+		if w := a.do(c.form); w.Code != 303 || !strings.Contains(a.get(malt), c.want) || !strings.Contains(a.get("/annet"), c.list) {
+			t.Errorf("want %q and %q: %d %s", c.want, c.list, w.Code, a.get(malt))
+		}
+	}
 	for name, r := range map[string]*http.Request{
 		"no name": edit("maker", "", "name", " "), "kind": edit("kind", "wine"), "age": edit("age", "-1"), "alcohol": edit("alcohol", "101"),
-		"not a number": edit("alcohol", "NaN"), "level": post(malt+"/igjen", url.Values{"level": {"4"}}), "no level": post(malt+"/igjen", nil),
+		"not a number": edit("alcohol", "NaN"), "size": edit("size", "-1"), "large": edit("size", "2001"), "no size": edit("size", "stor"), "level": post(malt+"/igjen", url.Values{"level": {"4"}}), "no level": post(malt+"/igjen", nil),
 		"no place": post(malt+"/sted", url.Values{"place": {" "}}), "long place": post(malt+"/sted", url.Values{"place": {strings.Repeat("x", 41)}}),
 	} {
 		if w := a.do(r); w.Code != 400 {
@@ -2228,7 +2248,7 @@ func TestBoxOfWine(t *testing.T) {
 	}
 	other := a.do(httptest.NewRequest("GET", photoURL(gin), nil)).Header().Get("Location")
 	send(other+"/sted", "place", "Kjøkkenbenken")
-	has(other, false, "Størrelse", "Åpnet i dag")
+	has(other, false, "Pris, størrelse og dato", "Åpnet i dag")
 	a.do(post(other+"/boks", url.Values{"price": {"300"}}))
 	if d, err := a.st.Drinks(); err != nil || d[len(d)-1].Price != 0 {
 		t.Error("a bottle of gin got the price of a box:", err)

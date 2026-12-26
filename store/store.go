@@ -294,7 +294,7 @@ CREATE TABLE wish (
 `
 
 // boxSchema came with version 14: a box of wine. opened is null while nobody has opened it, price is for the whole box in
-// kroner, and size is in centilitres. The columns mean nothing for the other kinds.
+// kroner, and size is in centilitres. Opened and price mean nothing for the other kinds, and size did not before version 18.
 const boxSchema = `
 ALTER TABLE drink ADD COLUMN opened INTEGER;
 ALTER TABLE drink ADD COLUMN price INTEGER CHECK (price > 0);
@@ -349,9 +349,18 @@ const saidSchema = `
 ALTER TABLE wine_type ADD COLUMN said INTEGER NOT NULL DEFAULT 0 CHECK (said IN (0, 1));
 `
 
+// sizeSchema came with version 18: the size of any bottle under Annet. null when nobody has said it. Before, all of them had that
+// of a box.
+const sizeSchema = `
+ALTER TABLE drink RENAME COLUMN size TO box_size;
+ALTER TABLE drink ADD COLUMN size INTEGER CHECK (size > 0);
+UPDATE drink SET size = box_size WHERE kind = 'boxed wine';
+ALTER TABLE drink DROP COLUMN box_size;
+`
+
 // changes holds what each version added, in order: a database of version n needs those from n on.
 var changes = []string{schema, typeSchema, doubtSchema, personSchema, backSchema, ownerSchema, tastingSchema, drinkSchema, useSchema,
-	priceSchema, keepSchema, windowSchema, wishSchema, boxSchema, placeSchema, homeSchema, saidSchema}
+	priceSchema, keepSchema, windowSchema, wishSchema, boxSchema, placeSchema, homeSchema, saidSchema, sizeSchema}
 
 const schema = `
 CREATE TABLE photo (

@@ -21,10 +21,11 @@ type Drink struct {
 	Off   bool // put in by mistake, and taken off the list
 	Since time.Time
 
+	Size int // in centilitres, 0 when nobody has said
+
 	// Only for a box of wine.
 	Opened  time.Time // zero while nobody has opened it
 	Price   int       // of the whole box in kroner, 0 when nobody has said
-	Size    int       // in centilitres
 	region  string    // as it was read
 	vintage int
 }
@@ -33,6 +34,7 @@ const (
 	FullLevel = 3
 	perBottle = 75 // centilitres
 	maxSize   = 2000
+	boxSize   = 300 // of a box, until somebody says otherwise
 )
 
 // Boxed tells whether it is a box of wine.
@@ -56,7 +58,7 @@ const off = `EXISTS (SELECT 1 FROM photo WHERE photo.id = drink.photo_id AND pho
 
 func drinks(q queryer, where string, args ...any) ([]Drink, error) {
 	rows, err := q.Query(`SELECT id, photo_id, maker, name, kind, age, alcohol, coalesce((SELECT p.name FROM place p WHERE p.id = place_id), ''), coalesce(level, 0), level IS NULL, level_at,
-		coalesce(opened, 0), coalesce(price, 0), size, coalesce(region, ''), coalesce(vintage, 0), level IS NOT NULL AND `+off+` FROM drink LEFT JOIN reading USING (photo_id) WHERE `+where, args...)
+		coalesce(opened, 0), coalesce(price, 0), coalesce(size, 0), coalesce(region, ''), coalesce(vintage, 0), level IS NOT NULL AND `+off+` FROM drink LEFT JOIN reading USING (photo_id) WHERE `+where, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -74,6 +76,9 @@ func drinks(q queryer, where string, args ...any) ([]Drink, error) {
 		d.Since = time.UnixMilli(since)
 		if opened != 0 {
 			d.Opened = time.UnixMilli(opened)
+		}
+		if d.Boxed() && d.Size == 0 {
+			d.Size = boxSize
 		}
 		out = append(out, d)
 	}
@@ -278,11 +283,13 @@ func (s *Store) SetBox(id int64, price, size int, opened time.Time) error {
 	return change(s.db, "drink", id, `UPDATE drink SET price = nullif(?, 0), size = ?, opened = nullif(?, 0) WHERE id = ? AND kind = ?`, price, size, at, id, label.Boxed)
 }
 
-// EditDrink corrects the text.
-func (s *Store) EditDrink(id int64, d label.Drink) error {
+// EditDrink corrects the text and the size, which is 0 when nobody knows. A box keeps its size, see SetBox. A bottle that becomes a
+// box, or the other way, loses it.
+func (s *Store) EditDrink(id int64, d label.Drink, size int) error {
 	d.Maker, d.Name = clean(d.Maker), clean(d.Name)
-	if d.Maker == "" && d.Name == "" || !slices.Contains(label.DrinkKinds, d.Kind) && d.Kind != label.Boxed || d.Age < 0 || d.Age > 100 || !(d.Alcohol >= 0 && d.Alcohol <= 100) {
+	if d.Maker == "" && d.Name == "" || !slices.Contains(label.DrinkKinds, d.Kind) && d.Kind != label.Boxed || d.Age < 0 || d.Age > 100 || !(d.Alcohol >= 0 && d.Alcohol <= 100) || size < 0 || size > maxSize {
 		return fmt.Errorf("%w: drink", ErrInvalid)
 	}
-	return change(s.db, "drink", id, `UPDATE drink SET maker = ?, name = ?, kind = ?, age = ?, alcohol = ? WHERE id = ?`, d.Maker, d.Name, d.Kind, d.Age, d.Alcohol, id)
+	return change(s.db, "drink", id, `UPDATE drink SET maker = ?1, name = ?2, kind = ?3, age = ?4, alcohol = ?5,
+		size = CASE WHEN ?3 <> ?6 THEN nullif(?7, 0) WHEN kind = ?6 THEN size END WHERE id = ?8`, d.Maker, d.Name, d.Kind, d.Age, d.Alcohol, label.Boxed, size, id)
 }

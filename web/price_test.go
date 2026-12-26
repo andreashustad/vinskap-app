@@ -81,7 +81,7 @@ func TestPricePages(t *testing.T) {
 	has("/wine/3", "Pris: 180 kr")
 	save("303 /wine/1", "p1", "129,90", "w1", "", "vin", "1")
 	order(has("/?sort=pris", "130<span> kr", "180<span> kr", "Legg inn pris på 1 vin<"), `href="/wine/1"`, `href="/wine/3"`, `href="/wine/2"`)
-	order(has("/priser", `name="p1" value="130"`, `name="w1" value="130"`, "vinmonopolet.no/search?q=Vinory"), `id="p2"`, `id="p3"`, `id="p1"`)
+	order(has("/priser", `name="p1" value="130"`, `name="w1" value="130"`, "vinmonopolet.no/search?q=Barolo+Vinory"), `id="p2"`, `id="p3"`, `id="p1"`)
 	if body := a.get("/"); strings.Contains(body, "130") || strings.Contains(body, "ingen pris") {
 		t.Error("the ordinary list shows prices")
 	}

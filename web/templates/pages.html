@@ -276,7 +276,7 @@
 <div class="pair">
 {{if not $p.Reading}}<form method="post" action="/photo/{{$p.ID}}/reread"><button class="quiet">Les på nytt</button></form>{{end}}
 <form method="post" action="/photo/{{$p.ID}}/annet"><button class="quiet" name="boks" value="1">Det er en boks</button></form>
-<form method="post" action="/photo/{{$p.ID}}/annet"><button class="quiet">Det er ikke vin</button></form>
+<form method="post" action="/photo/{{$p.ID}}/annet" data-auto="Leser etiketten"><button class="quiet">Det er ikke vin</button></form>
 <form method="post" action="/photo/{{$p.ID}}/discard"><button class="quiet">Forkast bildet</button></form>
 </div>
 {{else}}
@@ -378,7 +378,7 @@
 
 {{define "wishwine"}}<a href="{{if .Bottle.ID}}/wine/{{.Bottle.ID}}{{else}}/drukket/{{.Tasting}}{{end}}" tabindex="-1" aria-hidden="true"><span class="pic">{{template "bottleimg" .Bottle}}</span></a><span class="what"><strong><a href="{{if .Bottle.ID}}/wine/{{.Bottle.ID}}{{else}}/drukket/{{.Tasting}}{{end}}">{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</a></strong>
 {{if or .Given .Price}}<small>{{.Given}}{{if and .Given .Price}} · {{end}}{{with .Price}}{{.}} kr{{end}}</small>{{end}}
-{{if .Shop}}<small><a href="https://www.vinmonopolet.no/search?q={{.Bottle.Wine.Producer}}+{{.Bottle.Wine.Wine}}+{{.Bottle.Wine.Cuvee}}" target="_blank" rel="noopener">Søk hos Vinmonopolet</a></small>{{end}}</span>{{end}}
+{{if .Shop}}<small><a href="https://www.vinmonopolet.no/search?q={{with .Bottle.Wine.Wine}}{{.}}+{{end}}{{with .Bottle.Wine.Cuvee}}{{.}}+{{end}}{{.Bottle.Wine.Producer}}" target="_blank" rel="noopener">Søk hos Vinmonopolet</a></small>{{end}}</span>{{end}}
 
 {{define "wishes"}}{{template "head" .}}
 <header><h1>Handleliste</h1><p>{{.Wanted}} ting</p></header>
@@ -423,7 +423,7 @@
 {{define "flask"}}<svg class="flask" viewBox="0 0 40 100" aria-hidden="true"><clipPath id="fl{{.Level}}"><path d="M16 3h8v20c0 6 9 8 9 18v52c0 2.5-1.5 4-4 4H11c-2.5 0-4-1.5-4-4V41c0-10 9-12 9-18z"/></clipPath><rect class="fill" clip-path="url(#fl{{.Level}})" x="0" y="{{.Top}}" width="40" height="100"/><path d="M16 3h8v20c0 6 9 8 9 18v52c0 2.5-1.5 4-4 4H11c-2.5 0-4-1.5-4-4V41c0-10 9-12 9-18z"/></svg>{{end}}
 
 {{define "drinkrow"}}<li><a href="/annet/{{.ID}}"><span class="pic"><img src="/photo/{{.PhotoID}}/thumb?640" alt="" loading="lazy"></span>
-<span class="what"><small>{{with drinkMaker .}}<span>{{.}} ·</span>{{end}}<span>{{drinkKind .Kind}}{{if and .Boxed .Level (not .Opened.IsZero)}}, åpnet {{lower (date .Opened)}}{{end}}</span></small>
+<span class="what"><small>{{with drinkMaker .}}<span>{{.}} ·</span>{{end}}<span>{{drinkKind .Kind}}{{if and .Boxed .Level (not .Opened.IsZero)}}, åpnet {{lower (date .Opened)}}{{end}}{{if and .Size (not .Boxed)}}, {{.Size}} cl{{end}}</span></small>
 <strong>{{drinkTitle .}}{{if .Age}} <em>{{.Age}} år</em>{{end}}</strong></span>
 <span class="where"><span class="left{{if eq .Level 1}} low{{end}}">{{levelName .Level}}</span><span class="tag">{{.Place}}</span></span></a></li>{{end}}
 
@@ -452,7 +452,8 @@
 <label for="kind">Slag</label><select id="kind" name="kind" required>{{$k := .Kind}}{{if not $k}}<option value="">Velg</option>{{end}}{{range drinkKinds}}<option value="{{.Key}}"{{if eq .Key $k}} selected{{end}}>{{.Label}}</option>{{end}}</select>
 {{if not .Boxed}}<label for="age">Alder</label><input id="age" name="age" value="{{with .Age}}{{.}}{{end}}" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" title="Antall år, eller tomt" placeholder="år på fat" autocomplete="off">{{end}}
 <label for="alcohol">Prosent</label><input id="alcohol" name="alcohol" value="{{with .Alcohol}}{{percent .}}{{end}}" inputmode="decimal" maxlength="7" placeholder="står på etiketten" autocomplete="off">
-</div>{{if or .Maker .Name}}<p><a class="quiet button" href="https://www.vinmonopolet.no/search?q={{.Maker}}+{{.Name}}" target="_blank" rel="noopener">Sjekk produsent og prosent hos Vinmonopolet</a></p>{{end}}
+{{if not .Boxed}}<label for="cl">Størrelse</label><input id="cl" name="size" value="{{with .Size}}{{.}}{{end}}" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" title="Antall centiliter, eller tomt" placeholder="cl, for eksempel 70" autocomplete="off">{{end}}
+</div>{{if or .Maker .Name}}<p><a class="quiet button" href="https://www.vinmonopolet.no/search?q={{with .Name}}{{.}}+{{end}}{{.Maker}}" target="_blank" rel="noopener">Sjekk produsent og prosent hos Vinmonopolet</a></p>{{end}}
 <p><button class="big">Lagre teksten</button></p></form></details>{{end}}
 
 {{define "drink"}}{{$d := .Drink}}{{if $d.Draft}}{{template "top" .}}
@@ -612,7 +613,7 @@
 <main>
 {{if .Cards}}<p>Én pris per vin. Omtrent er godt nok, og et tomt felt er helt greit.</p>
 <form method="post" action="/priser" data-each><ul class="costs">{{range .Cards}}<li>{{template "bottleimg" .Bottle}}<div><small>{{maker .Bottle.Wine}}</small><label for="p{{.Bottle.ID}}">{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</label>
-<a href="https://www.vinmonopolet.no/search?q={{.Bottle.Wine.Producer}}+{{.Bottle.Wine.Wine}}+{{.Bottle.Wine.Cuvee}}" target="_blank" rel="noopener" aria-label="Søk hos Vinmonopolet">Vinmonopolet</a> <span class="saved" role="status"></span></div>{{template "kr" (priceField .Bottle.ID .Price)}}</li>{{end}}</ul>
+<a href="https://www.vinmonopolet.no/search?q={{with .Bottle.Wine.Wine}}{{.}}+{{end}}{{with .Bottle.Wine.Cuvee}}{{.}}+{{end}}{{.Bottle.Wine.Producer}}" target="_blank" rel="noopener" aria-label="Søk hos Vinmonopolet">Vinmonopolet</a> <span class="saved" role="status"></span></div>{{template "kr" (priceField .Bottle.ID .Price)}}</li>{{end}}</ul>
 <button class="big primary">Lagre prisene</button></form>
 {{else}}<p class="notice">Ingen flasker ennå.</p>{{end}}
 {{template "foot" .}}{{end}}

@@ -55,6 +55,17 @@ func (w *worker) Pair(ctx context.Context, dish string, wines []string) ([]label
 	return w.food.Pair(ctx, dish, wines)
 }
 
+// Drink asks at once, next to the queue: somebody has said that the bottle is not wine, and is waiting.
+func (w *worker) Drink(ctx context.Context, jpeg []byte) (label.Drink, error) {
+	var kind string
+	var asking sync.WaitGroup
+	asking.Go(func() { kind, _ = w.model.Kind(ctx, jpeg) }) // without an answer, the page asks
+	d, err := w.model.ReadDrink(ctx, jpeg)
+	asking.Wait()
+	d.Kind = kind
+	return d, err
+}
+
 // run works until ctx is cancelled. A cancelled model call releases its photo before run returns.
 func (w *worker) run(ctx context.Context) {
 	for ctx.Err() == nil {

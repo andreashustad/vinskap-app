@@ -36,6 +36,8 @@ type Worker interface {
 	// Pair picks the wines that suit a dish, by their place in the list.
 	Pair(ctx context.Context, dish string, wines []string) ([]label.Pick, error)
 	Room(n int) bool // whether n such questions can be asked at the same time
+	// Drink reads the label of a bottle that is not wine. Without a kind, it is for a person to choose.
+	Drink(ctx context.Context, jpeg []byte) (label.Drink, error)
 }
 
 //go:embed templates static
