@@ -63,7 +63,7 @@ Database: `~/.local/share/vinskap/vinskap.db`, directory mode 0700, outside the 
 
 Backup: `vinskap -backup <folder>`, also while the app runs. Copying only the .db file while the app runs can miss the newest changes, because they are in the WAL file.
 
-Before a new version changes the tables, it writes a checked copy beside the database, such as `vinskap.db.version-9`. Without that copy it changes nothing and does not start. The app never deletes these copies.
+Before a new version changes the tables, it writes a checked copy beside the database, such as `vinskap.db.version-9`. Without that copy it changes nothing and does not start. When the change is done, that copy and the newest of the earlier ones stay, for each home, and older ones are deleted. An app that does not change its tables deletes nothing. The nightly copies are apart from this.
 
 ## 3. Data model
 

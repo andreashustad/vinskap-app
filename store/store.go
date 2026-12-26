@@ -459,7 +459,7 @@ func Open(path string) (*Store, error) {
 }
 
 // migrate brings a database from an older version up to this one. It writes a copy beside it first, such as
-// vinskap.db.version-8, and changes nothing when that fails.
+// vinskap.db.version-8, and changes nothing when that fails. Of those copies, the two newest stay.
 func migrate(db *sql.DB, path string) error {
 	var version int
 	if err := db.QueryRow(`PRAGMA user_version`).Scan(&version); err != nil {
@@ -471,8 +471,9 @@ func migrate(db *sql.DB, path string) error {
 	case version < 0 || version > schemaVersion:
 		return fmt.Errorf("schema version %d, this program knows version %d", version, schemaVersion)
 	}
+	made := path + ".version-" + strconv.Itoa(version)
 	if version > 0 {
-		if err := copyTo(db, path+".version-"+strconv.Itoa(version)); err != nil {
+		if err := copyTo(db, made); err != nil {
 			return fmt.Errorf("copy before the change from version %d: %w", version, err)
 		}
 	}
@@ -484,7 +485,35 @@ func migrate(db *sql.DB, path string) error {
 	if _, err := tx.Exec(strings.Join(changes[version:], "") + `PRAGMA user_version = ` + strconv.Itoa(schemaVersion)); err != nil {
 		return err
 	}
-	return tx.Commit()
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	dropOldCopies(path, made)
+	return nil
+}
+
+// dropOldCopies deletes the copies from before earlier changes, all but the newest of them. made is the one from this change. The
+// numbers do not tell the age: a database that was restored is changed again from an old version. A copy that cannot be deleted
+// must not stop the app, and gets another chance with the next change.
+func dropOldCopies(path, made string) {
+	entries, err := os.ReadDir(filepath.Dir(path))
+	if err != nil {
+		return
+	}
+	var earlier []os.FileInfo
+	for _, e := range entries {
+		number, found := strings.CutPrefix(e.Name(), filepath.Base(path)+".version-")
+		if _, err := strconv.Atoi(number); !found || err != nil || e.Name() == filepath.Base(made) || !e.Type().IsRegular() {
+			continue
+		}
+		if info, err := e.Info(); err == nil {
+			earlier = append(earlier, info)
+		}
+	}
+	slices.SortFunc(earlier, func(a, b os.FileInfo) int { return b.ModTime().Compare(a.ModTime()) })
+	for _, old := range earlier[min(1, len(earlier)):] {
+		os.Remove(filepath.Join(filepath.Dir(path), old.Name()))
+	}
 }
 
 func (s *Store) Close() error {

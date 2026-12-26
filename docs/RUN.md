@@ -98,7 +98,7 @@ See the last run with `journalctl --user -u vinskap-backup`.
 
 ### Restore
 
-A new version that changes the tables leaves a copy of the database as it was, such as `vinskap.db.version-9` in the same folder. To go back, install the old program too. Delete the copy when the new version has worked for a while.
+A new version that changes the tables leaves a copy of the database as it was, such as `vinskap.db.version-9` in the same folder. To go back, install the old program too. The app keeps the two newest of these copies and deletes older ones when it makes a new one.
 
 **Warning:** do not copy a backup over the database. SQLite would mix the old `-wal` file into it. Move all the old files aside first.
 

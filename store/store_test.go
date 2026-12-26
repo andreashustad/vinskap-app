@@ -390,12 +390,49 @@ func TestOpen(t *testing.T) {
 	const four = six + `DROP TABLE back; PRAGMA user_version = 4;`
 	const three = four + `PRAGMA foreign_keys = OFF; DROP TRIGGER person_kept; ALTER TABLE event DROP COLUMN person_id;
 		ALTER TABLE photo DROP COLUMN person_id; DROP TABLE person; PRAGMA foreign_keys = ON; PRAGMA user_version = 3;`
+	// Each change makes a copy of the database as it was. This is what each copy must not have yet.
+	newer := map[int]string{16: "said", 15: "home", 14: "place_id", 13: "opened", 12: "wish", 11: "drink_to", 10: "keep", 9: "price", 8: "model_use", 4: "back", 3: "person", 2: "doubt", 1: "wine_type"}
+	copies := func() (names []string) {
+		t.Helper()
+		files, err := filepath.Glob(path + ".version-*")
+		ok(t, err)
+		for _, f := range files {
+			names = append(names, strings.TrimPrefix(f, path+".version-"))
+		}
+		slices.Sort(names)
+		return names
+	}
+	ok(t, errors.Join(os.WriteFile(path+".version-old", nil, 0o600), os.WriteFile(path+"2.version-3", nil, 0o600))) // not made by the app
+	last := ""
 	for _, old := range []string{seventeen, sixteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, four, three, three + `DROP TABLE doubt; PRAGMA user_version = 2`, three + `DROP TABLE doubt; DROP TABLE wine_type; PRAGMA user_version = 1`} {
 		_, err = s.db.Exec(old)
 		ok(t, err)
+		var version int
+		ok(t, s.db.QueryRow(`PRAGMA user_version`).Scan(&version))
 		ok(t, s.Close())
 		s, err = Open(path)
 		ok(t, err)
+		file := path + ".version-" + strconv.Itoa(version)
+		before, err := sql.Open("sqlite", file)
+		ok(t, err)
+		var is, photos, there int
+		ok(t, before.QueryRow(`SELECT (SELECT user_version FROM pragma_user_version), (SELECT count(*) FROM photo),
+			(SELECT count(*) FROM sqlite_master WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('bottle') WHERE name = ?1)
+			+ (SELECT count(*) FROM pragma_table_info('wine_type') WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('drink') WHERE name = ?1 AND ?1 <> 'price')`, newer[version]).Scan(&is, &photos, &there))
+		ok(t, before.Close())
+		if info, err := os.Stat(file); err != nil || info.Mode().Perm() != 0o600 || is != version || photos != 1 || there != 0 {
+			t.Errorf("the copy of version %d: version %d, %d photos, %q there: %d, %v", version, is, photos, newer[version], there, err)
+		}
+		// This copy and the one before it stay, also when the numbers go down. So does what the app did not make.
+		want := []string{strconv.Itoa(version), "old"}
+		if last != "" {
+			want = append(want, last)
+		}
+		slices.Sort(want)
+		if got := copies(); !slices.Equal(got, want) {
+			t.Errorf("the copies after a change from version %d: %q, want %q", version, got, want)
+		}
+		last = strconv.Itoa(version)
 		ok(t, s.SetOrigin(muga, label.Origin{Kind: "red"}))
 		if o, known, err := s.Origin(muga); err != nil || !known || o != (label.Origin{Kind: "red"}) { // the answer of the model, and not of a person
 			t.Errorf("the type after the migration: %+v, %v", o, err)
@@ -419,28 +456,20 @@ func TestOpen(t *testing.T) {
 			t.Errorf("the photo after the migration: %v, %v", p.Doubt, err)
 		}
 	}
-	// Each change had a copy of the database as it was, made before it.
-	for version, table := range map[int]string{16: "said", 15: "home", 14: "place_id", 13: "opened", 12: "wish", 11: "drink_to", 10: "keep", 9: "price", 8: "model_use", 4: "back", 3: "person", 2: "doubt", 1: "wine_type"} {
-		file := path + ".version-" + strconv.Itoa(version)
-		before, err := sql.Open("sqlite", file)
-		ok(t, err)
-		var is, photos, newer int
-		ok(t, before.QueryRow(`SELECT (SELECT user_version FROM pragma_user_version), (SELECT count(*) FROM photo),
-			(SELECT count(*) FROM sqlite_master WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('bottle') WHERE name = ?1)
-			+ (SELECT count(*) FROM pragma_table_info('wine_type') WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('drink') WHERE name = ?1 AND ?1 <> 'price')`, table).Scan(&is, &photos, &newer))
-		ok(t, before.Close())
-		if info, err := os.Stat(file); err != nil || info.Mode().Perm() != 0o600 || is != version || photos != 1 || newer != 0 {
-			t.Errorf("the copy of version %d: version %d, %d photos, %s there: %d, %v", version, is, photos, table, newer, err)
-		}
-	}
 	// Without a copy nothing is changed.
 	_, err = s.db.Exec(eight)
 	ok(t, err)
 	ok(t, s.Close())
-	ok(t, errors.Join(os.Remove(path+".version-8"), os.MkdirAll(path+".version-8/in-the-way", 0o700)))
+	ok(t, os.MkdirAll(path+".version-8/in-the-way", 0o700))
 	if s, err := Open(path); err == nil {
 		s.Close()
 		t.Fatal("the database was changed without a copy")
+	}
+	if got := copies(); !slices.Equal(got, []string{"1", "2", "8", "old"}) {
+		t.Errorf("a change that failed deleted a copy: %q", got)
+	}
+	if _, err := os.Stat(path + "2.version-3"); err != nil {
+		t.Error("a file of another database:", err)
 	}
 	ok(t, os.RemoveAll(path+".version-8"))
 	raw, err := sql.Open("sqlite", path)
