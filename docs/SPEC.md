@@ -75,8 +75,8 @@ Photos are stored in the database, not as files. A photo and its queue row are t
 |---|---|
 | id | |
 | direction | `in` or `out` |
-| upload_hash | SHA-256 of the uploaded bytes. UNIQUE together with direction |
-| image, thumb | re-encoded JPEG: at most 1400 px, and 640 px. Turned upright by the EXIF flag of the upload. No metadata: only when it was taken is used, for a wine from somewhere else |
+| upload_hash | SHA-256 of the file that was chosen on the phone, before the page made it smaller. UNIQUE together with direction |
+| image, thumb | re-encoded JPEG: at most 1400 px, and 640 px. Turned upright by the EXIF flag of the upload. No metadata: only when it was taken is used, for a wine from somewhere else. At most 1000 new photos in a day for each home, front and back labels together |
 | state | see section 4 |
 | shelf | chosen shelf, may be set before the reading exists |
 | attempts | number of bad answers from the model |
@@ -177,7 +177,7 @@ Every transition is an UPDATE with the expected old state in the WHERE clause. C
 1. On startup, bind the port first. If the port is taken, exit before touching the database, so a second copy on the same port cannot run. Two copies on different ports would read each photo twice, but store one reading.
 2. Set every `reading` photo back to `queued`, at startup and before each new claim. There is only one worker, so a photo that is still `reading` then is a leftover.
 3. While photos are queued, call the model's `/health`. If it does not answer OK, wait 10 seconds. The app never starts the model.
-4. Process one photo at a time. A new upload wakes the worker at once.
+4. Process one photo at a time. A new upload wakes the worker at once. In a closed home nothing is read. What waits there is read when it is opened again.
 5. When no photo of a front label waits, one photo of a back label is read. Three unusable answers, and it is not tried again. While the model is off it waits, and is tried again every 10 seconds.
 6. An intake photo of a wine that is new to the cabinet is read once more, from the middle of the photo (70 % of the width, 85 % of the height), so that a label on the bottle beside it is cut away. "New" means that no wine has the name of the reading or looks like it. Words of the first reading that the second does not have are stored as doubt. Almost equal words count as equal, and country names are left out. The first reading is always the one that is used. If the second one fails or takes more than 10 seconds, the photo goes on without it.
 7. The same photo is also asked about the kind of drink (section 6, Annet). A hosted model gets that question and the second reading at the same time, so a new wine waits for two answers in a row and not three. A bottle that is not wine drops the second reading, which is then one question more than needed. The two are asked in turn by the model on this machine, which answers one at a time, and when so little is left of the daily limit that the extra question could take the place of one that is needed: three for each model in `-model-names`. The result is the same both ways. Measured on 2026-12-24 with 14 new wines, old and new in turn: 2.9 seconds against 3.9.
@@ -307,7 +307,7 @@ On the pages where the photo is compared with the text (intake, out, receipt, ed
 
 **Administrasjon.** For the owner of the home only: the first person in it, from the cog at the top of Flasker. For anyone else the page does not exist. Who has access, with a form to add someone and a button to take the access away. That one asks first, because the scores of that person go out of sight. Somebody new gets a text to send, as under Alle hjem: the app sends nothing by itself. Whether the app is open to the internet, whether the model answers, with a hosted model the number of questions today and the limit, the day of the newest daily copy (marked when it is two days old), and the last five events. When the copy is missing or that old, both halves of Flasker say so to the owner.
 
-JavaScript: one small file that submits the form when the camera returns a photo and covers the page while it uploads. It also runs the search, and saves a price when its field is left. It brings back what was typed in a form that was refused. It enables the button again on `pageshow`, so the phone's back button does not leave it dead. Without JavaScript an ordinary submit button does the same.
+JavaScript: one small file that submits the form when the camera returns a photo and covers the page while it uploads. It makes the photo smaller first, at most 1400 px, so that a poor connection carries a few hundred KB and not several MB. The hash of the file from the camera goes along, so that the same photo is known when it is sent again. For a wine from somewhere else, so do the first 70 KB of that file, which say when it was taken. A browser that cannot do this sends the file as it is. It also runs the search, and saves a price when its field is left. It brings back what was typed in a form that was refused. It enables the button again on `pageshow`, so the phone's back button does not leave it dead. Without JavaScript an ordinary submit button does the same.
 
 Every POST answers with a redirect to an ordinary page. A form that was already used says "Allerede registrert".
 
@@ -410,7 +410,7 @@ There are two ways in, each with its own loopback port. Which port a request cam
 - A login that ends while a photo is on its way would lose the photo. The session is a month, and the front page asks for a new login on the last day.
 - Only known Host names are accepted (localhost and the configured name of that port), against DNS rebinding.
 - State changes are POST only, behind `http.CrossOriginProtection` from the Go standard library.
-- Upload: at most 20 MB, JPEG or PNG only, dimensions checked before decoding (at most 60 megapixels), one decode at a time. The upload is read in memory and never written to a temporary file. The image is decoded, scaled and encoded again. The original bytes, which can hold the GPS position, are never stored.
+- Upload: at most 20 MB, JPEG or PNG only, dimensions checked before decoding (at most 25 megapixels, because the worst JPEG of that size takes about 500 MB to open and the app has 768. The page makes larger photos smaller first), one decode at a time. Two uploads at a time for each home, and the next waits up to 30 seconds. What a page sends about the file that a photo came from is not trusted: a wrong hash can only lead to another photo in the same home. The position of the photo leaves the phone only with a wine from somewhere else, or when the page could not make the photo smaller. The upload is read in memory and never written to a temporary file. The image is decoded, scaled and encoded again. The original bytes, which can hold the GPS position, are never stored.
 - Model text: at most 200 characters per field, control characters removed, always escaped by `html/template`. Text printed on a label can at worst give a wrong reading.
 - With a hosted model, the photo as it is stored (scaled, without metadata) goes to that service, and for the type of wine only the name. For wine to a dish, it gets the dish as written and the names of the wines. No names of people, shelves or history. The key is never logged, shown or part of an error.
 - Content-Security-Policy without inline scripts or styles, `nosniff`, `frame-ancestors 'none'`, `no-referrer`.

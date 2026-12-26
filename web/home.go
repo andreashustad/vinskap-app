@@ -21,6 +21,9 @@ type Home struct {
 	St     *store.Store
 	Worker Worker
 	advice *advices
+	// Two uploads at a time, before anything is read, so that one home cannot fill the memory.
+	// shortcut: the places are for each home, so many homes at once could still do it. With more than about ten, share them.
+	uploads chan struct{}
 }
 
 // Homes holds all of them, that of the one who runs the system first. Which home a request is for is decided by its login
@@ -59,7 +62,7 @@ func OpenHomes(db string, start func(*store.Store) Worker) (*Homes, error) {
 }
 
 func (h *Homes) add(id int, st *store.Store) {
-	h.list = append(h.list, &Home{ID: id, St: st, Worker: h.start(st), advice: &advices{}})
+	h.list = append(h.list, &Home{ID: id, St: st, Worker: h.start(st), advice: &advices{}, uploads: make(chan struct{}, 2)})
 }
 
 // Close closes the databases. The workers must have stopped.
@@ -123,7 +126,11 @@ func (h *Homes) pause(id int, paused bool) error {
 			return err
 		}
 	}
-	return put()
+	if err := put(); err != nil {
+		return err
+	}
+	homes[i].Worker.Wake() // for the photos that waited while it was closed
+	return nil
 }
 
 // find returns the home that an address belongs to, and who it is there.

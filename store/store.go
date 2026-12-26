@@ -30,6 +30,7 @@ var (
 	// Actions that return an event then return the event that the first action made, when there is one.
 	ErrConflict = errors.New("store: already done or changed by someone else")
 	ErrInvalid  = errors.New("store: invalid input")
+	ErrFull     = errors.New("store: too many photos today")
 )
 
 type Direction string

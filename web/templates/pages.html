@@ -359,11 +359,11 @@
 <header><h1>Drukket</h1><p>{{.Total}} {{if eq .Total 1}}flaske{{else}}flasker{{end}}</p></header>
 <main>
 {{template "drunktabs" .}}
-<div class="two"><form method="post" action="/upload/ute" enctype="multipart/form-data" data-auto="Leser etiketten">
+<div class="two"><form method="post" action="/upload/ute" enctype="multipart/form-data" data-taken data-auto="Leser etiketten">
 <label class="camera small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Drukket et annet sted</span><input class="hidden-input" type="file" name="photo" accept="image/*" capture="environment" required></label>
 <noscript><button class="quiet">Send bilde</button></noscript>
 </form>
-<form method="post" action="/upload/ute" enctype="multipart/form-data" data-auto="Leser etiketten">
+<form method="post" action="/upload/ute" enctype="multipart/form-data" data-taken data-auto="Leser etiketten">
 <label class="camera small"><span>Fra bilder</span><input class="hidden-input" type="file" name="photo" accept="image/*" aria-label="Drukket et annet sted, fra bilder" required></label>
 <noscript><button class="quiet">Send bilde</button></noscript>
 </form></div>

@@ -219,13 +219,14 @@ type server struct {
 	allBackups string
 	Config
 
-	at     int // the number of the home
-	about  store.Home
-	st     *store.Store
-	worker Worker
-	advice *advices
-	person store.Person
-	until  time.Time // when the login ends, zero without one
+	at      int // the number of the home
+	about   store.Home
+	st      *store.Store
+	worker  Worker
+	advice  *advices
+	uploads chan struct{}
+	person  store.Person
+	until   time.Time // when the login ends, zero without one
 }
 
 type handler func(s *server, w http.ResponseWriter, r *http.Request, id int64) error
@@ -395,7 +396,7 @@ func (s *server) identify(r *http.Request) (*server, error) {
 	if known.about, err = home.St.Home(); err != nil {
 		return nil, err
 	}
-	known.at, known.worker, known.advice = home.ID, home.Worker, home.advice
+	known.at, known.worker, known.advice, known.uploads = home.ID, home.Worker, home.advice, home.uploads
 	known.st, known.Backups = home.St.As(known.person.ID), store.BackupDir(s.allBackups, home.ID)
 	return &known, nil
 }

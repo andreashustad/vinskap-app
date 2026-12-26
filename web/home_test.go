@@ -316,7 +316,12 @@ func TestHomes(t *testing.T) {
 		t.Error("Per in the first home:", w.Code)
 	}
 	town.post(owner, "/admin/person/3/remove", 303)
+	own, other := town.homes.all()[0].Worker.(*sommelier), town.homes.all()[1].Worker.(*sommelier)
+	before, sleeping := own.woken.Load(), other.woken.Load()
 	town.post(owner, "/hjem/2", 303, "steng", "0")
+	if own.woken.Load() != before || other.woken.Load() != sleeping+1 {
+		t.Error("the photos that waited in the closed home are not read")
+	}
 	if town.get(ola, "/").Code != 200 {
 		t.Error("Ola is not back in")
 	}

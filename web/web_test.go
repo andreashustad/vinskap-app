@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"html/template"
 	"image"
 	"image/jpeg"
@@ -20,6 +21,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -52,7 +54,10 @@ type sommelier struct {
 	asked atomic.Int32 // how many times about the box
 	busy  bool         // one question at a time
 	order []string     // of the questions, when busy
+	woken atomic.Int32
 }
+
+func (s *sommelier) Wake() { s.woken.Add(1) }
 
 func (s *sommelier) Room(int) bool { return !s.busy }
 
@@ -79,7 +84,7 @@ type app struct {
 
 // one is a system with a single home, as in most tests.
 func one(st *store.Store, w Worker) *Homes {
-	return &Homes{list: []*Home{{ID: 1, St: st, Worker: w, advice: &advices{}}}}
+	return &Homes{list: []*Home{{ID: 1, St: st, Worker: w, advice: &advices{}, uploads: make(chan struct{}, 2)}}}
 }
 
 func newApp(t *testing.T) *app {
@@ -113,9 +118,19 @@ func post(path string, form url.Values) *http.Request {
 	return r
 }
 
-func upload(path string, data []byte) *http.Request {
+func upload(path string, data []byte) *http.Request { return uploadSmaller(path, "", nil, data) }
+
+// uploadSmaller is an upload from a page that made the photo smaller. original is the hash of the file, head its first bytes.
+func uploadSmaller(path, original string, head, data []byte) *http.Request {
 	var b bytes.Buffer
 	m := multipart.NewWriter(&b)
+	if original != "" {
+		m.WriteField("original", original)
+	}
+	if head != nil {
+		f, _ := m.CreateFormFile("head", "blob")
+		f.Write(head)
+	}
 	f, _ := m.CreateFormFile("photo", "label.jpg")
 	f.Write(data)
 	m.Close()
@@ -219,6 +234,9 @@ func TestBadUpload(t *testing.T) {
 		"empty":         {upload("/upload/in", nil), 400},
 		"too large":     {upload("/upload/in", make([]byte, maxUpload+1)), 413},
 		"far too large": {upload("/upload/out", make([]byte, maxUpload+1<<20)), 413},
+		"short hash":    {uploadSmaller("/upload/in", "abcd", nil, picture(8, 8)), 400},
+		"long hash":     {uploadSmaller("/upload/in", strings.Repeat("a", 66), nil, picture(8, 8)), 400},
+		"not a hash":    {uploadSmaller("/upload/in", strings.Repeat("x", 64), nil, picture(8, 8)), 400},
 		"not multipart": {post("/upload/in", url.Values{"photo": {"x"}}), 400},
 	} {
 		w := a.do(c.r)
@@ -285,6 +303,52 @@ func TestUpload(t *testing.T) {
 	}
 }
 
+// The page makes the photo smaller, which takes the date away. So the first bytes of the original come along.
+func TestDateOfASmallerPhoto(t *testing.T) {
+	a := newApp(t)
+	head := withDate(binary.LittleEndian, "II", "2021:03:04 20:00:00\x00", picture(8, 9))
+	head = append(head, make([]byte, maxHead)...) // cut off by the server too
+	a.do(uploadSmaller("/upload/ute", strings.Repeat("a", 64), head, picture(8, 9)))
+	a.do(uploadSmaller("/upload/ute", strings.Repeat("b", 64), nil, picture(8, 9)))
+	for path, day := range map[string]string{"/drukket/1": "4. mars 2021", "/drukket/2": "I dag"} {
+		if body := a.get(path); !strings.Contains(body, day) {
+			t.Errorf("%s lacks %q: %s", path, day, body)
+		}
+	}
+}
+
+// One home gets two places. The next upload waits for one, and gives up with a clear answer.
+func TestUploadsAtOnce(t *testing.T) {
+	a := newApp(t)
+	var finish []func()
+	var slow sync.WaitGroup
+	for i := range 2 {
+		r := upload("/upload/in", picture(20, 20+i))
+		body, _ := io.ReadAll(r.Body)
+		in, out := io.Pipe()
+		r.Body = in
+		slow.Go(func() {
+			if w := a.do(r); w.Code != 303 {
+				t.Error("a slow upload:", w.Code, w.Body)
+			}
+		})
+		out.Write(body[:10]) // returns when the app reads, so this one has its place
+		finish = append(finish, func() { out.Write(body[10:]); out.Close() })
+	}
+	tired, stop := context.WithTimeout(t.Context(), 20*time.Millisecond)
+	defer stop()
+	if w := a.do(upload("/upload/in", picture(9, 9)).WithContext(tired)); w.Code != 503 || !strings.Contains(w.Body.String(), "for mange bilder") {
+		t.Error("a third upload:", w.Code, w.Body)
+	}
+	for _, f := range finish {
+		f()
+	}
+	slow.Wait()
+	if w := a.do(upload("/upload/in", picture(9, 9))); w.Code != 303 {
+		t.Error("the places are not given back:", w.Code)
+	}
+}
+
 // A file that was sent before is known by its hash, before the slow decoding. This one cannot be decoded, so an answer that is
 // not an error proves it.
 func TestSameFileIsNotDecodedAgain(t *testing.T) {
@@ -331,6 +395,10 @@ func TestSameFileIsNotDecodedAgain(t *testing.T) {
 		}
 		if w := a.do(upload(c.path, c.file)); w.Code != code || w.Header().Get("Location") != c.to {
 			t.Errorf("%s of %q: %d to %q, want %q", c.path, c.file, w.Code, w.Header().Get("Location"), c.to)
+		}
+		// The same file, made smaller by the page. It is known by the hash of the original.
+		if w := a.do(uploadSmaller(c.path, fmt.Sprintf("%x", sha256.Sum256(c.file)), nil, []byte("other bytes"))); w.Code != code || w.Header().Get("Location") != c.to {
+			t.Errorf("%s of %q, made smaller: %d to %q, want %q", c.path, c.file, w.Code, w.Header().Get("Location"), c.to)
 		}
 	}
 	if n, err := a.st.QueuedCount(); n != 3 || err != nil {

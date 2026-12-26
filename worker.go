@@ -58,11 +58,14 @@ func (w *worker) Pair(ctx context.Context, dish string, wines []string) ([]label
 // run works until ctx is cancelled. A cancelled model call releases its photo before run returns.
 func (w *worker) run(ctx context.Context) {
 	for ctx.Err() == nil {
-		queued, err := w.st.QueuedCount()
-		switch {
+		home, err := w.st.Home()
+		queued, err2 := w.st.QueuedCount()
+		switch err = errors.Join(err, err2); {
 		case err != nil:
 			w.report(err)
 			w.sleep(ctx, w.retry)
+		case home.Paused: // nothing is sent to the model. The one who opens the home again wakes it
+			w.sleep(ctx, 0)
 		case queued == 0 && !w.readBack(ctx) && !w.classify(ctx):
 			var again time.Duration // a back label that waits is tried again, a type is not worth waking up for
 			if _, _, waits, err := w.st.BackToRead(); waits || err != nil {

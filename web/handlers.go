@@ -3,8 +3,10 @@ package web
 import (
 	"bytes"
 	"cmp"
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -22,8 +24,10 @@ import (
 
 const (
 	maxUpload  = 20 << 20
+	maxHead    = 70_000 // the metadata of a JPEG is in one piece of at most 64 KB, near the start
 	uploadTime = 2 * time.Minute
-	patience   = 8 * time.Second // how long the upload waits for the reading: a new label takes 3 to 4
+	uploadWait = 30 * time.Second // for one of the places in Home.uploads
+	patience   = 8 * time.Second  // how long the upload waits for the reading: a new label takes 3 to 4
 )
 
 func photoURL(id int64) string { return "/photo/" + strconv.FormatInt(id, 10) }
@@ -122,15 +126,25 @@ const diskTrouble = "Kunne ikke skrive til databasen. Prøv igjen om litt."
 // receive takes the photo out of an upload. It is read into memory and never written to a temporary file.
 // known returns the photo that the same file made before, or 0. Only a file that is not known is decoded, and goes to add.
 // When ok is false the answer is already sent.
-func receive(w http.ResponseWriter, r *http.Request, known func(hash [sha256.Size]byte) (int64, error),
+func (s *server) receive(w http.ResponseWriter, r *http.Request, known func(hash [sha256.Size]byte) (int64, error),
 	add func(hash [sha256.Size]byte, photo, thumb []byte, taken time.Time) (int64, bool, error)) (id int64, created, ok bool) {
 	// The server's own timeouts are made for small requests. Errors only mean that a test recorder has no deadlines.
 	rc := http.NewResponseController(w)
 	_ = rc.SetReadDeadline(time.Now().Add(uploadTime))
 	_ = rc.SetWriteDeadline(time.Now().Add(uploadTime + 30*time.Second))
 
-	r.Body = http.MaxBytesReader(w, r.Body, maxUpload+64<<10) // room for the multipart frame
-	data, err := filePart(r)
+	wait, stop := context.WithTimeout(r.Context(), uploadWait)
+	defer stop()
+	select {
+	case s.uploads <- struct{}{}:
+		defer func() { <-s.uploads }()
+	case <-wait.Done():
+		notSaved(w, http.StatusServiceUnavailable, "Det kommer for mange bilder på en gang. Vent litt, og prøv igjen.", nil)
+		return
+	}
+
+	r.Body = http.MaxBytesReader(w, r.Body, maxUpload+maxHead+64<<10) // room for the multipart frame
+	data, head, hash, err := fileParts(r)
 	var tooLarge *http.MaxBytesError
 	switch {
 	case errors.As(err, &tooLarge) || len(data) > maxUpload:
@@ -140,7 +154,6 @@ func receive(w http.ResponseWriter, r *http.Request, known func(hash [sha256.Siz
 		notSaved(w, http.StatusBadRequest, "Opplastingen kom ikke fram. Prøv igjen.", nil)
 		return
 	}
-	hash := sha256.Sum256(data)
 	if id, err = known(hash); err != nil {
 		notSaved(w, http.StatusInternalServerError, diskTrouble, err)
 		return
@@ -149,13 +162,16 @@ func receive(w http.ResponseWriter, r *http.Request, known func(hash [sha256.Siz
 	}
 	photo, thumb, err := shrink(data)
 	if errors.Is(err, errNotPhoto) {
-		notSaved(w, http.StatusBadRequest, "Fila er ikke et bilde i JPEG eller PNG, eller bildet har for høy oppløsning (over 60 megapiksler).", nil)
+		notSaved(w, http.StatusBadRequest, "Fila er ikke et bilde i JPEG eller PNG, eller bildet har for høy oppløsning (over 25 megapiksler).", nil)
 		return
 	} else if err != nil {
 		notSaved(w, http.StatusInternalServerError, "Bildet kunne ikke behandles. Prøv igjen.", err)
 		return
 	}
-	if id, created, err = add(hash, photo, thumb, taken(data)); err != nil {
+	if id, created, err = add(hash, photo, thumb, taken(head)); errors.Is(err, store.ErrFull) {
+		notSaved(w, http.StatusTooManyRequests, fmt.Sprintf("Det er kommet %d bilder i dag, og flere tar appen ikke imot på en dag. Prøv igjen i morgen.", store.PhotosPerDay), nil)
+		return
+	} else if err != nil {
 		notSaved(w, http.StatusInternalServerError, diskTrouble, err)
 		return
 	}
@@ -182,7 +198,7 @@ func (s *server) upload(w http.ResponseWriter, r *http.Request, _ int64) error {
 	if direction != store.In && direction != store.Out {
 		return store.ErrNotFound
 	}
-	id, created, ok := receive(w, r, s.knownAs(direction), add)
+	id, created, ok := s.receive(w, r, s.knownAs(direction), add)
 	if !ok {
 		return nil
 	}
@@ -196,22 +212,45 @@ func (s *server) upload(w http.ResponseWriter, r *http.Request, _ int64) error {
 	return seeOther(w, r, to)
 }
 
-func filePart(r *http.Request) ([]byte, error) {
+// fileParts reads an upload. A page that made the photo smaller sends two things about the file it came from, before the photo:
+// "original", its hash, and for a wine from somewhere else "head", its first bytes. Otherwise the photo is that file itself.
+// A wrong hash can only point at another photo in the home of the one who sends it.
+func fileParts(r *http.Request) (photo, head []byte, hash [sha256.Size]byte, err error) {
 	parts, err := r.MultipartReader()
 	if err != nil {
-		return nil, err
+		return nil, nil, hash, err
 	}
+	smaller := false
 	for {
 		part, err := parts.NextPart()
 		if err == io.EOF {
-			return nil, nil
+			return nil, nil, hash, nil
 		} else if err != nil {
-			return nil, err
+			return nil, nil, hash, err
 		}
-		if part.FormName() != "photo" {
-			continue
+		switch part.FormName() {
+		case "original":
+			text, err := io.ReadAll(io.LimitReader(part, 2*sha256.Size+1))
+			if err != nil {
+				return nil, nil, hash, err
+			}
+			if len(text) != 2*sha256.Size {
+				return nil, nil, hash, store.ErrInvalid
+			}
+			if _, err := hex.Decode(hash[:], text); err != nil {
+				return nil, nil, hash, err
+			}
+			smaller = true
+		case "head":
+			if head, err = io.ReadAll(io.LimitReader(part, maxHead)); err != nil {
+				return nil, nil, hash, err
+			}
+		case "photo":
+			if photo, err = io.ReadAll(io.LimitReader(part, maxUpload+1)); !smaller {
+				head, hash = photo, sha256.Sum256(photo)
+			}
+			return photo, head, hash, err
 		}
-		return io.ReadAll(io.LimitReader(part, maxUpload+1))
 	}
 }
 
@@ -646,7 +685,7 @@ func (s *server) anotherPhoto(w http.ResponseWriter, r *http.Request, event int6
 	if err != nil {
 		return err
 	}
-	id, created, ok := receive(w, r, s.knownAs(store.In), s.adder(store.In))
+	id, created, ok := s.receive(w, r, s.knownAs(store.In), s.adder(store.In))
 	if !ok {
 		return nil
 	}

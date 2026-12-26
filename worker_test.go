@@ -322,6 +322,31 @@ func TestInOutAndUndo(t *testing.T) {
 	}
 }
 
+// A home that is closed sends nothing to the model, which costs money. What waited is read when it is open again.
+func TestClosedHomeIsNotRead(t *testing.T) {
+	r := newRig(t)
+	if err := r.st.Pause(true); err != nil {
+		t.Fatal(err)
+	}
+	r.w.Wake()
+	photo := r.snap("in") // the port without a login lets it through, like an upload that was on its way
+	time.Sleep(50 * time.Millisecond)
+	if r.model.set(func() {
+		if r.model.calls != 0 {
+			t.Error("asked the model", r.model.calls, "times")
+		}
+	}); r.state(1) != store.StateQueued {
+		t.Error("the photo is", r.state(1))
+	}
+	if err := r.st.Pause(false); err != nil {
+		t.Fatal(err)
+	}
+	r.w.Wake()
+	r.waitFor("the reading", func() bool { return r.state(1) == store.StateReady })
+	_, body := r.get(photo)
+	want(t, body, `value="Muga"`)
+}
+
 func TestPhotoQueuedWhileModelIsOff(t *testing.T) {
 	r := newRig(t)
 	r.model.set(func() { r.model.off = true })

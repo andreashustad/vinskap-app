@@ -12,6 +12,12 @@ document.addEventListener("submit", (event) => {
   }
   form.dataset.sent = "1";
   if (!form.matches("[data-auto]")) return;
+  const photo = form.elements.photo?.files[0];
+  if (photo) {
+    event.preventDefault();
+    remember(form);
+    send(form, photo);
+  }
   // Disabled only after the browser has collected the file.
   setTimeout(() => {
     document.querySelectorAll("input[type=file]").forEach((input) => (input.disabled = true));
@@ -20,6 +26,40 @@ document.addEventListener("submit", (event) => {
     document.querySelector(".busy button").focus();
   });
 });
+
+// A photo is made smaller before it is sent, so that a poor connection carries a tenth of it. The server still makes its own from
+// what it gets, whatever that is. Without this, or with a browser that cannot do it, the file goes as it is.
+async function send(form, photo) {
+  const parts = await smaller(photo, "taken" in form.dataset).catch(() => ({ photo }));
+  if (!form.dataset.sent) return; // "Avbryt" in the meantime
+  const fill = ({ formData }) => {
+    formData.delete("photo");
+    for (const [name, value] of Object.entries(parts)) formData.append(name, value);
+  };
+  form.addEventListener("formdata", fill, { once: true });
+  form.submit();
+}
+
+// The hash of the file it came from is how the server knows a photo that was sent before. The first bytes say when it was taken.
+// They can also say where, so they go along only for a wine from somewhere else. The server never stores them.
+async function smaller(photo, taken) {
+  const image = await createImageBitmap(photo, { imageOrientation: "from-image" }); // a Safari that would leave it lying refuses this
+  const scale = 1400 / Math.max(image.width, image.height);
+  if (scale >= 1) return { photo };
+  const canvas = new OffscreenCanvas(Math.round(image.width * scale), Math.round(image.height * scale));
+  const paper = canvas.getContext("2d");
+  paper.fillStyle = "white"; // behind a transparent picture
+  paper.fillRect(0, 0, canvas.width, canvas.height);
+  paper.imageSmoothingQuality = "high";
+  paper.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
+  const [small, hash] = await Promise.all([
+    canvas.convertToBlob({ type: "image/jpeg", quality: 0.92 }),
+    photo.arrayBuffer().then((bytes) => crypto.subtle.digest("SHA-256", bytes)),
+  ]);
+  const original = [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  return { original, ...(taken && { head: photo.slice(0, 70000) }), photo: small };
+}
 
 // A form that is refused gets back what was typed. The browser forgets it, because the fields ask it not to suggest old words.
 // Kept in this tab only, until the next page that is not the error page.
@@ -68,6 +108,7 @@ function cancel() {
   const sent = document.querySelector("form[data-sent][data-auto]");
   if (!sent) return;
   if (sent.enctype === "multipart/form-data") {
+    delete sent.dataset.sent;
     location.assign("/");
     return;
   }

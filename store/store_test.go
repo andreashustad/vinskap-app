@@ -774,6 +774,44 @@ func photoIn(t testing.TB, s *Store, d Direction, state string) (photo, bottle i
 	return photo, bottle
 }
 
+func TestPhotosPerDay(t *testing.T) {
+	t.Parallel()
+	s, _ := open(t)
+	_, bottle, _ := intake(t, s, 1, muga, 3)
+	fill := func(n int) {
+		t.Helper()
+		_, err := s.db.Exec(`WITH RECURSIVE i (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM i WHERE n < ?)
+			INSERT INTO photo (direction, upload_hash, image, thumb, state, created_at) SELECT 'in', randomblob(32), x'00', x'00', 'discarded', ? FROM i`,
+			n, s.now().UnixMilli())
+		ok(t, err)
+	}
+	fill(PhotosPerDay - 3) // with the bottle, two are left
+	_, err := s.AddBack(bottle, [32]byte{1}, []byte("image"), []byte("thumb"))
+	ok(t, err)
+	hash, image, thumb := img(2)
+	last, _, err := s.AddPhoto(In, hash, image, thumb)
+	ok(t, err)
+
+	other, image, thumb := img(3)
+	_, _, err = s.AddPhoto(Out, other, image, thumb)
+	wantErr(t, err, ErrFull)
+	_, _, err = s.AddTasting(other, image, thumb, time.Time{})
+	wantErr(t, err, ErrFull)
+	_, err = s.AddBack(bottle, [32]byte{2}, []byte("image"), []byte("thumb"))
+	wantErr(t, err, ErrFull)
+	if again, _, err := s.AddPhoto(In, hash, image, thumb); again != last || err != nil {
+		t.Error("a photo that is there already:", again, err)
+	}
+	if n := ints(t, s, `SELECT count(*) FROM photo`)[0] + ints(t, s, `SELECT count(*) FROM back`)[0]; n != PhotosPerDay {
+		t.Errorf("%d photos, want %d", n, PhotosPerDay)
+	}
+
+	tomorrow := s.now().AddDate(0, 0, 1)
+	s.now = func() time.Time { return tomorrow }
+	_, _, err = s.AddPhoto(Out, other, image, thumb)
+	ok(t, err)
+}
+
 func TestPhotoTransitions(t *testing.T) {
 	t.Parallel()
 	ops := map[string]func(s *Store, photo, bottle int64) error{

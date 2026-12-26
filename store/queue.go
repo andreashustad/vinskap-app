@@ -40,6 +40,21 @@ func (s *Store) AddPhoto(d Direction, uploadHash [sha256.Size]byte, image, thumb
 	return s.addPhoto(d, uploadHash, image, thumb, nil)
 }
 
+// PhotosPerDay is the most photos that one home can add in a day, front and back labels together. They are never deleted, and the
+// disk is shared with the other homes. It is more than somebody who starts with a full cellar takes, like the limit of the model.
+const PhotosPerDay = 1000
+
+func (s *Store) roomToday(tx *sql.Tx) error {
+	year, month, day := s.now().Date()
+	from := time.Date(year, month, day, 0, 0, 0, 0, s.now().Location()).UnixMilli()
+	var n int
+	err := tx.QueryRow(`SELECT (SELECT count(*) FROM photo WHERE created_at >= ?1) + (SELECT count(*) FROM back WHERE created_at >= ?1)`, from).Scan(&n)
+	if err == nil && n >= PhotosPerDay {
+		err = ErrFull
+	}
+	return err
+}
+
 // addPhoto lets more be written in the same transaction as a new photo, so that a crash cannot separate them.
 func (s *Store) addPhoto(d Direction, uploadHash [sha256.Size]byte, image, thumb []byte, more func(tx *sql.Tx, photo int64) error) (id int64, created bool, err error) {
 	if d != In && d != Out || len(image) == 0 || len(image) > maxImage || len(thumb) == 0 || len(thumb) > maxImage {
@@ -48,6 +63,9 @@ func (s *Store) addPhoto(d Direction, uploadHash [sha256.Size]byte, image, thumb
 	id, err = s.tx(func(tx *sql.Tx) (int64, error) {
 		if existing, err := photoByUpload(tx, d, uploadHash); err != nil || existing != 0 {
 			return existing, err
+		}
+		if err := s.roomToday(tx); err != nil {
+			return 0, err
 		}
 		res, err := tx.Exec(`INSERT INTO photo (direction, upload_hash, image, thumb, state, created_at, person_id)
 			VALUES (?, ?, ?, ?, 'queued', ?, nullif(?, 0))`, d, uploadHash[:], image, thumb, s.now().UnixMilli(), s.actor)

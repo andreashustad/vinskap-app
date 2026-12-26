@@ -29,7 +29,7 @@ func (s *server) addBack(w http.ResponseWriter, r *http.Request, bottle int64) e
 	if _, err := s.st.Bottle(bottle); err != nil {
 		return err // before the upload is read
 	}
-	id, _, ok := receive(w, r,
+	id, _, ok := s.receive(w, r,
 		func(hash [sha256.Size]byte) (int64, error) { return s.st.BackByUpload(bottle, hash) },
 		func(hash [sha256.Size]byte, photo, thumb []byte, _ time.Time) (int64, bool, error) {
 			id, err := s.st.AddBack(bottle, hash, photo, thumb)

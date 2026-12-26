@@ -15,14 +15,14 @@ import (
 )
 
 const (
-	maxPixels = 60_000_000
-	photoSide = 1400 // the size the prompt was tested with
-	thumbSide = 640  // sharp in the overview, two columns on a phone
+	maxPixels = 25_000_000 // the page makes larger ones smaller first. The worst JPEG takes 21 bytes for each pixel to open
+	photoSide = 1400       // the size the prompt was tested with
+	thumbSide = 640        // sharp in the overview, two columns on a phone
 )
 
 var errNotPhoto = errors.New("not a readable JPEG or PNG")
 
-// One decode at a time: a 60 megapixel image needs several hundred MB of memory.
+// One decode at a time: the server gives the app 768 MB.
 var decoding sync.Mutex
 
 // shrink decodes an untrusted upload and encodes it again as a photo and a thumbnail.

@@ -79,6 +79,9 @@ func (s *Store) AddBack(bottle int64, uploadHash [sha256.Size]byte, image, thumb
 		if existing, err := backByUpload(tx, bottle, uploadHash); err != nil || existing != 0 {
 			return existing, err
 		}
+		if err := s.roomToday(tx); err != nil {
+			return 0, err
+		}
 		res, err := tx.Exec(`INSERT INTO back (bottle_id, upload_hash, created_at, person_id, image, thumb) VALUES (?, ?, ?, nullif(?, 0), ?, ?)`,
 			bottle, uploadHash[:], s.now().UnixMilli(), s.actor, image, thumb)
 		if err != nil {

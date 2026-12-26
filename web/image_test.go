@@ -15,7 +15,7 @@ import (
 
 func TestShrink(t *testing.T) {
 	var plain, wide, small, gifFile, huge bytes.Buffer
-	png.Encode(&huge, image.NewGray(image.Rect(0, 0, 8000, 8000))) // valid, and over 60 megapixels
+	png.Encode(&huge, image.NewGray(image.Rect(0, 0, 5001, 5000))) // valid, and over 25 megapixels
 	jpeg.Encode(&plain, image.NewGray(image.Rect(0, 0, 3000, 1500)), nil)
 	png.Encode(&wide, image.NewGray(image.Rect(0, 0, 9000, 1)))
 	png.Encode(&small, image.NewGray(image.Rect(0, 0, 50, 40)))
