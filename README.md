@@ -88,6 +88,11 @@ Run the tests like this. They never call a real model. The race detector needs a
     go vet ./...
     go test -race ./...
 
+The back button, saving and the photos that the phone keeps are tested in a real Chrome. This takes half a minute, and needs Linux, Python and Chrome.
+
+    CGO_ENABLED=0 go build -o /tmp/vinskap .
+    python3 web/browser_test.py /tmp/vinskap
+
 ## Read more
 
 - [docs/SPEC.md](docs/SPEC.md): how the app behaves, screen by screen, with the matching rules, the failure cases and the security. Start here to understand the choices.

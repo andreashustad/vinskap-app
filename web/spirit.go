@@ -27,7 +27,7 @@ func spiritOf(d store.Drink) *guide.Spirit {
 	return guide.SpiritOf(label.Drink{Maker: d.Maker, Name: d.Name, Kind: d.Kind})
 }
 
-func (s *server) spirits(w http.ResponseWriter, _ *http.Request, _ int64) error {
+func (s *server) spirits(w http.ResponseWriter, r *http.Request, _ int64) error {
 	all, err := s.st.Drinks()
 	if err != nil {
 		return err
@@ -48,7 +48,7 @@ func (s *server) spirits(w http.ResponseWriter, _ *http.Request, _ int64) error 
 		g := &v.Spirits[len(v.Spirits)-1]
 		g.Types = append(g.Types, spiritCount{t, have[t.Slug]})
 	}
-	render(w, http.StatusOK, "spirits", v)
+	render(w, r, http.StatusOK, "spirits", v)
 	return nil
 }
 
@@ -67,6 +67,6 @@ func (s *server) spirit(w http.ResponseWriter, r *http.Request, _ int64) error {
 			v.Drinks = append(v.Drinks, d)
 		}
 	}
-	render(w, http.StatusOK, "spirit", v)
+	render(w, r, http.StatusOK, "spirit", v)
 	return nil
 }

@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"maps"
+	"math"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -335,6 +337,57 @@ func TestSizeOfOldBottles(t *testing.T) {
 	}
 }
 
+// Before version 19 a size was a whole number. All that was said stays, and a half bottle can be said.
+func TestSizeWithDecimals(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "v.db")
+	s, err := Open(path)
+	ok(t, err)
+	for n := range 3 {
+		upload(t, s, In, n+1)
+	}
+	_, err = s.db.Exec(`ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER CHECK (size > 0);
+		INSERT INTO drink (photo_id, maker, name, kind, level, level_at, size) VALUES (1, 'Talisker', '', 'whisky', 3, 1, 70), (2, 'Linie', '', 'aquavit', 3, 1, null);
+		INSERT INTO drink (photo_id, maker, name, kind, level, level_at, size, price) VALUES (3, 'Concha y Toro', '', 'boxed wine', 3, 1, 225, 299);
+		PRAGMA user_version = 18;`)
+	ok(t, err)
+	ok(t, s.Close())
+	s, err = Open(path)
+	ok(t, err)
+	defer s.Close()
+	var kind string
+	if ok(t, s.db.QueryRow(`SELECT type FROM pragma_table_info('drink') WHERE name = 'size'`).Scan(&kind)); kind != "REAL" {
+		t.Error("the column is", kind)
+	}
+	sizes := func() map[string]float64 {
+		list, err := s.Drinks()
+		ok(t, err)
+		out := map[string]float64{}
+		for _, d := range list {
+			out[d.Maker] = d.Size
+			if d.Boxed() && d.PerBottle() != 100 { // 99.67
+				t.Error("the price of a bottle:", d.PerBottle())
+			}
+		}
+		return out
+	}
+	if got, want := sizes(), (map[string]float64{"Talisker": 70, "Linie": 0, "Concha y Toro": 225}); !maps.Equal(got, want) {
+		t.Errorf("after the change %v, want %v", got, want)
+	}
+	ok(t, s.EditDrink(1, label.Drink{Maker: "Talisker", Kind: "whisky"}, 37.5))
+	if got := sizes()["Talisker"]; got != 37.5 {
+		t.Error(got)
+	}
+	for _, size := range []float64{-1, 2000.5, math.NaN(), math.Inf(1)} {
+		if err := s.EditDrink(1, label.Drink{Maker: "Talisker", Kind: "whisky"}, size); !errors.Is(err, ErrInvalid) {
+			t.Error(size, err)
+		}
+		if err := s.SetBox(3, 299, size, time.Time{}); !errors.Is(err, ErrInvalid) {
+			t.Error("box", size, err)
+		}
+	}
+}
+
 func TestOpen(t *testing.T) {
 	t.Parallel()
 	dir := filepath.Join(t.TempDir(), "share", "vinskap")
@@ -350,7 +403,7 @@ func TestOpen(t *testing.T) {
 			t.Errorf("%s has mode %o, want %o", file, got, want)
 		}
 	}
-	for pragma, want := range map[string]string{"journal_mode": "wal", "synchronous": "2", "foreign_keys": "1", "user_version": "18"} {
+	for pragma, want := range map[string]string{"journal_mode": "wal", "synchronous": "2", "foreign_keys": "1", "user_version": "19"} {
 		var got string
 		ok(t, s.db.QueryRow(`PRAGMA `+pragma).Scan(&got))
 		if got != want {
@@ -375,7 +428,8 @@ func TestOpen(t *testing.T) {
 		t.Errorf("the photo is gone after a reopen: %v", err)
 	}
 	// A database from an older version gets the new tables and keeps its data.
-	const seventeen = `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER NOT NULL DEFAULT 300 CHECK (size > 0); PRAGMA user_version = 17;`
+	const eighteen = `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER CHECK (size > 0); PRAGMA user_version = 18;`
+	const seventeen = eighteen + `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER NOT NULL DEFAULT 300 CHECK (size > 0); PRAGMA user_version = 17;`
 	const sixteen = seventeen + `ALTER TABLE wine_type DROP COLUMN said; PRAGMA user_version = 16;`
 	const fifteen = sixteen + `DROP TABLE home; PRAGMA user_version = 15;`
 	const fourteen = fifteen + `ALTER TABLE drink ADD COLUMN place TEXT NOT NULL DEFAULT ''; UPDATE drink SET place = coalesce((SELECT p.name FROM place p WHERE p.id = place_id), '');
@@ -532,7 +586,7 @@ func TestOpen(t *testing.T) {
 	if h, err := s.Home(); err != nil || h != (Home{Name: "Hjemme", Ready: true}) {
 		t.Errorf("a cabinet that was in use is not asked where the bottles are: %+v, %v", h, err)
 	}
-	_, err = s.db.Exec(`PRAGMA user_version = 19`)
+	_, err = s.db.Exec(fmt.Sprint(`PRAGMA user_version = `, schemaVersion+1))
 	ok(t, err)
 	ok(t, s.Close())
 	if s, err := Open(path); err == nil {

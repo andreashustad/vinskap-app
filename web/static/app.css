@@ -408,13 +408,20 @@ h1.home.long { flex: 1 0 100%; font-size: 1.75rem; }
 .cameras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
+/* A tap that waits for the server: what was tapped stays pressed, and after half a second a line moves along the top. */
+.pressed { opacity: 0.6; }
+.wait { position: fixed; inset: 0 0 auto; z-index: 2; padding-top: env(safe-area-inset-top); pointer-events: none; text-align: center; }
+.wait::before { content: ""; display: block; height: 0.25rem; background: linear-gradient(var(--oak), var(--oak)) 0 0 / 40% 100% no-repeat var(--raised); }
+.wait p { display: inline-block; margin: 0.5rem 1rem; border-radius: 0.5rem; background: var(--raised); }
+.wait p:not(:empty) { padding: 0.5rem 1rem; }
+
 /* Covers the page from the shutter until the answer is here. */
 .busy .quiet { order: 2; font: 500 1rem/1.5 "Instrument Sans", system-ui, sans-serif; }
 .busy { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 1.25rem; background: rgb(20 20 21 / 0.96); font: 400 1.75rem/1.25 Newsreader, Georgia, serif; }
 .busy p { margin: 0; }
 .busy::after { order: 1; content: ""; width: 9rem; height: 0.25rem; border-radius: 0.125rem; background: linear-gradient(var(--oak), var(--oak)) 0 0 / 40% 100% no-repeat var(--raised); }
 @media (prefers-reduced-motion: no-preference) {
-  .busy::after { animation: sweep 1.4s ease-in-out infinite alternate; }
+  .busy::after, .wait::before { animation: sweep 1.4s ease-in-out infinite alternate; }
   @keyframes sweep { to { background-position: 100% 0; } }
 }
 

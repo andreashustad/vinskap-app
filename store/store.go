@@ -358,9 +358,17 @@ UPDATE drink SET size = box_size WHERE kind = 'boxed wine';
 ALTER TABLE drink DROP COLUMN box_size;
 `
 
+// halfSchema came with version 19: a size can have decimals, as the 37.5 of a half bottle.
+const halfSchema = `
+ALTER TABLE drink RENAME COLUMN size TO whole_size;
+ALTER TABLE drink ADD COLUMN size REAL CHECK (size > 0);
+UPDATE drink SET size = whole_size;
+ALTER TABLE drink DROP COLUMN whole_size;
+`
+
 // changes holds what each version added, in order: a database of version n needs those from n on.
 var changes = []string{schema, typeSchema, doubtSchema, personSchema, backSchema, ownerSchema, tastingSchema, drinkSchema, useSchema,
-	priceSchema, keepSchema, windowSchema, wishSchema, boxSchema, placeSchema, homeSchema, saidSchema, sizeSchema}
+	priceSchema, keepSchema, windowSchema, wishSchema, boxSchema, placeSchema, homeSchema, saidSchema, sizeSchema, halfSchema}
 
 const schema = `
 CREATE TABLE photo (

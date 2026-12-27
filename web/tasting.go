@@ -210,7 +210,7 @@ func (s *server) tastings(w http.ResponseWriter, r *http.Request, _ int64) error
 	if v.Sort == "nyeste" {
 		list, v.Cut = first(r, list)
 		v.Rows = rowsOf(people, list)
-		render(w, http.StatusOK, "tastings", v)
+		render(w, r, http.StatusOK, "tastings", v)
 		return nil
 	}
 	// By score there is one line per wine. The one drunk last comes first, and stays so among equals.
@@ -236,11 +236,11 @@ func (s *server) tastings(w http.ResponseWriter, r *http.Request, _ int64) error
 	for _, wine := range wines {
 		v.Rows = append(v.Rows, wineRow(people, wine))
 	}
-	render(w, http.StatusOK, "tastings", v)
+	render(w, r, http.StatusOK, "tastings", v)
 	return nil
 }
 
-func (s *server) tasting(w http.ResponseWriter, _ *http.Request, id int64) error {
+func (s *server) tasting(w http.ResponseWriter, r *http.Request, id int64) error {
 	t, err := s.st.Tasting(id)
 	if err != nil {
 		return err
@@ -268,7 +268,7 @@ func (s *server) tasting(w http.ResponseWriter, _ *http.Request, id int64) error
 		unread := v.Photo.State == store.StateQueued || v.Photo.State == store.StateReading
 		v.Refresh = unread && v.ModelOK
 	}
-	render(w, http.StatusOK, "tasting", v)
+	render(w, r, http.StatusOK, "tasting", v)
 	return nil
 }
 

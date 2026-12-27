@@ -3,6 +3,7 @@ package store
 import (
 	"database/sql"
 	"fmt"
+	"math"
 	"slices"
 	"time"
 
@@ -21,7 +22,7 @@ type Drink struct {
 	Off   bool // put in by mistake, and taken off the list
 	Since time.Time
 
-	Size int // in centilitres, 0 when nobody has said
+	Size float64 // in centilitres, 0 when nobody has said. A half bottle is 37.5
 
 	// Only for a box of wine.
 	Opened  time.Time // zero while nobody has opened it
@@ -51,7 +52,7 @@ func (d Drink) Open() bool {
 }
 
 // PerBottle is the price of a box divided by the bottles in it, so that it can be held against the price of a bottle.
-func (d Drink) PerBottle() int { return (d.Price*perBottle + d.Size/2) / d.Size }
+func (d Drink) PerBottle() int { return int(math.Round(float64(d.Price*perBottle) / d.Size)) }
 
 // off holds for a bottle that was put in by mistake: its photo is among the discarded ones. It keeps all that was said about it.
 const off = `EXISTS (SELECT 1 FROM photo WHERE photo.id = drink.photo_id AND photo.state = 'discarded')`
@@ -272,8 +273,8 @@ func (s *Store) RemoveDrink(id int64) error {
 }
 
 // SetBox keeps what a box of wine cost, its size in centilitres and the day it was opened. No price and no day take them away.
-func (s *Store) SetBox(id int64, price, size int, opened time.Time) error {
-	if price < 0 || price > maxPrice || size < perBottle || size > maxSize || !opened.IsZero() && (opened.Year() < firstYear || opened.After(s.now())) {
+func (s *Store) SetBox(id int64, price int, size float64, opened time.Time) error {
+	if price < 0 || price > maxPrice || !(size >= perBottle && size <= maxSize) || !opened.IsZero() && (opened.Year() < firstYear || opened.After(s.now())) {
 		return fmt.Errorf("%w: box", ErrInvalid)
 	}
 	at := int64(0)
@@ -285,9 +286,10 @@ func (s *Store) SetBox(id int64, price, size int, opened time.Time) error {
 
 // EditDrink corrects the text and the size, which is 0 when nobody knows. A box keeps its size, see SetBox. A bottle that becomes a
 // box, or the other way, loses it.
-func (s *Store) EditDrink(id int64, d label.Drink, size int) error {
+func (s *Store) EditDrink(id int64, d label.Drink, size float64) error {
 	d.Maker, d.Name = clean(d.Maker), clean(d.Name)
-	if d.Maker == "" && d.Name == "" || !slices.Contains(label.DrinkKinds, d.Kind) && d.Kind != label.Boxed || d.Age < 0 || d.Age > 100 || !(d.Alcohol >= 0 && d.Alcohol <= 100) || size < 0 || size > maxSize {
+	size = math.Round(size*100) / 100 // the form takes two decimals
+	if d.Maker == "" && d.Name == "" || !slices.Contains(label.DrinkKinds, d.Kind) && d.Kind != label.Boxed || d.Age < 0 || d.Age > 100 || !(d.Alcohol >= 0 && d.Alcohol <= 100) || !(size >= 0 && size <= maxSize) {
 		return fmt.Errorf("%w: drink", ErrInvalid)
 	}
 	return change(s.db, "drink", id, `UPDATE drink SET maker = ?1, name = ?2, kind = ?3, age = ?4, alcohol = ?5,

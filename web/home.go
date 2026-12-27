@@ -224,19 +224,19 @@ func (s *server) lodgings(w http.ResponseWriter, r *http.Request, _ int64) error
 			v.Invited = &sum.People[0]
 		}
 	}
-	render(w, http.StatusOK, "homes", v)
+	render(w, r, http.StatusOK, "homes", v)
 	return nil
 }
 
 // refuse answers a form about a person or a home that cannot be saved.
-func refuse(w http.ResponseWriter, err error) error {
+func refuse(w http.ResponseWriter, r *http.Request, err error) error {
 	message := "Det ble ikke lagret. Et navn på et hjem kan ha 24 tegn, et navn på en person 40, og e-postadressen må være skrevet riktig."
 	if errors.Is(err, errTaken) {
 		message = "Adressen kan ikke brukes her. En adresse hører til ett hjem."
 	} else if !errors.Is(err, store.ErrInvalid) {
 		return err
 	}
-	render(w, http.StatusBadRequest, "error", view{Title: "Feil", Status: http.StatusBadRequest, Message: message})
+	render(w, r, http.StatusBadRequest, "error", view{Title: "Feil", Status: http.StatusBadRequest, Message: message})
 	return nil
 }
 
@@ -244,21 +244,21 @@ func (s *server) addHome(w http.ResponseWriter, r *http.Request, _ int64) error 
 	person := r.PostFormValue("name")
 	id, err := s.homes.found(cmp.Or(strings.TrimSpace(r.PostFormValue("home")), "Hjemme"), person, r.PostFormValue("email"))
 	if err != nil {
-		return refuse(w, err)
+		return refuse(w, r, err)
 	}
 	return seeOther(w, r, "/hjem?ny="+strconv.Itoa(id))
 }
 
 func (s *server) pauseHome(w http.ResponseWriter, r *http.Request, id int64) error {
 	if err := s.homes.pause(int(id), r.PostFormValue("steng") == "1"); err != nil {
-		return refuse(w, err)
+		return refuse(w, r, err)
 	}
 	return seeOther(w, r, "/hjem")
 }
 
 func (s *server) nameHome(w http.ResponseWriter, r *http.Request, _ int64) error {
 	if err := s.st.NameHome(r.PostFormValue("home")); err != nil {
-		return refuse(w, err)
+		return refuse(w, r, err)
 	}
 	return seeOther(w, r, "/")
 }
@@ -274,7 +274,7 @@ func (s *server) welcome(w http.ResponseWriter, r *http.Request, _ int64) error 
 	if s.about.Ready {
 		return seeOther(w, r, "/")
 	}
-	render(w, http.StatusOK, "welcome", view{Title: "Velkommen", Name: s.about.Name, CallLimit: s.ModelLimit})
+	render(w, r, http.StatusOK, "welcome", view{Title: "Velkommen", Name: s.about.Name, CallLimit: s.ModelLimit})
 	return nil
 }
 

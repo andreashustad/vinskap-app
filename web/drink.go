@@ -54,7 +54,7 @@ func drinkTitle(d store.Drink) string { return cmp.Or(pretty(d.Name), pretty(d.M
 
 // sizes are the boxes that are sold, in centilitres.
 var sizes = []struct {
-	Size  int
+	Size  float64
 	Label string
 }{{150, "1,5 liter"}, {200, "2 liter"}, {225, "2,25 liter"}, {300, "3 liter"}, {500, "5 liter"}, {1000, "10 liter"}}
 
@@ -86,7 +86,7 @@ func drinkFacts(d store.Drink) string {
 		parts = append(parts, percent(d.Alcohol))
 	}
 	if d.Size != 0 && !d.Boxed() {
-		parts = append(parts, strconv.Itoa(d.Size)+" cl")
+		parts = append(parts, comma(d.Size)+" cl")
 	}
 	return strings.Join(parts, " · ")
 }
@@ -153,7 +153,7 @@ func (s *server) drinks(w http.ResponseWriter, r *http.Request, _ int64) error {
 		}
 		v.Drinks = append(v.Drinks, d)
 	}
-	render(w, http.StatusOK, "drinks", v)
+	render(w, r, http.StatusOK, "drinks", v)
 	return nil
 }
 
@@ -209,7 +209,7 @@ func (s *server) drink(w http.ResponseWriter, r *http.Request, id int64) error {
 		v.Title, v.Class, v.Saved = "Sett inn", "docked task", s.saved(r)
 		v.Known = known(d, all)
 	}
-	render(w, http.StatusOK, "drink", v)
+	render(w, r, http.StatusOK, "drink", v)
 	return nil
 }
 
@@ -302,9 +302,11 @@ func (s *server) setBox(w http.ResponseWriter, r *http.Request, id int64) error 
 		}
 	}
 	if r.PostForm.Has("size") {
-		if d.Size, err = strconv.Atoi(r.PostFormValue("size")); err != nil {
+		size, err := strconv.Atoi(r.PostFormValue("size"))
+		if err != nil {
 			return store.ErrInvalid
 		}
+		d.Size = float64(size)
 	}
 	// The form sends the day along with the price. Only a day that was changed there is one that somebody gave, and an old
 	// page must not take away what the other one did in the meantime.
@@ -377,17 +379,13 @@ func (s *server) editDrink(w http.ResponseWriter, r *http.Request, id int64) err
 			return store.ErrInvalid
 		}
 	}
-	if v := strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(r.PostFormValue("alcohol")), "%")); v != "" {
-		if d.Alcohol, err = strconv.ParseFloat(strings.Replace(v, ",", ".", 1), 64); err != nil {
-			return store.ErrInvalid
-		}
+	if d.Alcohol, err = measured(r.PostFormValue("alcohol"), "%"); err != nil {
+		return err
 	}
-	size := 0
+	size := 0.0
 	if r.PostForm.Has("size") {
-		if v := strings.TrimSpace(r.PostFormValue("size")); v != "" {
-			if size, err = strconv.Atoi(v); err != nil {
-				return store.ErrInvalid
-			}
+		if size, err = measured(r.PostFormValue("size"), "cl"); err != nil {
+			return err
 		}
 	} else if now, err := s.st.Drink(id); err != nil { // a page from before there was a size
 		return err

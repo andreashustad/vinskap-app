@@ -6,12 +6,21 @@ document.addEventListener("change", (event) => {
 
 document.addEventListener("submit", (event) => {
   const form = event.target;
-  if (form.dataset.sent) {
+  if (form.dataset.sent || (saving && !form.matches("[data-auto]"))) { // the answer to one save at a time. A photo is never turned away
     event.preventDefault();
     return;
   }
   form.dataset.sent = "1";
-  if (!form.matches("[data-auto]")) return;
+  sessionStorage.setItem("endret", Date.now());
+  if (!form.matches("[data-auto]")) {
+    // A page that refreshes itself would forget the answer, and an iPhone before iOS 16 cannot do this. There the browser sends it.
+    if (form !== refused && form.requestSubmit && !document.querySelector("meta[http-equiv=refresh]")) {
+      event.preventDefault();
+      save(form, event.submitter);
+    }
+    refused = undefined;
+    return;
+  }
   const photo = form.elements.photo?.files[0];
   if (photo) {
     event.preventDefault();
@@ -25,6 +34,72 @@ document.addEventListener("submit", (event) => {
     document.querySelector(".busy").hidden = false;
     document.querySelector(".busy button").focus();
   });
+});
+
+// A form is sent from here, so that "back" leads to the page before and not to the same page once more: a page that comes again
+// takes the place of the old one, and a page for editing leads back to the one it was opened from. A form that is refused, or
+// that meets the login, saved nothing. The browser sends it again and shows the answer.
+let saving, refused;
+async function save(form, button) {
+  saving = form;
+  waiting(button);
+  const body = new URLSearchParams(new FormData(form));
+  if (button?.name) body.append(button.name, button.value);
+  const answer = await fetch(form.action, { method: "POST", body, headers: { "X-Save": "1" }, redirect: "manual", keepalive: true }).catch(() => {});
+  if (saving !== form) return; // on the way to another page
+  saving = undefined;
+  if (!answer || answer.status >= 500) {
+    ready();
+    alert("Fikk ikke svar. Det kan være lagret likevel, så se etter før du prøver igjen.");
+    return;
+  }
+  if (answer.status !== 204) {
+    ready();
+    refused = form;
+    form.requestSubmit(button);
+    return;
+  }
+  const to = new URL(answer.headers.get("X-Next"), location.href);
+  const before = window.navigation?.entries()[navigation.currentEntry.index - 1]?.url;
+  const behind = before && new URL(before);
+  if (to.pathname !== location.pathname) {
+    if (behind && behind.pathname === to.pathname && (!to.search || to.search === behind.search)) history.back();
+    else if (/^\/(bottle|back|sted)\//.test(location.pathname)) location.replace(to); // a page for editing is done with
+    else location.assign(to);
+  } else if (to.hash) {
+    history.replaceState(null, "", to); // to replace the page with a place on it would only scroll
+    location.reload();
+  } else location.replace(to);
+}
+
+// What was tapped looks pressed at once. The line comes only when the answer takes long enough to wonder, so that it does not flicker.
+let timers = [];
+function waiting(tapped) {
+  tapped?.classList.add("pressed");
+  if (timers.length) return;
+  const line = document.querySelector(".wait");
+  timers = [
+    setTimeout(() => (line.hidden = !document.querySelector(".busy").hidden), 500),
+    setTimeout(() => (line.firstElementChild.textContent = "Treg forbindelse, venter fortsatt"), 10000),
+  ];
+}
+function waited() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  document.querySelectorAll(".pressed").forEach((e) => e.classList.remove("pressed"));
+  document.querySelector(".wait").hidden = true;
+  document.querySelector(".wait p").textContent = "";
+}
+// Links and everything else that leads to another page. A browser without this shows the line for forms only.
+window.navigation?.addEventListener("navigate", (event) => {
+  if (event.destination.sameDocument || event.downloadRequest !== null) return;
+  saving = undefined;
+  event.signal.addEventListener("abort", () => {
+    waited();
+    if (document.querySelector("meta[http-equiv=refresh]")) return; // it was the refresh that gave way to a form
+    for (const form of document.forms) if (!form.matches("[data-auto]")) delete form.dataset.sent;
+  });
+  waiting(event.sourceElement);
 });
 
 // A photo is made smaller before it is sent, so that a poor connection carries a tenth of it. The server still makes its own from
@@ -122,14 +197,21 @@ addEventListener("keydown", (event) => {
 
 // ready makes the page usable again.
 function ready() {
+  waited();
+  saving = undefined;
   for (const form of document.forms) delete form.dataset.sent;
   document.querySelectorAll("input[type=file]").forEach((input) => (input.disabled = false));
   document.querySelector(".busy").hidden = true;
 }
 
-// The back button can bring the page back as it was left.
-addEventListener("pageshow", () => {
+// The back button can bring the page back as it was left. When something was saved since, it is old.
+const shown = Date.now();
+addEventListener("pageshow", (event) => {
   ready();
+  if (event.persisted && Number(sessionStorage.getItem("endret")) > shown) {
+    location.reload();
+    return;
+  }
   for (const form of document.forms) {
     if (form.matches("[data-auto]")) form.reset();
   }
@@ -174,6 +256,7 @@ document.addEventListener("change", async (event) => {
   const value = field.value;
   said.textContent = field.checkValidity() ? "" : "Bare tall";
   if (said.textContent) return;
+  sessionStorage.setItem("endret", Date.now());
   try {
     const body = new URLSearchParams({ [field.name]: value, [before.name]: before.value, stille: "1" });
     const answer = await fetch(form.action, { method: "POST", body, redirect: "manual", keepalive: true });

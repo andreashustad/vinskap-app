@@ -2,6 +2,7 @@ package web
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
 	"crypto/sha256"
 	"encoding/binary"
@@ -198,7 +199,7 @@ func TestProtection(t *testing.T) {
 	if n, _ := a.st.QueuedCount(); err != nil || p.State != store.StateReady || n != 0 {
 		t.Fatalf("a refused request changed something: %+v %d %v", p, n, err)
 	}
-	// What Chrome sends for our own form under Referrer-Policy no-referrer.
+	// What Chrome sends for our own form from a page without a referrer.
 	if w := a.do(confirm("Origin", "null", "Sec-Fetch-Site", "same-origin")); w.Code != 303 {
 		t.Fatalf("own form refused: %d %s", w.Code, w.Body)
 	}
@@ -211,7 +212,7 @@ func TestProtection(t *testing.T) {
 		h := a.do(httptest.NewRequest("GET", path, nil)).Header()
 		csp := h.Get("Content-Security-Policy")
 		if !strings.Contains(csp, "frame-ancestors 'none'") || strings.Contains(csp, "unsafe") || !strings.Contains(csp, "script-src 'self';") ||
-			h.Get("X-Content-Type-Options") != "nosniff" || h.Get("Referrer-Policy") != "no-referrer" {
+			h.Get("X-Content-Type-Options") != "nosniff" || h.Get("Referrer-Policy") != "same-origin" {
 			t.Error(path, h)
 		}
 		switch path {
@@ -220,9 +221,33 @@ func TestProtection(t *testing.T) {
 				t.Error(path, h.Get("Cache-Control"))
 			}
 		case "/photo/1/image":
-			if h.Get("Content-Type") != "image/jpeg" || !strings.HasPrefix(h.Get("Cache-Control"), "private") {
+			if h.Get("Content-Type") != "image/jpeg" || h.Get("Cache-Control") != "private, max-age=86400, stale-while-revalidate=31536000" {
 				t.Error(path, h)
 			}
+		}
+	}
+}
+
+// Cloudflare leaves the pages as they are, so the app makes them small itself.
+func TestCompressed(t *testing.T) {
+	a := newApp(t)
+	for path, code := range map[string]int{"/": 200, "/ord": 200, "/bottle/99": 404} {
+		plain := a.do(httptest.NewRequest("GET", path, nil))
+		r := httptest.NewRequest("GET", path, nil)
+		r.Header.Set("Accept-Encoding", "br, gzip")
+		w := a.do(r)
+		if plain.Header().Get("Content-Encoding") != "" || w.Header().Get("Content-Encoding") != "gzip" || w.Code != code || w.Body.Len() >= plain.Body.Len() {
+			t.Fatal(path, w.Code, w.Header(), w.Body.Len(), plain.Body.Len())
+		}
+		if !slices.Equal(w.Header().Values("Vary"), []string{"Cookie", "Accept-Encoding"}) {
+			t.Error(path, w.Header().Values("Vary"))
+		}
+		z, err := gzip.NewReader(w.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if page, err := io.ReadAll(z); err != nil || !bytes.Equal(page, plain.Body.Bytes()) {
+			t.Error(path, "is another page when it is compressed:", err)
 		}
 	}
 }
@@ -917,7 +942,7 @@ func TestLexicon(t *testing.T) {
 	if n := strings.Count(a.get("/bord?drue=melon"), "<h1>De er søsken</h1>"); n != 1 {
 		t.Error("told", n, "times")
 	}
-	has("/bord", "Tåkedruen", "Gracias, no", `class="busy"`) // app.js needs that element on every page
+	has("/bord", "Tåkedruen", "Gracias, no", `class="busy"`, `class="wait"`) // app.js needs those elements on every page
 
 	if body := has("/omrader", "1 flaske hjemme"); strings.Index(body, "/omrade/piemonte") > strings.Index(body, "Flere områder") || strings.Index(body, "/omrade/pfalz") < strings.Index(body, "Flere områder") {
 		t.Error("the areas in the cabinet do not come first")
@@ -1772,6 +1797,10 @@ func TestDrinks(t *testing.T) {
 	}{
 		{edit("size", "35"), "12 år · 46,5 % · 35 cl</p>", "Whisky, 35 cl<"},
 		{edit(), "12 år · 46,5 % · 35 cl</p>", "Whisky, 35 cl<"},
+		{edit("size", "37.5"), "12 år · 46,5 % · 37,5 cl</p>", "Whisky, 37,5 cl<"},
+		{edit("size", " 18,7 cl "), "12 år · 46,5 % · 18,7 cl</p>", "Whisky, 18,7 cl<"},
+		{edit("size", "37,125"), "12 år · 46,5 % · 37,13 cl</p>", "Whisky, 37,13 cl<"}, // what the form can show again
+		{edit("size", "5e-324"), "12 år · 46,5 %</p>", "Whisky<"},
 		{edit("size", " "), "12 år · 46,5 %</p>", "Whisky<"},
 		{edit("size", "70", "kind", label.Boxed), "3 liter · ", "Vin på boks"},
 		{edit(), "12 år · 46,5 %</p>", "Whisky<"}, // not the size of the box
@@ -1782,7 +1811,7 @@ func TestDrinks(t *testing.T) {
 	}
 	for name, r := range map[string]*http.Request{
 		"no name": edit("maker", "", "name", " "), "kind": edit("kind", "wine"), "age": edit("age", "-1"), "alcohol": edit("alcohol", "101"),
-		"not a number": edit("alcohol", "NaN"), "size": edit("size", "-1"), "large": edit("size", "2001"), "no size": edit("size", "stor"), "level": post(malt+"/igjen", url.Values{"level": {"4"}}), "no level": post(malt+"/igjen", nil),
+		"not a number": edit("alcohol", "NaN"), "size": edit("size", "-1"), "large": edit("size", "2001"), "no size": edit("size", "stor"), "size not a number": edit("size", "NaN"), "two commas": edit("size", "3,7,5"), "level": post(malt+"/igjen", url.Values{"level": {"4"}}), "no level": post(malt+"/igjen", nil),
 		"no place": post(malt+"/sted", url.Values{"place": {" "}}), "long place": post(malt+"/sted", url.Values{"place": {strings.Repeat("x", 41)}}),
 	} {
 		if w := a.do(r); w.Code != 400 {
@@ -2073,6 +2102,43 @@ func TestOldPage(t *testing.T) {
 	a.do(post("/drukket/1", old))
 	if x, err := a.st.Tasting(1); err != nil || x.Bottle.Wine.Vintage != 2018 || x.Place != "Hytta" || x.At.Year() != 2024 {
 		t.Errorf("%+v %v", x, err)
+	}
+}
+
+// app.js sends a form itself, and is told where to go. Anything but a save that went well is answered as always.
+func TestSaveFromTheScript(t *testing.T) {
+	a := newApp(t)
+	if err := a.st.SuggestDrink(a.read(store.In, "1", label.Reading{Producer: "Soerlie"}), label.Drink{Maker: "Soerlie", Kind: "cognac or brandy"}); err != nil {
+		t.Fatal(err)
+	}
+	save := func(size string, script bool) *httptest.ResponseRecorder {
+		r := post("/annet/1", url.Values{"maker": {"Soerlie"}, "kind": {"cognac or brandy"}, "size": {size}})
+		if script {
+			r.Header.Set("X-Save", "1")
+		}
+		return a.do(r)
+	}
+	size := func() float64 {
+		d, err := a.st.Drink(1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return d.Size
+	}
+	if w := save("70", true); w.Code != 204 || w.Header().Get("X-Next") != "/annet/1" || w.Header().Get("Location") != "" || size() != 70 {
+		t.Error(w.Code, w.Header(), size())
+	}
+	if w := save("50", false); w.Code != 303 || w.Header().Get("Location") != "/annet/1" || w.Header().Get("X-Next") != "" || size() != 50 {
+		t.Error(w.Code, w.Header(), size())
+	}
+	if w := save("mye", true); w.Code != 400 || w.Header().Get("X-Next") != "" || size() != 50 {
+		t.Error("refused:", w.Code, w.Header(), size())
+	}
+	r := post("/annet/1", url.Values{"maker": {"Soerlie"}, "kind": {"cognac or brandy"}, "size": {"35"}})
+	r.Header.Set("X-Save", "1")
+	r.Header.Set("Sec-Fetch-Site", "cross-site")
+	if w := a.do(r); w.Code != 403 || size() != 50 {
+		t.Error("another site:", w.Code, size())
 	}
 }
 

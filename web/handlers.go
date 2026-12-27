@@ -64,7 +64,7 @@ func (s *server) home(w http.ResponseWriter, r *http.Request, _ int64) error {
 		return err
 	}
 	v.LoginEnds = !s.until.IsZero() && time.Until(s.until) < 24*time.Hour
-	render(w, http.StatusOK, "home", v)
+	render(w, r, http.StatusOK, "home", v)
 	return nil
 }
 
@@ -114,11 +114,11 @@ func (s *server) fillWaiting(v *view) error {
 	return err
 }
 
-func notSaved(w http.ResponseWriter, status int, why string, err error) {
+func notSaved(w http.ResponseWriter, r *http.Request, status int, why string, err error) {
 	if err != nil {
 		log.Printf("web: upload: %v", err)
 	}
-	render(w, status, "error", view{Title: "Bildet ble ikke lagret", Status: status, Message: why})
+	render(w, r, status, "error", view{Title: "Bildet ble ikke lagret", Status: status, Message: why})
 }
 
 const diskTrouble = "Kunne ikke skrive til databasen. Prøv igjen om litt."
@@ -139,7 +139,7 @@ func (s *server) receive(w http.ResponseWriter, r *http.Request, known func(hash
 	case s.uploads <- struct{}{}:
 		defer func() { <-s.uploads }()
 	case <-wait.Done():
-		notSaved(w, http.StatusServiceUnavailable, "Det kommer for mange bilder på en gang. Vent litt, og prøv igjen.", nil)
+		notSaved(w, r, http.StatusServiceUnavailable, "Det kommer for mange bilder på en gang. Vent litt, og prøv igjen.", nil)
 		return
 	}
 
@@ -148,31 +148,31 @@ func (s *server) receive(w http.ResponseWriter, r *http.Request, known func(hash
 	var tooLarge *http.MaxBytesError
 	switch {
 	case errors.As(err, &tooLarge) || len(data) > maxUpload:
-		notSaved(w, http.StatusRequestEntityTooLarge, "Bildet er større enn 20 MB.", nil)
+		notSaved(w, r, http.StatusRequestEntityTooLarge, "Bildet er større enn 20 MB.", nil)
 		return
 	case err != nil || len(data) == 0:
-		notSaved(w, http.StatusBadRequest, "Opplastingen kom ikke fram. Prøv igjen.", nil)
+		notSaved(w, r, http.StatusBadRequest, "Opplastingen kom ikke fram. Prøv igjen.", nil)
 		return
 	}
 	if id, err = known(hash); err != nil {
-		notSaved(w, http.StatusInternalServerError, diskTrouble, err)
+		notSaved(w, r, http.StatusInternalServerError, diskTrouble, err)
 		return
 	} else if id != 0 {
 		return id, false, true
 	}
 	photo, thumb, err := shrink(data)
 	if errors.Is(err, errNotPhoto) {
-		notSaved(w, http.StatusBadRequest, "Fila er ikke et bilde i JPEG eller PNG, eller bildet har for høy oppløsning (over 25 megapiksler).", nil)
+		notSaved(w, r, http.StatusBadRequest, "Fila er ikke et bilde i JPEG eller PNG, eller bildet har for høy oppløsning (over 25 megapiksler).", nil)
 		return
 	} else if err != nil {
-		notSaved(w, http.StatusInternalServerError, "Bildet kunne ikke behandles. Prøv igjen.", err)
+		notSaved(w, r, http.StatusInternalServerError, "Bildet kunne ikke behandles. Prøv igjen.", err)
 		return
 	}
 	if id, created, err = add(hash, photo, thumb, taken(head)); errors.Is(err, store.ErrFull) {
-		notSaved(w, http.StatusTooManyRequests, fmt.Sprintf("Det er kommet %d bilder i dag, og flere tar appen ikke imot på en dag. Prøv igjen i morgen.", store.PhotosPerDay), nil)
+		notSaved(w, r, http.StatusTooManyRequests, fmt.Sprintf("Det er kommet %d bilder i dag, og flere tar appen ikke imot på en dag. Prøv igjen i morgen.", store.PhotosPerDay), nil)
 		return
 	} else if err != nil {
-		notSaved(w, http.StatusInternalServerError, diskTrouble, err)
+		notSaved(w, r, http.StatusInternalServerError, diskTrouble, err)
 		return
 	}
 	return id, created, true
@@ -262,8 +262,8 @@ func (s *server) await(r *http.Request, id int64) {
 	})
 }
 
-// stored sends a photo. After a day the phone asks whether it is still the same, and the answer is no more than that. It is not
-// kept for good: after a restored backup a number can belong to another photo.
+// stored sends a photo. For a year the phone shows the one it has at once. When that is more than a day old, it also asks in the
+// background whether it is still the same: after a restored backup a number can belong to another photo.
 func stored(load func(*store.Store, int64) ([]byte, error)) handler {
 	return func(s *server, w http.ResponseWriter, r *http.Request, id int64) error {
 		data, err := load(s.st, id)
@@ -271,7 +271,7 @@ func stored(load func(*store.Store, int64) ([]byte, error)) handler {
 			return err
 		}
 		w.Header().Set("Content-Type", "image/jpeg")
-		w.Header().Set("Cache-Control", "private, max-age=86400")
+		w.Header().Set("Cache-Control", "private, max-age=86400, stale-while-revalidate=31536000")
 		w.Header().Set("ETag", fmt.Sprintf(`"%x"`, sha256.Sum256(data)))
 		http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(data))
 		return nil
@@ -358,7 +358,7 @@ func (s *server) photo(w http.ResponseWriter, r *http.Request, id int64) error {
 	if p.Direction == store.In && v.Shelf != 0 && !v.Refresh && (p.State == store.StateQueued || p.State == store.StateReading) {
 		v.Class, v.Dock = "docked task", "-"
 	}
-	render(w, http.StatusOK, "photo", v)
+	render(w, r, http.StatusOK, "photo", v)
 	return nil
 }
 
@@ -491,11 +491,11 @@ func (s *server) shelf(w http.ResponseWriter, r *http.Request, id int64) error {
 			v.ForID, v.Class, v.Dock = p.ID, "", ""
 		}
 	}
-	render(w, http.StatusOK, "shelf", v)
+	render(w, r, http.StatusOK, "shelf", v)
 	return nil
 }
 
-func (s *server) bottle(w http.ResponseWriter, _ *http.Request, id int64) error {
+func (s *server) bottle(w http.ResponseWriter, r *http.Request, id int64) error {
 	b, err := s.st.Bottle(id)
 	if err != nil {
 		return err
@@ -511,7 +511,7 @@ func (s *server) bottle(w http.ResponseWriter, _ *http.Request, id int64) error 
 	if err := s.choose(&v); err != nil {
 		return err
 	}
-	render(w, http.StatusOK, "bottle", v)
+	render(w, r, http.StatusOK, "bottle", v)
 	return nil
 }
 
@@ -644,7 +644,7 @@ func (s *server) receipt(w http.ResponseWriter, r *http.Request, id int64) error
 			}
 		}
 	}
-	render(w, http.StatusOK, "receipt", v)
+	render(w, r, http.StatusOK, "receipt", v)
 	return nil
 }
 
@@ -862,7 +862,7 @@ func (s *server) fillWines(v *view, sort, only string) error {
 }
 
 // wine shows one bottle, and where the others of the same wine are.
-func (s *server) wine(w http.ResponseWriter, _ *http.Request, id int64) error {
+func (s *server) wine(w http.ResponseWriter, r *http.Request, id int64) error {
 	b, err := s.st.Bottle(id)
 	if err != nil {
 		return err
@@ -911,7 +911,7 @@ func (s *server) wine(w http.ResponseWriter, _ *http.Request, id int64) error {
 			v.Places[i].Take = b.ID
 		}
 	}
-	render(w, http.StatusOK, "wine", v)
+	render(w, r, http.StatusOK, "wine", v)
 	return nil
 }
 
@@ -940,6 +940,6 @@ func (s *server) history(w http.ResponseWriter, r *http.Request, _ int64) error 
 	}
 	v := view{Title: "Siste", Class: "docked", Dock: "-", Discarded: discarded}
 	v.Events, v.Cut = first(r, events)
-	render(w, http.StatusOK, "history", v)
+	render(w, r, http.StatusOK, "history", v)
 	return nil
 }

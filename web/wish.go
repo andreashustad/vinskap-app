@@ -14,7 +14,7 @@ type wish struct {
 	Shop  bool // with a link to the shop
 }
 
-func (s *server) wishes(w http.ResponseWriter, _ *http.Request, _ int64) error {
+func (s *server) wishes(w http.ResponseWriter, r *http.Request, _ int64) error {
 	open, done, err := s.st.Wishes()
 	if err != nil {
 		return err
@@ -49,7 +49,7 @@ func (s *server) wishes(w http.ResponseWriter, _ *http.Request, _ int64) error {
 	for _, x := range gone {
 		v.Gone = append(v.Gone, wish{Wish: store.Wish{Bottle: x.Bottle, Tasting: x.ID}, Given: given(people, x)})
 	}
-	render(w, http.StatusOK, "wishes", v)
+	render(w, r, http.StatusOK, "wishes", v)
 	return nil
 }
 

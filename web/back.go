@@ -65,7 +65,7 @@ func (s *server) back(w http.ResponseWriter, r *http.Request, id int64) error {
 		v.AddBack = addBackURL(bottle.ID) + query
 	}
 	v.Refresh = !b.Read && !b.Failed && v.ModelOK
-	render(w, http.StatusOK, "back", v)
+	render(w, r, http.StatusOK, "back", v)
 	return nil
 }
 

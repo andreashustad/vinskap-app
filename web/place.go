@@ -137,21 +137,21 @@ func boards(p store.Place) (out []int) {
 	return out
 }
 
-func (s *server) places(w http.ResponseWriter, _ *http.Request, _ int64) error {
+func (s *server) places(w http.ResponseWriter, r *http.Request, _ int64) error {
 	all, err := s.st.Places()
 	if err != nil {
 		return err
 	}
-	render(w, http.StatusOK, "placelist", view{Title: "Steder", Class: "docked", Dock: "-", All: all})
+	render(w, r, http.StatusOK, "placelist", view{Title: "Steder", Class: "docked", Dock: "-", All: all})
 	return nil
 }
 
-func (s *server) newPlace(w http.ResponseWriter, _ *http.Request, _ int64) error {
-	render(w, http.StatusOK, "place", view{Title: "Nytt sted", Class: "docked", Dock: "-", Here: store.Place{Wine: true}})
+func (s *server) newPlace(w http.ResponseWriter, r *http.Request, _ int64) error {
+	render(w, r, http.StatusOK, "place", view{Title: "Nytt sted", Class: "docked", Dock: "-", Here: store.Place{Wine: true}})
 	return nil
 }
 
-func (s *server) place(w http.ResponseWriter, _ *http.Request, id int64) error {
+func (s *server) place(w http.ResponseWriter, r *http.Request, id int64) error {
 	all, err := s.st.Places()
 	if err != nil {
 		return err
@@ -160,7 +160,7 @@ func (s *server) place(w http.ResponseWriter, _ *http.Request, id int64) error {
 	if i < 0 {
 		return store.ErrNotFound
 	}
-	render(w, http.StatusOK, "place", view{Title: all[i].Name, Class: "docked", Dock: "-", Here: all[i]})
+	render(w, r, http.StatusOK, "place", view{Title: all[i].Name, Class: "docked", Dock: "-", Here: all[i]})
 	return nil
 }
 
@@ -180,7 +180,7 @@ func (s *server) savePlace(w http.ResponseWriter, r *http.Request, id int64) err
 		}
 	}
 	if _, err := s.st.SavePlace(p, shelves); errors.Is(err, store.ErrInvalid) {
-		render(w, http.StatusBadRequest, "error", view{Title: "Feil", Status: http.StatusBadRequest,
+		render(w, r, http.StatusBadRequest, "error", view{Title: "Feil", Status: http.StatusBadRequest,
 			Message: "Stedet ble ikke lagret. Det trenger et navn som ikke er i bruk, og 0 til 40 hyller. Navnet på en hylle kan ha 14 tegn."})
 		return nil
 	} else if err != nil {

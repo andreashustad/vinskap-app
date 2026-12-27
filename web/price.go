@@ -28,7 +28,7 @@ func kroner(s string) (int, error) {
 }
 
 // prices is one field for each wine in the cabinet. Those without a price come first.
-func (s *server) prices(w http.ResponseWriter, _ *http.Request, _ int64) error {
+func (s *server) prices(w http.ResponseWriter, r *http.Request, _ int64) error {
 	cards, err := s.cards()
 	if err != nil {
 		return err
@@ -36,7 +36,7 @@ func (s *server) prices(w http.ResponseWriter, _ *http.Request, _ int64) error {
 	slices.SortStableFunc(cards, func(a, b card) int {
 		return cmp.Or(cmp.Compare(min(a.Price, 1), min(b.Price, 1)), byName(a, b))
 	})
-	render(w, http.StatusOK, "prices", view{Title: "Priser", Class: "docked", Dock: "-", Cards: cards})
+	render(w, r, http.StatusOK, "prices", view{Title: "Priser", Class: "docked", Dock: "-", Cards: cards})
 	return nil
 }
 

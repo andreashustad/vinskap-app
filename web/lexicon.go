@@ -95,7 +95,7 @@ func (s *server) grapes(w http.ResponseWriter, r *http.Request, _ int64) error {
 			v.Grapes, v.More = v.Grapes[:i], v.Grapes[i:]
 		}
 	}
-	render(w, http.StatusOK, "grapes", v)
+	render(w, r, http.StatusOK, "grapes", v)
 	return nil
 }
 
@@ -108,7 +108,7 @@ func (s *server) grape(w http.ResponseWriter, r *http.Request, _ int64) error {
 	if err != nil {
 		return err
 	}
-	render(w, http.StatusOK, "grape", view{Title: g.Name, Class: "docked", Dock: "-", Grape: g, Cards: mostly[g.Slug], Maybe: maybe[g.Slug]})
+	render(w, r, http.StatusOK, "grape", view{Title: g.Name, Class: "docked", Dock: "-", Grape: g, Cards: mostly[g.Slug], Maybe: maybe[g.Slug]})
 	return nil
 }
 
@@ -234,7 +234,7 @@ func (s *server) stories(w http.ResponseWriter, r *http.Request, _ int64) error 
 	if v.Back == "/druer" { // about everything: not the same first card every time
 		rand.Shuffle(len(v.Stories), func(i, j int) { v.Stories[i], v.Stories[j] = v.Stories[j], v.Stories[i] })
 	}
-	render(w, http.StatusOK, "stories", v)
+	render(w, r, http.StatusOK, "stories", v)
 	return nil
 }
 
@@ -277,14 +277,14 @@ func split(all []areaCount) (here, others []areaCount) {
 	return all, nil
 }
 
-func (s *server) areas(w http.ResponseWriter, _ *http.Request, _ int64) error {
+func (s *server) areas(w http.ResponseWriter, r *http.Request, _ int64) error {
 	all, err := s.areaWines()
 	if err != nil {
 		return err
 	}
 	v := view{Title: "Områdene", Class: "docked wide", Dock: "-"}
 	v.Areas, v.Others = split(all)
-	render(w, http.StatusOK, "areas", v)
+	render(w, r, http.StatusOK, "areas", v)
 	return nil
 }
 
@@ -301,17 +301,17 @@ func (s *server) area(w http.ResponseWriter, r *http.Request, _ int64) error {
 	for _, slug := range v.Area.Grapes {
 		v.Grapes = append(v.Grapes, grapeCount{Grape: guide.GrapeBySlug(slug)})
 	}
-	render(w, http.StatusOK, "area", v)
+	render(w, r, http.StatusOK, "area", v)
 	return nil
 }
 
-func (s *server) terms(w http.ResponseWriter, _ *http.Request, _ int64) error {
+func (s *server) terms(w http.ResponseWriter, r *http.Request, _ int64) error {
 	all, err := s.areaWines()
 	if err != nil {
 		return err
 	}
 	v := view{Title: "Ordene på etiketten", Class: "docked", Dock: "-", Terms: guide.Terms()}
 	v.Areas, v.Others = split(all)
-	render(w, http.StatusOK, "terms", v)
+	render(w, r, http.StatusOK, "terms", v)
 	return nil
 }

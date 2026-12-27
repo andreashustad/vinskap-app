@@ -5,6 +5,7 @@ package web
 import (
 	"bytes"
 	"cmp"
+	"compress/gzip"
 	"context"
 	"crypto/sha256"
 	"embed"
@@ -63,6 +64,7 @@ var pages = template.Must(template.New("").Funcs(template.FuncMap{
 	"when":       func(t time.Time) string { return when(t, time.Now()) },
 	"recent":     func(t time.Time) bool { return time.Since(t) < 24*time.Hour },
 	"percent":    percent,
+	"comma":      comma,
 	"drinkMaker": drinkMaker,
 	"drinkTitle": drinkTitle,
 	"drinkFacts": drinkFacts,
@@ -174,8 +176,23 @@ func capital(w string) string {
 	return prefix + string(unicode.ToUpper(first)) + w[size:]
 }
 
-func percent(v float64) string {
-	return strings.Replace(strconv.FormatFloat(v, 'f', -1, 64), ".", ",", 1) + " %"
+func percent(v float64) string { return comma(v) + " %" }
+
+func comma(v float64) string {
+	return strings.Replace(strconv.FormatFloat(v, 'f', -1, 64), ".", ",", 1)
+}
+
+// measured reads a number that a person typed, with a comma or a point, and with or without its unit. Nothing typed is 0.
+func measured(typed, unit string) (float64, error) {
+	typed = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(typed), unit))
+	if typed == "" {
+		return 0, nil
+	}
+	v, err := strconv.ParseFloat(strings.Replace(typed, ",", ".", 1), 64)
+	if err != nil {
+		return 0, store.ErrInvalid
+	}
+	return v, nil
 }
 
 func year(v int) string {
@@ -335,7 +352,7 @@ func (s *server) protect(next http.Handler) http.Handler {
 		h := w.Header()
 		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
 		h.Set("X-Content-Type-Options", "nosniff")
-		h.Set("Referrer-Policy", "no-referrer")
+		h.Set("Referrer-Policy", "same-origin")          // other sites get nothing. With "no-referrer", app.js cannot see which page is behind this one
 		h.Set("Vary", "Cookie")                          // photo 1 of one home is not photo 1 of another, when two people log in on the same phone
 		h.Set("Cache-Control", "no-store, no-transform") // no-transform: Cloudflare must not rewrite the addresses on the admin page
 		// The Host check stops DNS rebinding. The Funnel header means that the request came from the internet.
@@ -602,7 +619,7 @@ func waitingFor(photos []store.Photo, d store.Direction) waiting {
 	return w
 }
 
-func render(w http.ResponseWriter, status int, tmpl string, v view) {
+func render(w http.ResponseWriter, r *http.Request, status int, tmpl string, v view) {
 	var b bytes.Buffer
 	if err := pages.ExecuteTemplate(&b, tmpl, v); err != nil {
 		log.Printf("web: template %s: %v", tmpl, err)
@@ -610,8 +627,17 @@ func render(w http.ResponseWriter, status int, tmpl string, v view) {
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Add("Vary", "Accept-Encoding")
+	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		w.WriteHeader(status)
+		w.Write(b.Bytes())
+		return
+	}
+	w.Header().Set("Content-Encoding", "gzip") // Cloudflare does not do it, because of no-transform
 	w.WriteHeader(status)
-	w.Write(b.Bytes())
+	z := gzip.NewWriter(w)
+	z.Write(b.Bytes())
+	z.Close()
 }
 
 // refusals say what a form needs, by its route. The page has a button back to the form, and app.js puts the text in it again.
@@ -628,7 +654,7 @@ var refusals = func() map[string]string {
 		"POST /drukket/{id}":       wine + " Datoen kan ikke være etter i dag, og stedet kan ha 40 tegn.",
 		"POST /bottle/{id}/vindu":  "Skriv årene med fire siffer. Det siste året må være med, og kan ikke være før det første.",
 		"POST /priser":             price,
-		"POST /annet/{id}":         "Flasken trenger et navn og et slag. Alderen må være hele år, og prosenten et tall fra 0 til 100.",
+		"POST /annet/{id}":         "Flasken trenger et navn og et slag. Alderen må være hele år, prosenten et tall fra 0 til 100, og størrelsen høyst 2000 centiliter.",
 		"POST /annet/{id}/boks":    price + " Datoen kan ikke være etter i dag.",
 		"POST /annet/{id}/sted":    place,
 		"POST /handleliste":        "Skriv hva som skal kjøpes, med høyst 100 tegn.",
@@ -648,7 +674,7 @@ func fail(w http.ResponseWriter, r *http.Request, err error) {
 	default:
 		log.Printf("web: %v", err) // store errors never carry label text
 	}
-	render(w, status, "error", view{Title: "Feil", Status: status, Message: message})
+	render(w, r, status, "error", view{Title: "Feil", Status: status, Message: message})
 }
 
 // page turns a handler that returns an error into an http.HandlerFunc. A path ID that is not a number is a 404.
@@ -696,7 +722,13 @@ func admin(h handler) handler {
 	}
 }
 
+// seeOther leads on to another page. app.js sends a form itself and goes there on its own, see save in that file.
 func seeOther(w http.ResponseWriter, r *http.Request, url string) error {
+	if r.Header.Get("X-Save") != "" {
+		w.Header().Set("X-Next", url)
+		w.WriteHeader(http.StatusNoContent)
+		return nil
+	}
 	http.Redirect(w, r, url, http.StatusSeeOther)
 	return nil
 }

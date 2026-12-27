@@ -71,7 +71,7 @@ func (s *server) admin(w http.ResponseWriter, r *http.Request, _ int64) error {
 	if err := s.fillBackup(&v); err != nil {
 		return err
 	}
-	render(w, http.StatusOK, "admin", v)
+	render(w, r, http.StatusOK, "admin", v)
 	return nil
 }
 
@@ -79,7 +79,7 @@ func (s *server) savePerson(w http.ResponseWriter, r *http.Request, _ int64) err
 	name, email := r.PostFormValue("name"), r.PostFormValue("email")
 	_, unknown := s.st.PersonByEmail(email)
 	if err := s.homes.free(email, s.at, func() error { return s.st.SavePerson(name, email) }); err != nil {
-		return refuse(w, err)
+		return refuse(w, r, err)
 	}
 	if unknown != nil { // and not somebody who only got another name
 		if p, err := s.st.PersonByEmail(email); err == nil {

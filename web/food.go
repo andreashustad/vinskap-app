@@ -157,7 +157,7 @@ func (s *server) suggest(w http.ResponseWriter, r *http.Request, _ int64) error 
 	}
 	if err != nil {
 		log.Printf("web: food: %v", err) // fixed texts, never the dish or the answer
-		render(w, http.StatusServiceUnavailable, "suggestions", view{Title: "Vin til maten", Class: "docked", Dock: "-", Dish: dish,
+		render(w, r, http.StatusServiceUnavailable, "suggestions", view{Title: "Vin til maten", Class: "docked", Dock: "-", Dish: dish,
 			Message: "Fikk ikke noe forslag akkurat nå. Tjenesten kan være nede, eller dagens grense kan være nådd. Prøv igjen om litt."})
 		return nil
 	}
@@ -387,6 +387,6 @@ func (s *server) suggestions(w http.ResponseWriter, r *http.Request, _ int64) er
 		}
 		v.Cards = append(v.Cards, c)
 	}
-	render(w, http.StatusOK, "suggestions", v)
+	render(w, r, http.StatusOK, "suggestions", v)
 	return nil
 }
