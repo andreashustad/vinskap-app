@@ -2369,3 +2369,57 @@ ACCESS AND UNCERTAINTY
 - C14 OK: GRAPES (Destatis 2025 match), FOOD (the source says "pleasantly dry single-site Riesling"), SERVE (DWI page 9-11 and 11-13)
 
 **Not opened:** SAG 2023/2024, USDA NASS 2025 and FranceAgriMer PDFs (all 403, not worked around); MAPA 2024 full report (404); newer Italian and French variety tables; national US and Australian area tables; STYLE lines; the crush tonnes for Cabernet and Merlot.
+
+
+======== YEARS, CHECKED AGAIN 2026-12-31 ========
+
+Every type with years was compared with published drinking windows of single wines, mostly at decanter.com, bbr.com and thewinesociety.com, and with figures for the type. The numbers are years after the vintage by which the wine should be drunk. The vintage is in brackets. Five agents gathered them from search results without knowing what the guide said. Of the windows, 14 drawn at random were compared with the pages, and all 14 were right.
+A rule was changed when at least three wines, or two and a figure for the type, put the middle clearly off: as a rule two years or more, and a quarter or more. Where a figure for the type says otherwise, the rule is between the two. Where the evidence was thin, nothing was changed.
+dn.no is not a source for years: its robots.txt does not allow data to be taken out. Do not read its pages with a program.
+
+Champagne: to 15 (was to 10). Veuve Clicquot (2012) 15, Les Pionniers (2013) 19, Jacques Lorent (2013) 25, De Saint Gall (2012) 10. Guides: Decanter: vintages live 10, 15 or 20 years. Note: with a vintage.
+Champagne blanc de blancs: 4 to 13 (was 4 to 10). Tesco Finest Grand Cru (2012) 18 and (2015) 13, Veuve Monsigny (2015) 10. Guides: as Champagne. Note: two labels only.
+Petit Chablis: to 4 (was to 2). Union des Viticulteurs (2022) 5, Billaud-Simon (2023) 7, Maison Riveraine (2023) 5, B. Laroche (2020) 5. Guides: Hachette 1 to 2, Chablis board: after about two years. Note: between the wines and the guides.
+Chablis Premier Cru og Grand Cru: 3 to 10 (was 5 to 10). D. du Chardonnay (2022) 6, Malandes (2020) 8, Fèvre Vaulorent (2020) 10, Defaix Vaudésir (2020) 10, Billaud-Simon Blanchot (2020) 10. They open after 2, 2, 2, 3, 3. Guides: Chablis board: Premier Cru 5 to 10. Note: only the first year is new.
+rødvin fra landsbyene i Côte de Nuits: 3 to 12 (was 3 to 15). Magnien (2014) 12, Cathiard (2019) 9, Rebourseau (2019) 11, Bellene (2019) 12, Chauvenet (2020) 12, Sérafin (2019) 16. Guides: Berry Bros: Gevrey village 5 to 12.
+hvitvin fra landsbyene i Côte de Beaune: 3 to 11 (was 3 to 15). Carillon (2019) 10, D. Lafon (2019) 10, Fichet (2019) 11, de Montille (2019) 11, Leroux (2019) 12. Guides: Berry Bros: village Meursault 3 to 10.
+Pouilly-Fuissé: 3 to 7 (was 5 to 10). Majestic Definition (2019) 3, Vessigaud (2020) 7, Ch. du Clos (2016) 7 and Premier Cru (2021) 7. They open after 2, 3, 3. Guides: Hachette and the Burgundy board 5 to 10.
+rød Beaujolais: to 4 (was to 2). Ch. d'Emeringes (2022) 4, Sainsbury's (2022) 4. Guides: Beaujolais board: 3 or 4 years; Hachette 1 to 2, Villages 2 to 4.
+Chinon, Bourgueil og Saumur-Champigny: 3 to 10 (was 5 to 10). Rocheville (2014) 8, Filliatreau (2014) 8, Morin (2014) 9, Les Villaises (2014) 10, Clos de l'Echo (2016) 9, Ch. de Targé (2017) 11. They open after 2, 3, 2, 3, 4, 5. Guides: Hachette: Saumur-Champigny 10. Note: only the first year is new.
+Gewürztraminer fra Alsace: 2 to 5 (was 2 to 10). Morrisons (2020) 4 and (2021) 4, Camille Meyer (2020) 3 and (2021) 4, Léon Beyer (2019) 5, Hunawihr (2020) 6, Grand Cru 12 and 14. Guides: Hachette 2 to 10. Note: Grand Cru lasts far longer.
+hvit Côtes de Gascogne: to 2 (was to 1). La Marina (2021) 2, Tesco Finest (2023) 2, Elia (2022) 3, Pellehaut (2020) 6.
+rød Bordeaux: to 7 (was to 5). Cap Royal (2019) 10, Haut Redon (2019) 4, Beaulieu (2019) 7, Pey La Tour (2019) 9, Virevalois (2023) 4. Guides: the Wine Society 2 to 7.
+Margaux, Pauillac og Saint-Julien: 5 to 20 (was 7 to 20). Exhibition Margaux (2019) 12, Lacoste Borie (2019) 16, Angludet (2019) 16, Baron de Brane (2019) 19, Pibran (2019) 18, Moulin Riche (2019) 20. They open after 4, 5, 5, 5, 7, 8. Note: only the first year is new.
+Saint-Estèphe: 5 to 15 (was 5 to 12). Le Boscq (2018) 14 and (2019) 16, Le Crock (2018) 18 and (2019) 18, Capbern (2019) 17, Ormes de Pez (2019) 20. Guides: Hachette 10 to 20, the Wine Society 5 to 12. Note: the wines are from one merchant and two strong vintages, so the middle of Hachette.
+Saint-Émilion Grand Cru: 5 to 15 (was 5 to 20). Clos St Vincent (2019) 10, Tesco Finest (2019) 13, Grand Corbin-Despagne (2019) 18, Canon La Gaffelière (2019) 21.
+rød Crozes-Hermitage og Saint-Joseph: 2 to 10 (was 2 to 5). Gripa (2019) 8, Alexandrins (2019) 10, Meysonniers (2019) 10, Grands Chemins (2019) 11, Cuminaille (2019) 12, Pierelles (2021) 10. Guides: the Wine Society: Crozes 2 to 10; Hachette: Saint-Joseph 3 to 10.
+rød Languedoc: 2 to 7 (was 2 to 4). Plaisir d'Eulalie (2020) 4, Veyran (2021) 6, Sylva Plana (2021) 7, Maris (2020) 9, Exhibition Faugères (2023) 9, Chênaie (2021) 9. Guides: Hachette 2 to 4, great years 8 to 10.
+Nizza: to 10 (was to 8). Vietti (2013) 11, La Gironda (2013) 10, Bava (2012) 7, Chiarlo (2019) 13. Guides: Decanter: most keep 8 or 10.
+Dolcetto: to 5 (was to 3). La Fusina (2021) 5, Cascina Fontana (2021) 5, Barale (2021) 5.
+Chianti Classico: to 7 (was to 5). Melini (2020) 6, Brolio (2020) 7, Ser Tosco Riserva (2020) 7. Guides: Decanter: 2021 keeps 5 to 8.
+Brunello di Montalcino: to 15 (was to 10). Piccini (2018) 9, Giodo (2018) 22. Guides: Decanter 10 to 15 and more, winefolly.com 10 to 25, the rules of the appellation: at least 10. Note: mostly the guides.
+Amarone: to 12 (was to 20). Lidl (2017) 5, Morrisons (2017) 9, Saveroni (2018) 10, Valpantena (2019) 9, Masi Costasera (2016) 9, Lena di Mezzo (2016) 12, Fieramonte (2016) 28. Guides: the Wine Society: the best 15 and more. Note: between the wines and the guide.
+Etna Rosso: to 8 (was to 10). Marks & Spencer (2020) 5, Lavico (2020) 7, Graci Arcuria (2021) 8, Giovanni Rosso (2021) 8. Note: one critic gives the last two 30.
+Aglianico del Vulture: to 7 (was to 10). Pipoli (2018) 5, Teodosio (2019) 7 and (2020) 6, Castellore (2020) 6. Guides: winefolly.com, the grape: 10 to 20.
+Montepulciano d'Abruzzo: to 5 (was to 2). Piandimare (2020) 5, Tommolo (2021) 6, Villa Verde (2022) 4, Tiberio (2022) 6.
+hvitvin fra Sicilia: to 4 (was to 2). Morrisons (2023) 2, Sorso Grillo (2018) 4, Vanedda (2016) 5, Terre Nere (2015) 5.
+Rioja Crianza: to 7 (was to 5). Cune (2019) 7, Asúa (2017) 7, the Society's (2021) 7, Sierra Cantabria (2019) 10, Finca Nueva (2019) 15. Guides: rioja.uk 3 to 8.
+Godello: to 6 (was to 3). Sampayolo (2019) 9, Valdesil (2018) 7, Godeval Revival (2018) 15, Louro do Bolo (2021) 14, Gaba do Xil (2023) 6. Guides: winefolly.com 3 to 5. Note: between the wines and the guide.
+Spätburgunder: to 7 (was to 5). Lidl (2019) 2, Exhibition (2022) 6, Wassmer (2022) 7, Jülg (2022) 8, Becker (2018) 17, Stodden (2022) 16.
+Grüner Veltliner: to 5 (was to 3). Mayr (2021) 2, Morrisons (2021) 5, Geyerhof (2021) 5, New Chapter (2021) 6.
+østerriksk Riesling: to 7 (was to 3). Kamptaler Terrassen (2018) 4, Grillenparz (2019) 7, Prager Federspiel (2021) 14, top wines 16 and 22.
+Assyrtiko fra Santorini: to 10 (was to 5). Karamolegos (2021) 5, Argyros (2022) 10, Gaia Wild Ferment (2022) 10. Guides: winefolly.com, the grape: 5 to 10.
+Pinot Noir fra New Zealand: to 8 (was to 5). Felton Road (2020) 12, Palliser (2020) 13, Earth's End (2020) 7, Escarpment (2020) 5. Guides: Decanter 5 to 10.
+Shiraz-Cabernet fra Australia: to 8 (was to 5). Vandenberg (2021) 4, Murray Street (2020) 8, Langmeil (2020) 9, Whistler (2021) 10 and (2022) 15.
+rødvin fra South Eastern Australia: to 3 (was to 5). Andrew Peace (2021) 3, Dog on the Tuckerbox (2021) 2, Willy Willy (2019) 4, Morrisons (2021) 5.
+Pinot Noir fra Oregon og California: to 7 (was to 5). Fir Crest (2021) 8, Brick House (2021) 11, La Crema (2018) 7, Calera (2017) 7, Exhibition (2022) 5.
+Cap Classique: to 8 (was to 5). Kaapse Vonkel (2018) 5, Graham Beck (2017) 6 and (2015) 10, Spier (2021) 8, Krone (2022) 8. Note: with a vintage.
+Chardonnay: to 3 (was to 5). Leyda (2021) 2, De Martino (2021) 3, Hidden Sea (2021) 3, Little Giant (2022) 4, Morrisons (2020) 5. Note: everyday wine from anywhere.
+Rioja Gran Reserva: to 17. Baron de Ley (2016) 14, Cune (2015) 15, Cerro Añón (2015) 17, Viña Albina (2017) 17, Taste the Difference (2018) 17, Viña Arana (2016) 18, Viña del Cura (2018) 19, 904 (2015) 23.
+rød Saint-Chinian: 2 to 7. Tesco Finest (2019) 4 and (2020) 8, Pierre Jaurant (2020) 5, Veyran (2021) 6. They open after 2, 2, 2, 3. Guides: Hachette 4 to 5. Note: as the rest of red Languedoc.
+Muscadet Sèvre et Maine sur lie: 1 to 4. Aldi (2019) 3 and (2020) 2, Deux Vallons (2020) 3, Morrisons (2019) 3, Clisson (2015) 16. Guides: Hachette 2 to 5. Note: between the wines and the guide.
+Muscadet Sèvre et Maine: to 4. as sur lie. Guides: Hachette 2 to 5.
+rød Châteauneuf-du-Pape: 3 to 10. Domaine wines of 2021 in the score table of Decanter close after 11 to 24, Marcoux Vieilles Vignes (2019) 14, bottles from supermarkets after about 5. Guides: Hachette 5 to 20. Note: between the simple and the best.
+
+Checked, thin evidence, not changed: Barbaresco, Taurasi, Franciacorta, Trento, Valpolicella, red Veneto, Lugana, Crémant de Bordeaux, Saint-Émilion, Pomerol, Sauternes, Ventoux and Luberon, Cava, sekt, Blaufränkisch, German Chardonnay, Carmenère.
+Barolo stays at 10 to 20: Berry Bros says 10 to 20 for most, but the simplest ones (Morrisons, Verga, Santa Vittoria, all 2018) open after 5 and close after 8 to 15.

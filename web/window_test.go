@@ -27,7 +27,7 @@ func TestWindowOf(t *testing.T) {
 		}
 	}
 	crianza := label.Reading{Producer: "Muga", Wine: "Rioja Crianza", Vintage: 2022} // no source says when it is ready
-	if x := windowOf(crianza, label.Origin{}, store.Said{}, 2023); x.From != 0 || x.To != 2027 || x.Now != "Klar nå" || x.Years() != "innen 2027" {
+	if x := windowOf(crianza, label.Origin{}, store.Said{}, 2023); x.From != 0 || x.To != 2029 || x.Now != "Klar nå" || x.Years() != "innen 2029" {
 		t.Errorf("%+v", x)
 	}
 	// What somebody in the house has said counts, also without a vintage.

@@ -22,7 +22,7 @@ var more = []Entry{
 	{
 		Name: "Godello", Kind: "Hvitvin", Country: "Spania", Region: "Galicia", Grapes: "Godello",
 		Taste: "Grapefrukt, sitron, kvede, grønt eple, pære og hvite blomster, med et salt preg", Food: "Grillede reker, sjømat og stekt kalkun", Serve: cool,
-		To: 3, Body: 3, Acid: 4, words: []string{"godello"}, not: []string{"mencia", "tinto"}, origin: white},
+		To: 6, Body: 3, Acid: 4, words: []string{"godello"}, not: []string{"mencia", "tinto"}, origin: white},
 	{ // the pliegos of Getaria, Bizkaia and Araba
 		Name: "Txakoli", Kind: "Hvitvin", Country: "Spania", Region: "Baskerland", Grapes: "Mest Hondarrabi Zuri",
 		Taste: "Grønt eple, sitrus og urter. Høy syre, litt salt og ofte med litt bobler", Food: "Østers, ceviche, grillede reker og sushi", Serve: cold,
@@ -50,7 +50,7 @@ var more = []Entry{
 	{ // vins-cotes-gascogne.fr
 		Name: "hvit Côtes de Gascogne", Kind: "Hvitvin", Country: "Frankrike", Region: "Gascogne", Grapes: "Ofte Colombard, Ugni Blanc, Gros Manseng og Sauvignon Blanc",
 		Taste: "Sitrus, eksotisk frukt, fersken, pære og aprikos", Food: "Reker, grillet fisk, sushi og spekemat", Serve: "8 til 10 °C",
-		To: 1, Also: []string{"sauvignon-blanc"}, words: []string{"cotes", "gascogne"}, not: []string{"rouge", "rose", "moelleux", "doux", "mousseux", "armagnac", "floc"}, origin: white},
+		To: 2, Also: []string{"sauvignon-blanc"}, words: []string{"cotes", "gascogne"}, not: []string{"rouge", "rose", "moelleux", "doux", "mousseux", "armagnac", "floc"}, origin: white},
 	{ // cotesdurhone.com
 		Name: "hvit Côtes-du-Rhône", Kind: "Hvitvin", Country: "Frankrike", Region: "Rhône", Grapes: "Mest Grenache Blanc, Clairette, Marsanne, Roussanne, Bourboulenc og Viognier",
 		Taste: "Blomster og noen ganger eksotisk frukt. Rund og tørr", Serve: "10 til 13 °C",
@@ -99,7 +99,7 @@ var more = []Entry{
 	{ // winefolly.com grillo, catarratto
 		Name: "hvitvin fra Sicilia", Kind: "Hvitvin", Country: "Italia", Region: "Sicilia", Grapes: "Ofte Grillo, Catarratto og Inzolia",
 		Taste: "Grapefrukt, sitron, eple, fersken og sitrusblomst, med et salt preg", Food: "Fisk, skalldyr, fugl og pasta vongole", Serve: "8 til 10 °C",
-		To: 2, any: []string{"grillo", "catarratto", "inzolia", "insolia"}, not: append([]string{"marsala", "passito", "chardonnay"}, bubbly...), origin: from("white", "Italy")},
+		To: 4, any: []string{"grillo", "catarratto", "inzolia", "insolia"}, not: append([]string{"marsala", "passito", "chardonnay"}, bubbly...), origin: from("white", "Italy")},
 	{ // the disciplinare of Taurasi, winefolly.com aglianico
 		Name: "Taurasi", Kind: "Rødvin", Country: "Italia", Region: "Campania", Grapes: "Minst 85 % Aglianico",
 		Ageing: "Minst 36 måneder, 12 av dem på fat. Riserva 48, 18 på fat", Taste: aglianicoTaste, Food: aglianicoFood, Serve: "18 °C",
@@ -107,7 +107,7 @@ var more = []Entry{
 	{ // the disciplinari of Aglianico del Vulture
 		Name: "Aglianico del Vulture", Kind: "Rødvin", Country: "Italia", Region: "Basilicata", Grapes: "Bare Aglianico",
 		Ageing: "Superiore minst tolv måneder på fat og tolv på flaske. Superiore Riserva 24 på fat", Taste: aglianicoTaste, Food: aglianicoFood, Serve: "18 °C",
-		To: 10, Body: 5, Acid: 4, Tannin: 5, words: []string{"aglianico", "vulture"}, not: append([]string{"spumante"}, pale...)},
+		To: 7, Body: 5, Acid: 4, Tannin: 5, words: []string{"aglianico", "vulture"}, not: append([]string{"spumante"}, pale...)},
 	{
 		Name: "Aglianico", Kind: "Rødvin", Grapes: "Aglianico", Taste: aglianicoTaste, Food: aglianicoFood, Serve: warm,
 		Body: 5, Acid: 4, Tannin: 5, words: []string{"aglianico"}, not: append([]string{"spumante"}, pale...), origin: red},
@@ -146,7 +146,7 @@ var more = []Entry{
 	{
 		Name: "Shiraz-Cabernet fra Australia", Kind: "Rødvin", Country: "Australia", Grapes: "Shiraz og Cabernet Sauvignon",
 		Taste: "Solbær, plomme, vanilje, eik, krydder og mørk sjokolade", Food: "Grillet lam, biff, svinekjøtt og pizza", Serve: "16 til 18 °C",
-		To: 5, Main: []string{"syrah", "cabernet-sauvignon"}, words: []string{"shiraz", "cabernet"}, not: append([]string{"merlot"}, pale...), origin: from("red", "Australia")},
+		To: 8, Main: []string{"syrah", "cabernet-sauvignon"}, words: []string{"shiraz", "cabernet"}, not: append([]string{"merlot"}, pale...), origin: from("red", "Australia")},
 	// A grape without an area, after the areas
 	{ // winefolly.com grenache
 		Name: "spansk Garnacha", Kind: "Rødvin", Country: "Spania", Grapes: "Garnacha, som er samme drue som Grenache",

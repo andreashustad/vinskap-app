@@ -7,6 +7,8 @@ import "vinskap/label"
 // the addresses. Grapes and ageing come from the rules of the appellation. Taste, food, serving and levels come from the trade
 // body, from hachette-vins.com or from winefolly.com, and are often those of the main grape. The texts are our own.
 //
+// The years of all types were checked again on 2026-12-31 against published drinking windows. What was found is at the end of that file.
+//
 // Years are left out when the source only speaks of the best wines, or when a wide type holds both kinds. Levels are left out
 // when they had to be borrowed from another wine. A line that did not pass the check is left out: do not fill it in from memory.
 //
@@ -60,20 +62,20 @@ var classics = []Entry{
 		Name: "Champagne blanc de blancs", Kind: "Musserende vin", Country: "Frankrike", Region: "Champagne",
 		Grapes: "Bare grønne druer, i praksis mest Chardonnay", Ageing: champagneAge,
 		Taste: "Sitrus, hvite blomster og ristet brød", Food: "Aperitiff, røkelaks og lyst kjøtt", Serve: "8 °C",
-		From: 4, To: 10, Body: 1, Acid: 5, Main: []string{"chardonnay"}, words: []string{"champagne", "blancs"}},
+		From: 4, To: 13, Body: 1, Acid: 5, Main: []string{"chardonnay"}, words: []string{"champagne", "blancs"}},
 	{
 		Name: "Champagne", Kind: "Musserende vin", Country: "Frankrike", Region: "Champagne", Grapes: threeGrapes, Ageing: champagneAge,
 		Taste: "Sitrus, hvite blomster, eple, pære, brioche og ristet brød", Food: "Aperitiff, røkelaks, foie gras og lyst kjøtt", Serve: "8 °C",
-		To: 10, Body: 1, Acid: 5, Also: []string{"chardonnay", "pinot-noir", "meunier"}, words: []string{"champagne"}, not: []string{"coteaux", "ratafia"}},
+		To: 15, Body: 1, Acid: 5, Also: []string{"chardonnay", "pinot-noir", "meunier"}, words: []string{"champagne"}, not: []string{"coteaux", "ratafia"}},
 	{
 		Name: "Chablis Premier Cru og Grand Cru", Kind: "Hvitvin", Country: "Frankrike", Region: "Bourgogne", Grapes: "Bare Chardonnay",
 		Ageing: "Grand Cru kommer i salg tidligst 31. mars året etter høstingen",
 		Taste:  "Flint, sitron, tørket frukt, mandel, honning og sopp. Et salt preg", Food: "Skalldyr, fisk i saus, fugl i fløtesaus og snegler", Serve: "10 til 14 °C",
-		From: 5, To: 10, Body: 3, Acid: 3, Main: []string{"chardonnay"}, any: []string{"chablis premier", "chablis 1er", "chablis grand cru"}},
+		From: 3, To: 10, Body: 3, Acid: 3, Main: []string{"chardonnay"}, any: []string{"chablis premier", "chablis 1er", "chablis grand cru"}},
 	{
 		Name: "Petit Chablis", Kind: "Hvitvin", Country: "Frankrike", Region: "Bourgogne", Grapes: "Bare Chardonnay",
 		Taste: "Flint, grønt eple, sitron og grapefrukt", Food: "Østers, andre skalldyr og geitost", Serve: "10 °C",
-		To: 2, Body: 3, Acid: 3, Main: []string{"chardonnay"}, words: []string{"petit", "chablis"}},
+		To: 4, Body: 3, Acid: 3, Main: []string{"chardonnay"}, words: []string{"petit", "chablis"}},
 	{
 		Name: "Chablis", Kind: "Hvitvin", Country: "Frankrike", Region: "Bourgogne", Grapes: "Bare Chardonnay",
 		Taste: "Flint, grønt eple, sitron, grapefrukt og sopp", Food: "Skalldyr, snegler og geitost", Serve: "10 °C",
@@ -81,7 +83,7 @@ var classics = []Entry{
 	{ // the rules were read for Gevrey-Chambertin only
 		Name: "rødvin fra landsbyene i Côte de Nuits", Kind: "Rødvin", Country: "Frankrike", Region: "Bourgogne", Grapes: burgundyRed,
 		Taste: "Jordbær, solbær, fiol, rose, lakris og lær. Med årene også vilt", Food: "Coq au vin, braisert okse, vilt og époisses", Serve: "14 til 16 °C",
-		From: 3, To: 15, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"},
+		From: 3, To: 12, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"},
 		any: []string{"gevrey chambertin", "vosne romanee", "nuits saint georges"}, not: pale, origin: red},
 	{ // the rules were read for Volnay only
 		Name: "rødvin fra landsbyene i Côte de Beaune", Kind: "Rødvin", Country: "Frankrike", Region: "Bourgogne", Grapes: burgundyRed,
@@ -92,13 +94,13 @@ var classics = []Entry{
 		Name: "hvitvin fra landsbyene i Côte de Beaune", Kind: "Hvitvin", Country: "Frankrike", Region: "Bourgogne", Grapes: "Chardonnay",
 		Ageing: "Meursault kommer i salg tidligst 31. mars året etter høstingen, Puligny-Montrachet tidligst 30. juni",
 		Taste:  "Hasselnøtt, mandel, smør, lindeblomst, sitron, honning og flint", Food: "Hummer, kalv eller fugl i hvit saus og fisk", Serve: "12 til 15 °C",
-		From: 3, To: 15, Body: 3, Acid: 3, Main: []string{"chardonnay"},
+		From: 3, To: 11, Body: 3, Acid: 3, Main: []string{"chardonnay"},
 		any: []string{"meursault", "puligny montrachet", "chassagne montrachet"}, origin: white},
 	{
 		Name: "Pouilly-Fuissé", Kind: "Hvitvin", Country: "Frankrike", Region: "Bourgogne", Grapes: "Bare Chardonnay",
 		Ageing: "I salg tidligst 15. februar året etter høstingen, premier cru tidligst 15. juli",
 		Taste:  "Akasie, sitrus, fersken, mandel og hasselnøtt", Food: "Fugl eller kalv i fløtesaus, grillet fisk og geitost", Serve: "12 til 14 °C",
-		From: 5, To: 10, Body: 3, Acid: 3, Main: []string{"chardonnay"}, words: []string{"pouilly", "fuisse"}},
+		From: 3, To: 7, Body: 3, Acid: 3, Main: []string{"chardonnay"}, words: []string{"pouilly", "fuisse"}},
 	{
 		Name: "hvit Mâcon", Kind: "Hvitvin", Country: "Frankrike", Region: "Bourgogne", Grapes: "Chardonnay",
 		Taste: "Akasie, kaprifol, sitrus, fersken og mandel", Food: "Fugl eller kalv i fløtesaus, grillet fisk og geitost", Serve: "11 til 13 °C",
@@ -122,15 +124,15 @@ var classics = []Entry{
 		Name: "rød Beaujolais", Kind: "Rødvin", Country: "Frankrike", Region: "Beaujolais", Grapes: "Gamay",
 		Ageing: "I salg fra midten av januar året etter høstingen. Nouveau kommer allerede i november",
 		Taste:  "Bringebær, solbær, jordbær, rips og fiol. Nouveau kan smake banan", Food: "Spekemat, gratenger og lyst kjøtt", Serve: "13 °C",
-		To: 2, Body: 2, Acid: 4, Tannin: 1, Main: []string{"gamay"}, words: []string{"beaujolais"}, not: pale, origin: red},
+		To: 4, Body: 2, Acid: 4, Tannin: 1, Main: []string{"gamay"}, words: []string{"beaujolais"}, not: pale, origin: red},
 	{
 		Name: "Saint-Estèphe", Kind: "Rødvin", Country: "Frankrike", Region: "Bordeaux", Grapes: medocGrapes,
 		Ageing: "I salg tidligst 1. september året etter høstingen", Taste: medocTaste, Food: medocFood, Serve: "17 til 18 °C",
-		From: 5, To: 12, Body: 5, Acid: 4, Tannin: 4, Main: []string{"cabernet-sauvignon"}, Also: []string{"merlot", "cabernet-franc", "malbec"}, words: []string{"saint", "estephe"}},
+		From: 5, To: 15, Body: 5, Acid: 4, Tannin: 4, Main: []string{"cabernet-sauvignon"}, Also: []string{"merlot", "cabernet-franc", "malbec"}, words: []string{"saint", "estephe"}},
 	{
 		Name: "Margaux, Pauillac og Saint-Julien", Kind: "Rødvin", Country: "Frankrike", Region: "Bordeaux", Grapes: medocGrapes,
 		Ageing: "I salg tidligst 1. september året etter høstingen", Taste: medocTaste, Food: medocFood, Serve: "17 til 18 °C",
-		From: 7, To: 20, Body: 5, Acid: 4, Tannin: 4, Main: []string{"cabernet-sauvignon"}, Also: []string{"merlot", "cabernet-franc", "malbec"},
+		From: 5, To: 20, Body: 5, Acid: 4, Tannin: 4, Main: []string{"cabernet-sauvignon"}, Also: []string{"merlot", "cabernet-franc", "malbec"},
 		any: []string{"margaux", "pauillac", "saint julien"}, not: append([]string{"beaujolais"}, pale...)},
 	{
 		Name: "Médoc og Haut-Médoc", Kind: "Rødvin", Country: "Frankrike", Region: "Bordeaux", Grapes: medocGrapes,
@@ -141,7 +143,7 @@ var classics = []Entry{
 		Name: "Saint-Émilion Grand Cru", Kind: "Rødvin", Country: "Frankrike", Region: "Bordeaux", Grapes: "Blanding der Merlot vanligvis leder, med Cabernet Franc og Cabernet Sauvignon",
 		Ageing: "I salg tidligst 15. mai to år etter høstingen",
 		Taste:  "Rips, markjordbær, fiol, vanilje, krydder og lær", Food: "Rødt kjøtt, lam, vilt og faste oster", Serve: "16 til 18 °C",
-		From: 5, To: 20, Body: 4, Acid: 3, Tannin: 4, Main: []string{"merlot"}, Also: []string{"cabernet-franc", "cabernet-sauvignon"}, words: []string{"saint", "emilion", "grand", "cru"},
+		From: 5, To: 15, Body: 4, Acid: 3, Tannin: 4, Main: []string{"merlot"}, Also: []string{"cabernet-franc", "cabernet-sauvignon"}, words: []string{"saint", "emilion", "grand", "cru"},
 		not: []string{"lussac", "montagne", "puisseguin", "georges"}},
 	{
 		Name: "Saint-Émilion", Kind: "Rødvin", Country: "Frankrike", Region: "Bordeaux", Grapes: "Blanding der Merlot vanligvis leder, med Cabernet Franc og Cabernet Sauvignon",
@@ -165,7 +167,7 @@ var classics = []Entry{
 		Name: "rød Bordeaux", Kind: "Rødvin", Country: "Frankrike", Region: "Bordeaux", Grapes: "Blanding av Merlot, Cabernet Sauvignon, Cabernet Franc, Petit Verdot, Malbec og Carmenère",
 		Ageing: "I salg tidligst 15. januar året etter høstingen, Bordeaux Supérieur tidligst 1. juli",
 		Taste:  "Solbær, bringebær, fiol, vanilje, krydder og lær", Food: "Okse, svinestek, kanin og sopp", Serve: "16 °C",
-		To: 5, Body: 4, Acid: 3, Tannin: 4, Main: []string{"merlot"}, Also: []string{"cabernet-sauvignon", "cabernet-franc", "malbec"}, words: []string{"bordeaux"},
+		To: 7, Body: 4, Acid: 3, Tannin: 4, Main: []string{"merlot"}, Also: []string{"cabernet-sauvignon", "cabernet-franc", "malbec"}, words: []string{"bordeaux"},
 		not: append([]string{"clairet", "claret", "cotes"}, pale...), origin: red},
 	{
 		Name: "hvit Sancerre og Pouilly-Fumé", Kind: "Hvitvin", Country: "Frankrike", Region: "Loiredalen", Grapes: "Bare Sauvignon Blanc",
@@ -179,7 +181,7 @@ var classics = []Entry{
 	{
 		Name: "Chinon, Bourgueil og Saumur-Champigny", Kind: "Rødvin", Country: "Frankrike", Region: "Loiredalen", Grapes: "Cabernet Franc, med litt Cabernet Sauvignon",
 		Taste: "Bringebær, kirsebær, solbær, grønn paprika, lakris og krydder", Food: "Spekemat, lyst kjøtt, lam og geitost", Serve: "14 til 16 °C",
-		From: 5, To: 10, Body: 3, Acid: 5, Tannin: 4, Main: []string{"cabernet-franc"}, Also: []string{"cabernet-sauvignon"},
+		From: 3, To: 10, Body: 3, Acid: 5, Tannin: 4, Main: []string{"cabernet-franc"}, Also: []string{"cabernet-sauvignon"},
 		any: []string{"chinon", "bourgueil", "saumur champigny"}, not: pale, origin: red},
 	{
 		Name: "Riesling fra Alsace", Kind: "Hvitvin", Country: "Frankrike", Region: "Alsace", Grapes: "Bare Riesling", Ageing: alsace,
@@ -188,7 +190,7 @@ var classics = []Entry{
 	{
 		Name: "Gewürztraminer fra Alsace", Kind: "Hvitvin", Country: "Frankrike", Region: "Alsace", Grapes: "Bare Gewürztraminer", Ageing: alsace,
 		Taste: "Rose, litchi, tropisk frukt, ingefær og krydder", Food: "Foie gras, munster og fruktterte", Serve: "10 til 12 °C",
-		From: 2, To: 10, Body: 3, Acid: 1, Main: []string{"gewurztraminer"}, words: []string{"alsace", "gewurztraminer"}, not: []string{"vendanges", "grains"}},
+		From: 2, To: 5, Body: 3, Acid: 1, Main: []string{"gewurztraminer"}, words: []string{"alsace", "gewurztraminer"}, not: []string{"vendanges", "grains"}},
 	{
 		Name: "Pinot Gris fra Alsace", Kind: "Hvitvin", Country: "Frankrike", Region: "Alsace", Grapes: "Bare Pinot Gris", Ageing: alsace,
 		Taste: "Pære, eple og fersken. Med årene røyk, skogbunn, sopp og honning", Food: "Asparges, choucroute, gås og munster", Serve: "10 til 14 °C",
@@ -211,7 +213,7 @@ var classics = []Entry{
 	{
 		Name: "rød Crozes-Hermitage og Saint-Joseph", Kind: "Rødvin", Country: "Frankrike", Region: "Rhône", Grapes: "Syrah. Litt Marsanne og Roussanne er tillatt",
 		Taste: "Rød og mørk frukt, solbær, pepper, peon, røyk og lakris", Food: "Spekemat, grillet kjøtt, krydret mat og hare", Serve: "16 til 18 °C",
-		From: 2, To: 5, Body: 5, Acid: 3, Tannin: 4, Main: []string{"syrah"}, any: []string{"crozes hermitage", "saint joseph"}, not: pale, origin: red},
+		From: 2, To: 10, Body: 5, Acid: 3, Tannin: 4, Main: []string{"syrah"}, any: []string{"crozes hermitage", "saint joseph"}, not: pale, origin: red},
 	{
 		Name: "Côte-Rôtie", Kind: "Rødvin", Country: "Frankrike", Region: "Rhône", Grapes: "Minst 80 % Syrah, resten Viognier",
 		Taste: "Fiol, rød og mørk frukt, søte krydder, svisker, skogbunn og lær", Food: "Oksefilet, småvilt og lammegryte", Serve: "16 til 18 °C",
@@ -227,7 +229,7 @@ var classics = []Entry{
 	{
 		Name: "rød Languedoc", Kind: "Rødvin", Country: "Frankrike", Region: "Languedoc", Grapes: "Blanding av minst to druer, først og fremst Grenache, Syrah og Mourvèdre",
 		Taste: "Bringebær, solbær, pepper, krydder og laurbær. Med årene lær og tørket frukt", Food: "Rødt kjøtt, spekemat, fylte tomater og nordafrikansk mat", Serve: "15 til 17 °C",
-		From: 2, To: 4, Body: 4, Acid: 3, Tannin: 4, Also: []string{"grenache", "syrah", "mourvedre"}, words: []string{"languedoc"}, not: append([]string{"chinian", "faugeres", "loup"}, pale...), origin: red},
+		From: 2, To: 7, Body: 4, Acid: 3, Tannin: 4, Also: []string{"grenache", "syrah", "mourvedre"}, words: []string{"languedoc"}, not: append([]string{"chinian", "faugeres", "loup"}, pale...), origin: red},
 	{
 		Name: "Cahors", Kind: "Rødvin", Country: "Frankrike", Region: "Sørvest-Frankrike", Grapes: "Minst 70 % Malbec, med Merlot og Tannat",
 		Ageing: "I salg tidligst 15. mars året etter høstingen",
@@ -243,7 +245,7 @@ var classics = []Entry{
 	{ // the rules are those of Dolcetto d'Alba
 		Name: "Dolcetto", Kind: "Rødvin", Country: "Italia", Region: "Piemonte", Grapes: "Dolcetto",
 		Taste: "Plomme, bjørnebær, kakao, svart pepper og fiol, med litt bitter mandel", Food: "Mørkt kjøtt, bakte tomater, aubergine og grønnsaker med hvitløk", Serve: warm,
-		To: 3, Body: 4, Acid: 2, Tannin: 1, words: []string{"dolcetto"}, not: []string{"barbera", "nebbiolo"}},
+		To: 5, Body: 4, Acid: 2, Tannin: 1, words: []string{"dolcetto"}, not: []string{"barbera", "nebbiolo"}},
 	{
 		Name: "Barbera d'Alba", Kind: "Rødvin", Country: "Italia", Region: "Piemonte", Grapes: "Minst 85 % Barbera, resten Nebbiolo",
 		Ageing: "Ingen krav til den vanlige. Superiore minst 12 måneder, 4 av dem på fat",
@@ -262,7 +264,7 @@ var classics = []Entry{
 		Name: "Chianti Classico", Kind: "Rødvin", Country: "Italia", Region: "Toscana", Grapes: "Minst 80 % Sangiovese",
 		Ageing: "I salg tidligst 1. oktober året etter høstingen. Riserva minst 24 måneder, Gran Selezione minst 30",
 		Taste:  "Kirsebær, blomster og tomat. Frisk", Food: "Pepperbiff, tomatretter og retter med urter", Serve: warm,
-		To: 5, Body: 4, Acid: 4, Tannin: 4, Main: []string{"sangiovese"}, words: []string{"chianti", "classico"}},
+		To: 7, Body: 4, Acid: 4, Tannin: 4, Main: []string{"sangiovese"}, words: []string{"chianti", "classico"}},
 	{
 		Name: "Chianti", Kind: "Rødvin", Country: "Italia", Region: "Toscana", Grapes: "Minst 70 % Sangiovese",
 		Ageing: "I salg tidligst 1. mars året etter høstingen. Riserva minst 2 år",
@@ -272,7 +274,7 @@ var classics = []Entry{
 		Name: "Brunello di Montalcino", Kind: "Rødvin", Country: "Italia", Region: "Toscana", Grapes: "Bare Sangiovese",
 		Ageing: "Minst 24 måneder på eik og 4 på flaske, og i salg tidligst i januar fem år etter høstingen. Riserva et år senere",
 		Taste:  "Kirsebær, plomme, lær, tørkede urter, skogbunn og vanilje", Food: "Rødt kjøtt, vilt, sopp, trøffel og lagret ost", Serve: "18 til 20 °C",
-		To: 10, Body: 4, Acid: 4, Tannin: 5, Main: []string{"sangiovese"}, words: []string{"brunello"}},
+		To: 15, Body: 4, Acid: 4, Tannin: 5, Main: []string{"sangiovese"}, words: []string{"brunello"}},
 	{
 		Name: "Rosso di Montalcino", Kind: "Rødvin", Country: "Italia", Region: "Toscana", Grapes: "Sangiovese",
 		Ageing: "I salg tidligst 1. september året etter høstingen",
@@ -297,7 +299,7 @@ var classics = []Entry{
 		Name: "Amarone", Kind: "Rødvin", Country: "Italia", Region: "Veneto", Grapes: valpolicella + ". Druene er tørket før pressing",
 		Ageing: "Minst 2 år. Riserva minst 4 år",
 		Taste:  "Tørket frukt, tobakk og krydder. Fyldig, varm og myk, men tørr", Food: "Kjøttretter, vilt og lagret ost", Serve: "Litt under romtemperatur",
-		To: 20, Body: 5, Tannin: 5, Main: []string{"corvina"}, words: []string{"amarone"}},
+		To: 12, Body: 5, Tannin: 5, Main: []string{"corvina"}, words: []string{"amarone"}},
 	{
 		Name: "Valpolicella", Kind: "Rødvin", Country: "Italia", Region: "Veneto", Grapes: valpolicella,
 		Ageing: "Ingen krav til den vanlige. Superiore minst 1 år",
@@ -320,7 +322,7 @@ var classics = []Entry{
 		Name: "Montepulciano d'Abruzzo", Kind: "Rødvin", Country: "Italia", Region: "Abruzzo", Grapes: "Minst 85 % Montepulciano",
 		Ageing: "Den vanlige kommer i salg fra februar året etter høstingen. Riserva minst 24 måneder",
 		Taste:  "Røde plommer, bjørnebær, timian og krydder", Food: "Pølser, oksebryst, lagret ost og bakte rotgrønnsaker", Serve: warm,
-		To: 2, Body: 4, Acid: 4, Tannin: 4, words: []string{"montepulciano", "abruzzo"}, not: []string{"cerasuolo", "riserva"}},
+		To: 5, Body: 4, Acid: 4, Tannin: 4, words: []string{"montepulciano", "abruzzo"}, not: []string{"cerasuolo", "riserva"}},
 	{ // the rules are those of Primitivo di Manduria, the levels those of the same grape under the name Zinfandel
 		Name: "Primitivo", Kind: "Rødvin", Country: "Italia", Region: "Puglia", Grapes: "Primitivo, samme drue som Zinfandel. En Primitivo di Manduria har minst 85 %",
 		Taste: primitivoTaste, Food: primitivoFood, Serve: warm,
@@ -329,7 +331,7 @@ var classics = []Entry{
 		Name: "Etna Rosso", Kind: "Rødvin", Country: "Italia", Region: "Sicilia", Grapes: "Minst 80 % Nerello Mascalese, med Nerello Cappuccio",
 		Ageing: "Ingen krav til den vanlige. Riserva minst 4 år, 12 måneder av det på fat",
 		Taste:  "Tørkede kirsebær, appelsinskall, timian og allehånde. Mineralsk og frisk", Food: "Fugl, svin med bakte tomater eller paprika og retter med urter", Serve: mild,
-		To: 10, Body: 2, Acid: 4, Tannin: 3, words: []string{"etna"}, not: pale, origin: red},
+		To: 8, Body: 2, Acid: 4, Tannin: 3, words: []string{"etna"}, not: pale, origin: red},
 	{
 		Name: "Nero d'Avola", Kind: "Rødvin", Country: "Italia", Region: "Sicilia", Grapes: "Minst 85 % Nero d'Avola",
 		Taste: "Mørke kirsebær, mørke plommer, lakris, tobakk og chili", Food: "Braisert kjøtt, oksehalesuppe og oksegryte", Serve: warm,
@@ -450,7 +452,7 @@ var classics = []Entry{
 	{
 		Name: "Spätburgunder", Kind: "Rødvin", Country: "Tyskland", Grapes: "Minst 85 % Pinot Noir, som heter Spätburgunder på tysk",
 		Taste: "Bringebær, kirsebær, sopp og vanilje", Food: "Stek, vilt og ost til de kraftige", Serve: "16 til 18 °C",
-		To: 5, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"}, words: []string{"spatburgunder"}, not: append([]string{"weissherbst", "noirs"}, append(bubbly, pale...)...)},
+		To: 7, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"}, words: []string{"spatburgunder"}, not: append([]string{"weissherbst", "noirs"}, append(bubbly, pale...)...)},
 	{
 		Name: "Grauburgunder", Kind: "Hvitvin", Country: "Tyskland", Grapes: "Minst 85 % Pinot Gris, som heter Grauburgunder på tysk",
 		Taste: "Hvit fersken, sitron, melon og grønn mandel", Food: "Sjømat, pasta, lam, fugl og modne myke oster", Serve: cool,
@@ -467,11 +469,11 @@ var classics = []Entry{
 	{
 		Name: "Grüner Veltliner", Kind: "Hvitvin", Country: "Østerrike", Grapes: "Minst 85 % Grüner Veltliner",
 		Taste: "Lime, grapefrukt, stikkelsbær, grønne bønner, hvit pepper og urter", Food: "Wienerschnitzel, tonkatsu og ramen", Serve: cool,
-		To: 3, Body: 2, Acid: 5, Main: []string{"gruner-veltliner"}, any: []string{"veltliner", "weinviertel"}},
+		To: 5, Body: 2, Acid: 5, Main: []string{"gruner-veltliner"}, any: []string{"veltliner", "weinviertel"}},
 	{
 		Name: "østerriksk Riesling", Kind: "Hvitvin", Country: "Østerrike", Grapes: "Minst 85 % Riesling",
 		Taste: rieslingTaste, Serve: cold,
-		To: 3, Body: 1, Acid: 5, Main: []string{"riesling"}, words: []string{"riesling"}, not: []string{"sekt"}, origin: from("white", "Austria")},
+		To: 7, Body: 1, Acid: 5, Main: []string{"riesling"}, words: []string{"riesling"}, not: []string{"sekt"}, origin: from("white", "Austria")},
 	{
 		Name: "Blaufränkisch", Kind: "Rødvin", Country: "Østerrike", Grapes: "Minst 85 % Blaufränkisch",
 		Taste: "Bjørnebær, mørke kirsebær, mørk sjokolade, allehånde og pepper", Food: "Røkt pølse, potetgulasj og grillet kylling", Serve: warm,
@@ -489,7 +491,7 @@ var classics = []Entry{
 	{
 		Name: "Pinot Noir fra New Zealand", Kind: "Rødvin", Country: "New Zealand", Grapes: "Minst 85 % Pinot Noir",
 		Taste: "Bringebær, kirsebær, plomme, urter og krydder", Food: pinotFood, Serve: mild,
-		To: 5, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"}, words: []string{"pinot", "noir"}, not: append([]string{"noirs"}, append(bubbly, pale...)...), origin: from("red", "New Zealand")},
+		To: 8, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"}, words: []string{"pinot", "noir"}, not: append([]string{"noirs"}, append(bubbly, pale...)...), origin: from("red", "New Zealand")},
 	{
 		Name: "Shiraz fra Barossa og McLaren Vale", Kind: "Rødvin", Country: "Australia", Region: "South Australia", Grapes: "Minst 85 % Shiraz, som er samme drue som Syrah",
 		Taste: syrahTaste, Food: syrahFood, Serve: warm,
@@ -513,7 +515,7 @@ var classics = []Entry{
 	{
 		Name: "Pinot Noir fra Oregon og California", Kind: "Rødvin", Country: "USA", Grapes: "Minst 90 % Pinot Noir i Oregon og 75 % i California",
 		Taste: pinotTaste, Food: pinotFood, Serve: mild,
-		To: 5, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"}, words: []string{"pinot", "noir"}, not: append([]string{"noirs"}, append(bubbly, pale...)...), origin: from("red", "USA")},
+		To: 7, Body: 3, Acid: 4, Tannin: 1, Main: []string{"pinot-noir"}, words: []string{"pinot", "noir"}, not: append([]string{"noirs"}, append(bubbly, pale...)...), origin: from("red", "USA")},
 	{
 		Name: "argentinsk Malbec", Kind: "Rødvin", Country: "Argentina", Grapes: "Minst 85 % Malbec",
 		Taste: "Røde plommer, bjørnebær, vanilje, søt tobakk og kakao", Food: "Magert rødt kjøtt, burger og blåmuggost", Serve: warm,
@@ -546,7 +548,7 @@ var classics = []Entry{
 		Name: "Cap Classique", Kind: "Musserende vin", Country: "Sør-Afrika",
 		Ageing: "Gjæret på flasken, med minst 12 måneder på bunnfallet fra 2023-årgangen. Før det 9",
 		Taste:  "Sitron, lyse kirsebær, ingefær, fløte og brioche", Food: "Kylling og svin med sursøt saus", Serve: cold,
-		To: 5, Body: 1, Acid: 5, any: []string{"cap classique", "mcc"}},
+		To: 8, Body: 1, Acid: 5, any: []string{"cap classique", "mcc"}},
 	{ // the rules of 2024. Szamorodni can be dry
 		Name: "Tokaji Aszú", Kind: "Søtvin", Country: "Ungarn", Region: "Tokaj", Grapes: "Mest Furmint og Hárslevelű",
 		Ageing: "Minst 18 måneder på fat, og i salg tidligst i januar tre år etter høstingen. Minst 120 gram sukker per liter, og 150 for 6 puttonyos",
@@ -555,7 +557,7 @@ var classics = []Entry{
 	{
 		Name: "Assyrtiko fra Santorini", Kind: "Hvitvin", Country: "Hellas", Region: "Santorini", Grapes: "Minst 85 % Assyrtiko, resten Aidani og Athiri",
 		Taste: "Lime, pasjonsfrukt, bivoks, flint og salt", Food: "Skalldyr og gresk salat med feta", Serve: cold,
-		To: 5, Body: 1, Acid: 5, words: []string{"santorini", "assyrtiko"}, not: []string{"vinsanto"}},
+		To: 10, Body: 1, Acid: 5, words: []string{"santorini", "assyrtiko"}, not: []string{"vinsanto"}},
 	{
 		Name: "engelsk musserende vin", Kind: "Musserende vin", Country: "England", Grapes: "Mest Chardonnay, Pinot Noir og Meunier",
 		Ageing: "Gjæret på flasken, med minst 9 måneder på bunnfallet",
@@ -613,7 +615,7 @@ var broad = []Entry{
 	{
 		Name: "Chardonnay", Kind: "Hvitvin", Grapes: "Chardonnay",
 		Taste: chardonnayTast, Food: chardonnayFood, Serve: cool,
-		To: 5, Body: 3, Acid: 3, Main: []string{"chardonnay"}, words: []string{"chardonnay"}, not: append([]string{"blancs"}, bubbly...), origin: white},
+		To: 3, Body: 3, Acid: 3, Main: []string{"chardonnay"}, words: []string{"chardonnay"}, not: append([]string{"blancs"}, bubbly...), origin: white},
 	{
 		Name: "Sauvignon Blanc", Kind: "Hvitvin", Grapes: "Sauvignon Blanc",
 		Taste: "Stikkelsbær, grapefrukt, pasjonsfrukt, lime og urter", Food: "Kylling eller fisk med urtesaus, geitost, feta og thaimat", Serve: cool,
