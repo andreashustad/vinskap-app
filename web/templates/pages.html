@@ -183,7 +183,8 @@
 {{with .Bottle}}{{if .InCabinet}}<details class="cost"><summary>{{if $.Window.To}}Drikkes best {{$.Window.Years}} · {{lower $.Window.Now}}{{else}}Legg inn når den bør drikkes{{end}}</summary><form method="post" action="/bottle/{{.ID}}/vindu">
 <div class="line"><input name="fra" value="{{with $.Window.From}}{{.}}{{end}}" inputmode="numeric" pattern="(19|20|21)[0-9]{2}" maxlength="4" title="Fire siffer, eller tomt" placeholder="fra år" aria-label="Fra år" autocomplete="off"><input name="til" value="{{with $.Window.To}}{{.}}{{end}}" inputmode="numeric" pattern="(19|20|21)[0-9]{2}" maxlength="4" title="Fire siffer, eller tomt" placeholder="til år" aria-label="Til år" autocomplete="off"><button>Lagre</button></div>
 <p><small>{{with $.Window.Type}}Regnet ut fra årgangen og det som er typisk for {{.}}. {{end}}Tomme felt betyr at appen regner selv, når den kan.</small></p></form></details>{{end}}
-<details class="cost"><summary>{{if $.Price}}Pris: {{$.Price}} kr{{else}}Legg inn pris{{end}}</summary><form method="post" action="/priser"><input type="hidden" name="vin" value="{{.ID}}">{{template "cost" (priceField .ID $.Price)}}</form></details>{{end}}
+<details class="cost"><summary>{{if $.Price}}Pris: {{$.Price}} kr{{else}}Legg inn pris{{end}}</summary><form method="post" action="/priser"><input type="hidden" name="vin" value="{{.ID}}">{{template "cost" (priceField .ID $.Price)}}</form></details>
+<p>{{template "shop" .Wine}}</p>{{end}}
 <div class="stack">{{template "backlink" .}}</div>
 {{if .Bottle.InCabinet}}<p><a class="quiet button" href="/bottle/{{.Bottle.ID}}">Rett navn, type eller hylle</a></p>{{end}}
 {{template "foot" .}}{{end}}
@@ -379,7 +380,9 @@
 
 {{define "wishwine"}}<a href="{{if .Bottle.ID}}/wine/{{.Bottle.ID}}{{else}}/drukket/{{.Tasting}}{{end}}" tabindex="-1" aria-hidden="true"><span class="pic">{{template "bottleimg" .Bottle}}</span></a><span class="what"><strong><a href="{{if .Bottle.ID}}/wine/{{.Bottle.ID}}{{else}}/drukket/{{.Tasting}}{{end}}">{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</a></strong>
 {{if or .Given .Price}}<small>{{.Given}}{{if and .Given .Price}} · {{end}}{{with .Price}}{{.}} kr{{end}}</small>{{end}}
-{{if .Shop}}<small><a href="https://www.vinmonopolet.no/search?q={{with .Bottle.Wine.Wine}}{{.}}+{{end}}{{with .Bottle.Wine.Cuvee}}{{.}}+{{end}}{{.Bottle.Wine.Producer}}" target="_blank" rel="noopener">Søk hos Vinmonopolet</a></small>{{end}}</span>{{end}}
+{{if .Shop}}{{template "shop" .Bottle.Wine}}{{end}}</span>{{end}}
+
+{{define "shop"}}<a class="quiet button" href="https://www.vinmonopolet.no/search?q={{with .Wine}}{{.}}+{{end}}{{with .Cuvee}}{{.}}+{{end}}{{.Producer}}" target="_blank" rel="noopener">Søk hos Vinmonopolet</a>{{end}}
 
 {{define "wishes"}}{{template "head" .}}
 <header><h1>Handleliste</h1><p>{{.Wanted}} ting</p></header>
@@ -584,7 +587,7 @@
 <main>
 {{template "lexicon" .Title}}
 {{range .Terms}}<h2>{{.Name}}</h2>{{with .Lead}}<p>{{.}}</p>{{end}}{{template "termlist" .Terms}}{{end}}
-{{range .Areas}}<h2><a href="/omrade/{{.Area.Slug}}">{{.Area.Name}}</a></h2>{{template "termlist" .Area.Terms}}{{end}}
+{{range .Areas}}<div class="heading"><h2>{{.Area.Name}}</h2><a class="quiet button" href="/omrade/{{.Area.Slug}}" aria-label="Om området {{.Area.Name}}">Om området</a></div>{{template "termlist" .Area.Terms}}{{end}}
 {{with .Others}}<h2>Flere områder</h2>{{range .}}<details><summary>{{.Area.Name}}</summary>{{template "termlist" .Area.Terms}}</details>{{end}}{{end}}
 <p><small>Kilder: EU-forordning 2019/33, den italienske vinloven, den spanske loven om opprinnelsesnavn og franske INAO.</small></p>
 {{template "foot" .}}{{end}}
@@ -617,7 +620,7 @@
 <main>
 {{if .Cards}}<p>Én pris per vin. Omtrent er godt nok, og et tomt felt er helt greit.</p>
 <form method="post" action="/priser" data-each><ul class="costs">{{range .Cards}}<li>{{template "bottleimg" .Bottle}}<div><small>{{maker .Bottle.Wine}}</small><label for="p{{.Bottle.ID}}">{{title .Bottle.Wine}}{{with year .Bottle.Wine.Vintage}} <em>{{.}}</em>{{end}}</label>
-<a href="https://www.vinmonopolet.no/search?q={{with .Bottle.Wine.Wine}}{{.}}+{{end}}{{with .Bottle.Wine.Cuvee}}{{.}}+{{end}}{{.Bottle.Wine.Producer}}" target="_blank" rel="noopener" aria-label="Søk hos Vinmonopolet">Vinmonopolet</a> <span class="saved" role="status"></span></div>{{template "kr" (priceField .Bottle.ID .Price)}}</li>{{end}}</ul>
+{{template "shop" .Bottle.Wine}} <span class="saved" role="status"></span></div>{{template "kr" (priceField .Bottle.ID .Price)}}</li>{{end}}</ul>
 <button class="big primary">Lagre prisene</button></form>
 {{else}}<p class="notice">Ingen flasker ennå.</p>{{end}}
 {{template "foot" .}}{{end}}

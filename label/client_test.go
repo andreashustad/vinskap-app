@@ -510,12 +510,15 @@ func TestPair(t *testing.T) {
 
 func TestReadDrink(t *testing.T) {
 	for content, want := range map[string]Drink{
-		`{"maker":"TALISKER","name":"SINGLE MALT SCOTCH WHISKY","age":10,"alcohol":"45.8%"}`: {Maker: "TALISKER", Age: 10, Alcohol: 45.8},
-		`{"maker":"BOWMORE","name":"TWELVE YEARS OLD","age":12,"alcohol":40}`:                {Maker: "BOWMORE", Age: 12, Alcohol: 40},
-		`{"maker":"The Sassenach","name":"THE SASSENACH","age":null,"alcohol":42}`:           {Maker: "The Sassenach", Alcohol: 42},
-		`{"maker":"NIKKA","name":"Coffey Malt Whisky","age":null,"alcohol":null}`:            {Maker: "NIKKA", Name: "Coffey Malt Whisky"},
-		`{"maker":null,"name":"Blended Scotch Whisky","age":null,"alcohol":750}`:             {Name: "Blended Scotch Whisky"},
-		`{"maker":null,"name":null,"age":null,"alcohol":17}`:                                 {}, // a bottle without a label
+		`{"maker":"TALISKER","name":"SINGLE MALT SCOTCH WHISKY","age":10,"alcohol":"45.8%"}`:       {Maker: "TALISKER", Age: 10, Alcohol: 45.8},
+		`{"maker":"BOWMORE","name":"TWELVE YEARS OLD","age":12,"alcohol":40}`:                      {Maker: "BOWMORE", Age: 12, Alcohol: 40},
+		`{"maker":"The Sassenach","name":"THE SASSENACH","age":null,"alcohol":42}`:                 {Maker: "The Sassenach", Alcohol: 42},
+		`{"maker":"NIKKA","name":"Coffey Malt Whisky","age":null,"alcohol":null}`:                  {Maker: "NIKKA", Name: "Coffey Malt Whisky"},
+		`{"maker":"FINLAGGAN","name":"ISLAY SINGLE MALT SCOTCH WHISKY","age":null,"alcohol":40}`:   {Maker: "FINLAGGAN", Name: "Islay", Alcohol: 40},
+		`{"maker":"The Ileach","name":"Islay Blended Malt Scotch Whisky","age":null,"alcohol":40}`: {Maker: "The Ileach", Alcohol: 40},
+		`{"maker":"Islay","name":"ISLAY","age":null,"alcohol":40}`:                                 {Maker: "Islay", Alcohol: 40},
+		`{"maker":null,"name":"Blended Scotch Whisky","age":null,"alcohol":750}`:                   {Name: "Blended Scotch Whisky"},
+		`{"maker":null,"name":null,"age":null,"alcohol":17}`:                                       {}, // a bottle without a label
 	} {
 		srv := httptest.NewServer(completionOf(content, 1600))
 		got, err := hosted(srv.URL, &budget{left: 1}).ReadDrink(context.Background(), []byte{0xff})

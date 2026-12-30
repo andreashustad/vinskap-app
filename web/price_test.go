@@ -88,7 +88,7 @@ func TestPricePages(t *testing.T) {
 
 	// One of the two people has an old page: only what was changed there is saved.
 	save("303 /?sort=pris", "p1", "", "w1", "", "p2", "400", "w2", "", "p3", "", "w3", "180")
-	has("/wine/1", "Pris: 130 kr")
+	has("/wine/1", "Pris: 130 kr", "vinmonopolet.no/search?q=Reserva+Muga")
 	has("/wine/2", "Pris: 400 kr")
 	has("/wine/3", "Legg inn pris")
 	save("204", "p3", "190", "w3", "", "stille", "1")

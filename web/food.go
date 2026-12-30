@@ -65,12 +65,18 @@ func (a *advices) find(token string) (advice, bool) {
 	return a.last[i], true
 }
 
-// suggest asks the model which wines in the cabinet suit a dish.
-func (s *server) suggest(w http.ResponseWriter, r *http.Request, _ int64) error {
-	dish := strings.Join(strings.Fields(r.PostFormValue("rett")), " ")
+// oneDish makes one short line of what somebody wrote.
+func oneDish(text string) string {
+	dish := strings.Join(strings.Fields(text), " ")
 	if runes := []rune(dish); len(runes) > maxDish {
 		dish = string(runes[:maxDish])
 	}
+	return dish
+}
+
+// suggest asks the model which wines in the cabinet suit a dish.
+func (s *server) suggest(w http.ResponseWriter, r *http.Request, _ int64) error {
+	dish := oneDish(r.PostFormValue("rett"))
 	all, err := s.cards()
 	if err != nil {
 		return err

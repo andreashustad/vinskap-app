@@ -73,21 +73,27 @@ svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentCo
 :focus-visible { outline: 2px solid var(--oak); outline-offset: 3px; }
 
 /* Controls */
-button, input, select, .button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--raised); }
+button, input, select, .button, summary { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--raised); }
 button, .button, summary, .camera { cursor: pointer; touch-action: manipulation; transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
-button:active, .button:active, .camera:active { transform: scale(0.98); }
-button, .button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.5rem 1rem; font-weight: 500; text-decoration: none; }
+button:active, .button:active, summary:active, .camera:active { transform: scale(0.98); }
+button, .button, summary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.5rem 1rem; font-weight: 500; text-decoration: none; }
 .big { width: 100%; min-height: 3.5rem; font-size: 1.0625rem; font-weight: 600; }
 .primary { background: var(--text); color: #171717; border-color: transparent; }
-.quiet { padding-inline: 0; background: none; border-color: transparent; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
+.quiet, summary { border-color: rgb(237 237 237 / 0.24); background: none; }
+summary::after { content: ""; flex: none; width: 0.4375rem; height: 0.4375rem; margin: 0 0.125rem 0.25rem; border: solid var(--soft); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+details[open] > summary { margin-bottom: 0.75rem; }
+details[open] > summary::after { margin-bottom: -0.25rem; rotate: 225deg; }
+.what .button, .costs .button, .heading .button { min-height: 2.75rem; padding: 0.25rem 0.75rem; font-size: 0.875rem; }
 @media (hover: hover) {
-  button:hover, .button:hover { background: #313135; }
+  button:hover, .button:hover, summary:hover { background: #313135; }
   .primary:hover { background: #ffffff; }
-  .quiet:hover { background: none; color: var(--text); }
 }
 .stack { display: grid; gap: 0.5rem; margin-top: 1.5rem; }
 .stack > form, .pair > form { display: grid; }
-.pair { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; }
+.pair { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.pair > * { flex: 1 1 auto; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 2rem 0 0.75rem; }
+.heading h2 { margin: 0; }
 .notice { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; margin: 0 0 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); }
 .notice > form { margin-left: auto; }
 .notice p { margin: 0; }
@@ -178,7 +184,7 @@ a.notice::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin
 .five svg { width: 1.75rem; height: 1.75rem; }
 .five .on { color: var(--oak); }
 .five .on .wine { fill: currentColor; stroke: none; }
-.feet { display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
+.feet { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
 .cols { display: flex; justify-content: flex-end; gap: 0.625rem; padding: 0.25rem 0 0.5rem; border-bottom: 2px solid rgb(211 165 108 / 0.45); color: var(--soft); font-size: 0.8125rem; }
 .cols span, .drunk b { flex: none; width: 3.25rem; text-align: center; white-space: nowrap; }
 .drunk { margin: 0; padding: 0; list-style: none; }
@@ -192,7 +198,7 @@ a.notice::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin
 .said li { padding: 0.25rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
 .said .who { border: 0; }
 .said p { margin: 0; font: 400 1.1875rem/1.35 Newsreader, Georgia, serif; }
-.said details { margin: 0; }
+.said details { margin: 0.25rem 0 0.5rem; }
 .said + .big { margin-top: 0.75rem; }
 .line { display: flex; gap: 0.5rem; padding-bottom: 0.75rem; }
 .line input { flex: 1; min-width: 0; padding: 0.25rem 0.75rem; }
@@ -223,7 +229,7 @@ a.notice::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin
 .buy form { flex: none; }
 .buy .pic { display: block; }
 .buy strong a { text-decoration: none; }
-.buy small a { display: inline-block; padding: 0.375rem 0; }
+.what .button, .costs .button { margin-top: 0.375rem; }
 .gone { margin-top: 1.5rem; }
 .dearer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-top: 0.75rem; }
 .dearer p { margin: 0; }
@@ -319,12 +325,11 @@ details { margin: 1rem 0; }
 .check input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--oak); }
 .check small { display: block; }
 .sure { margin: 0; }
-.sure summary { padding: 0 1rem; color: var(--text); }
+.sure summary::after { display: none; }
 .list li:has(> .sure[open]) { flex-wrap: wrap; padding-bottom: 0.75rem; }
 .sure[open] { flex: 1 0 100%; }
 .sure[open] summary { display: none; }
 #kjop { scroll-margin-top: 50svh; }
-summary { display: flex; align-items: center; min-height: 3rem; color: var(--soft); font-weight: 500; }
 fieldset { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
 legend small { display: block; font: 400 0.875rem/1.4 "Instrument Sans", system-ui, sans-serif; color: var(--soft); }
 legend { padding: 0; margin-bottom: 0.5rem; font: 400 1.375rem/1.25 Newsreader, Georgia, serif; }
@@ -542,8 +547,7 @@ h1.home.long { flex: 1 0 100%; font-size: 1.75rem; }
 .costs small, .costs label { display: block; }
 .costs label { font: 400 1.1875rem/1.25 Newsreader, Georgia, serif; overflow-wrap: anywhere; }
 .costs em { font-style: normal; color: var(--oak); }
-.costs a, .saved { color: var(--soft); font-size: 0.875rem; }
-.saved { margin-left: 0.5rem; color: var(--oak); }
+.saved { margin-left: 0.5rem; color: var(--oak); font-size: 0.875rem; }
 
 /* A wine that is saved for an occasion. */
 .keep { color: var(--oak); }

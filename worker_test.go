@@ -23,6 +23,7 @@ import (
 	"testing"
 	"time"
 
+	"vinskap/guide"
 	"vinskap/label"
 	"vinskap/store"
 	"vinskap/web"
@@ -726,6 +727,38 @@ func TestExtraQuestions(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+// A maker that the guide does not know keeps the area from the label, so that the bottle has a type. The same at the intake and
+// with the button "Det er ikke vin".
+func TestIslayFromTheLabel(t *testing.T) {
+	for maker, want := range map[string]string{"Finlaggan": "Islay", "Lagavulin": ""} {
+		t.Run(maker, func(t *testing.T) {
+			r := newRig(t)
+			r.model.set(func() {
+				r.model.ask = func(_ context.Context, question string) string {
+					return map[string]string{"kind": isWhisky, "label": kalkstein,
+						"drink": `{"maker":"` + maker + `","name":"Islay Single Malt Scotch Whisky","age":null,"alcohol":40}`}[question]
+				}
+			})
+			r.snap("in")
+			p, err := r.st.Photo(1)
+			if err != nil || p.Drink == 0 {
+				t.Fatalf("%+v, %v", p, err)
+			}
+			saved, err := r.st.Drink(p.Drink)
+			if err != nil || saved.Maker != maker || saved.Name != want {
+				t.Errorf("at the intake: %+v, %v", saved, err)
+			}
+			asked, err := r.w.Drink(context.Background(), []byte{0xff})
+			if err != nil || asked.Maker != maker || asked.Name != want {
+				t.Errorf("with the button: %+v, %v", asked, err)
+			}
+			if s := guide.SpiritOf(label.Drink{Maker: saved.Maker, Name: saved.Name, Kind: saved.Kind}); s == nil || s.Slug != "islay" {
+				t.Errorf("the type is %+v", s)
+			}
+		})
 	}
 }
 

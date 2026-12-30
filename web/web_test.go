@@ -1221,6 +1221,11 @@ func TestWineToADish(t *testing.T) {
 	if ask(" \n ") != "/" || model.wines != nil {
 		t.Error("asked about nothing")
 	}
+	// A link from another app fills in the field, and the model is not asked for it.
+	if body := a.get("/?rett=" + url.QueryEscape(" Torsk\ni  tomatsaus"+evil+strings.Repeat("ø", 200))); !strings.Contains(body, `name="rett" value="Torsk i tomatsaus&lt;script&gt;`) ||
+		strings.Contains(body, strings.Repeat("ø", 100)) || strings.Contains(body, evil) || model.wines != nil {
+		t.Error("a dish in the address")
+	}
 	page := ask("  Torsk\n" + evil + strings.Repeat("ø", 200))
 	if !strings.HasPrefix(model.dish, "Torsk <script>") || utf8.RuneCountInString(model.dish) != 100 {
 		t.Errorf("%q", model.dish)

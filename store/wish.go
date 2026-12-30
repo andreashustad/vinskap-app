@@ -100,6 +100,7 @@ type Wish struct {
 	Words   string
 	At      time.Time
 	Done    time.Time // zero while it is on the list
+	event   int64     // the intake that crossed it off, or 0
 }
 
 const (
@@ -113,7 +114,7 @@ func wishes(q queryer) ([]Wish, error) {
 	rows, err := q.Query(`SELECT w.id, w.at, coalesce(p.name, ''), w.words, coalesce(w.tasting_id, 0),
 		CASE WHEN EXISTS (SELECT 1 FROM event x WHERE x.undoes = w.event_id) THEN 0 ELSE coalesce(w.done, 0) END,
 		coalesce(b.id, 0), coalesce(b.producer, t.producer, ''), coalesce(b.wine, t.wine, ''), coalesce(b.cuvee, t.cuvee, ''),
-		coalesce(b.region, t.region, ''), coalesce(b.vintage, t.vintage, 0), coalesce(b.photo_id, t.photo_id, 0)
+		coalesce(b.region, t.region, ''), coalesce(b.vintage, t.vintage, 0), coalesce(b.photo_id, t.photo_id, 0), coalesce(w.event_id, 0)
 		FROM wish w LEFT JOIN person p ON p.id = w.person_id LEFT JOIN bottle b ON b.id = w.bottle_id LEFT JOIN tasting t ON t.id = w.tasting_id
 		ORDER BY w.id DESC`)
 	if err != nil {
@@ -128,7 +129,7 @@ func wishes(q queryer) ([]Wish, error) {
 			b        = &w.Bottle
 		)
 		if err := rows.Scan(&w.ID, &at, &w.Who, &w.Words, &w.Tasting, &done, &b.ID, &b.Wine.Producer, &b.Wine.Wine, &b.Wine.Cuvee,
-			&b.Wine.Region, &b.Wine.Vintage, &b.PhotoID); err != nil {
+			&b.Wine.Region, &b.Wine.Vintage, &b.PhotoID, &w.event); err != nil {
 			return nil, err
 		}
 		w.At = time.UnixMilli(at)
@@ -251,6 +252,49 @@ func (s *Store) bought(tx *sql.Tx, wine label.Reading, event int64) error {
 	for _, w := range list {
 		if w.Done.IsZero() && (s.is(w, wine) || event == 0 && s.inBox(w.Bottle.Wine, wine)) {
 			if _, err := tx.Exec(`UPDATE wish SET done = ?, event_id = nullif(?, 0) WHERE id = ?`, s.now().UnixMilli(), event, w.ID); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// renamed does for a corrected name what bought did for the name at the intake. A bottle that came after the wish crosses it off
+// under its right name. What it crossed off under the wrong name is wanted again, unless another bottle of that came too. It runs
+// before any of the bottles in together gets the new name, because a wish for one of them follows it.
+func (s *Store) renamed(tx *sql.Tx, b Bottle, wine label.Reading, together []Bottle) error {
+	// Another year, another area, or an area that is also in the name: still the same wine.
+	same := func(a, b label.Reading) bool { return s.anyYear(a) == s.anyYear(b) || s.inBox(a, b) }
+	if same(b.Wine, wine) {
+		return nil
+	}
+	const intake = `SELECT id FROM event WHERE bottle_id = ?1 AND kind = 'in'`
+	var in, at int64
+	if err := tx.QueryRow(`SELECT id, at FROM event WHERE id = (`+intake+`)`, b.ID).Scan(&in, &at); err != nil {
+		return err
+	}
+	list, err := wishes(tx)
+	if err != nil {
+		return err
+	}
+	changes := func(id int64) bool { return slices.ContainsFunc(together, func(t Bottle) bool { return t.ID == id }) }
+	for _, w := range list {
+		switch {
+		case changes(w.Bottle.ID):
+		case w.Done.IsZero() && s.is(w, wine) && w.At.UnixMilli() < at:
+			if _, err := tx.Exec(`UPDATE wish SET done = ?, event_id = ? WHERE id = ?`, s.now().UnixMilli(), in, w.ID); err != nil {
+				return err
+			}
+		case !w.Done.IsZero() && w.event == in && !same(w.Bottle.Wine, wine):
+			came, err := bottles(tx, `EXISTS (SELECT 1 FROM event l WHERE l.bottle_id = b.id AND l.kind = 'in' AND l.at > ? AND `+active+`)`, w.At.UnixMilli())
+			if err != nil {
+				return err
+			}
+			other := int64(0)
+			if i := slices.IndexFunc(came, func(o Bottle) bool { return !changes(o.ID) && s.is(w, o.Wine) }); i >= 0 {
+				other = came[i].ID
+			}
+			if _, err := tx.Exec(`UPDATE wish SET event_id = (`+intake+`), done = CASE WHEN ?1 = 0 THEN NULL ELSE done END WHERE id = ?2`, other, w.ID); err != nil {
 				return err
 			}
 		}

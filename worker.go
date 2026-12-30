@@ -8,6 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"vinskap/guide"
 	"vinskap/label"
 	"vinskap/match"
 	"vinskap/store"
@@ -60,9 +61,18 @@ func (w *worker) Drink(ctx context.Context, jpeg []byte) (label.Drink, error) {
 	var kind string
 	var asking sync.WaitGroup
 	asking.Go(func() { kind, _ = w.model.Kind(ctx, jpeg) }) // without an answer, the page asks
-	d, err := w.model.ReadDrink(ctx, jpeg)
+	d, err := w.readDrink(ctx, jpeg)
 	asking.Wait()
 	d.Kind = kind
+	return d, err
+}
+
+// readDrink reads the label of a spirit. "Islay" is a name only for a maker that the guide does not know: Lagavulin stays Lagavulin.
+func (w *worker) readDrink(ctx context.Context, jpeg []byte) (label.Drink, error) {
+	d, err := w.model.ReadDrink(ctx, jpeg)
+	if d.Name == label.Islay && guide.SpiritOf(label.Drink{Maker: d.Maker, Kind: "whisky"}) != nil {
+		d.Name = ""
+	}
 	return d, err
 }
 
@@ -188,7 +198,7 @@ func (w *worker) notWine(ctx context.Context, job store.Job, first label.Reading
 	if kind == "" {
 		return false
 	}
-	d, err := w.model.ReadDrink(ctx, job.Image)
+	d, err := w.readDrink(ctx, job.Image)
 	if err != nil {
 		log.Printf("worker: photo %d, drink: %v", job.ID, err)
 		d = label.Drink{Maker: first.Producer, Name: first.Wine}

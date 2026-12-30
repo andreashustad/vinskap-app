@@ -63,6 +63,8 @@ func (s *server) home(w http.ResponseWriter, r *http.Request, _ int64) error {
 	if err := s.ask(&v); err != nil {
 		return err
 	}
+	// Another app can link here with the dish filled in. The model is not asked before somebody taps: each question costs a little.
+	v.Dish = oneDish(r.URL.Query().Get("rett"))
 	v.LoginEnds = !s.until.IsZero() && time.Until(s.until) < 24*time.Hour
 	render(w, r, http.StatusOK, "home", v)
 	return nil

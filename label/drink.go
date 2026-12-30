@@ -80,13 +80,21 @@ func (c *Client) ReadDrink(ctx context.Context, jpeg []byte) (d Drink, err error
 		d.Name = strings.Join(strings.Fields(again.ReplaceAllString(d.Name, " ")), " ")
 	}
 	if d.Maker != "" && (onlyKind(d.Name) || strings.EqualFold(d.Name, d.Maker)) {
+		name := strings.Fields(strings.ToLower(d.Name))
 		d.Name = "" // the maker is the name: Talisker, and not Single Malt Scotch Whisky
+		if slices.Contains(name, "islay") && !slices.Contains(name, "blended") && !strings.Contains(strings.ToLower(d.Maker), "islay") {
+			d.Name = Islay
+		}
 	}
 	if c.hosted != nil && d.Maker+d.Name != "" && got.Alcohol > 0 && got.Alcohol <= 100 {
 		d.Alcohol = got.Alcohol
 	}
 	return d, nil
 }
+
+// Islay is the name that ReadDrink gives a whisky when the label says no more than its maker and this area. It is worth a name
+// only when the maker does not already say it, and tells nothing about a blend.
+const Islay = "Islay"
 
 // kindWords are printed on many labels, and tell no bottle from another.
 var kindWords = strings.Fields("single malt blended scotch irish kentucky straight bourbon whisky whiskey highland speyside islay orkney lowland island " +

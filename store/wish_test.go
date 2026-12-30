@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"vinskap/label"
+	"vinskap/match"
 )
 
 // The shopping list looks after itself: a wine that they liked is offered when it is gone, and crossed off when it comes in.
@@ -139,5 +140,187 @@ func TestShoppingList(t *testing.T) {
 	}
 	if list, err := s.Verdicts(); err != nil || len(list) != 6 {
 		t.Errorf("%d wines were drunk, want 6 (%v)", len(list), err)
+	}
+}
+
+// A bottle whose name was read wrong crosses off what it is when somebody corrects it, as if it had been read right.
+func TestCorrectedNameAndShoppingList(t *testing.T) {
+	t.Parallel()
+	mugo := muga
+	mugo.Producer = "Mugo"
+	for name, tc := range map[string]struct {
+		do   func(t *testing.T, s *Store, c *clock)
+		want string // the wines on the list
+	}{
+		"the name is corrected": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, mugo, 2)
+			ok(t, s.Edit(bottle, muga18, 2))
+		}, ""},
+		"and set back": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, mugo, 2)
+			ok(t, s.Edit(bottle, muga, 2))
+			ok(t, s.Edit(bottle, mugo, 2))
+		}, "Muga"},
+		"and the intake is undone": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, in := intake(t, s, 2, mugo, 2)
+			ok(t, s.Edit(bottle, muga, 2))
+			_, err := s.Undo(in)
+			ok(t, err)
+		}, "Muga"},
+		"for all bottles of it": {func(t *testing.T, s *Store, c *clock) {
+			intake(t, s, 2, mugo, 2)
+			_, bottle, _ := intake(t, s, 3, mugo, 3)
+			ok(t, s.EditAll(bottle, muga, 3))
+		}, ""},
+		"all of them, and one set back": {func(t *testing.T, s *Store, c *clock) {
+			intake(t, s, 2, mugo, 2)
+			_, bottle, _ := intake(t, s, 3, mugo, 3)
+			ok(t, s.EditAll(bottle, muga, 3))
+			ok(t, s.Edit(bottle, mugo, 3))
+		}, ""},
+		"only the shelf": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, mugo, 2)
+			ok(t, s.Edit(bottle, mugo, 3))
+		}, "Muga"},
+		"it was read as the wine on the list": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			ok(t, s.Edit(bottle, barolo, 2))
+		}, "Muga"},
+		"so was one of two": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			intake(t, s, 3, muga18, 2)
+			ok(t, s.Edit(bottle, barolo, 2))
+		}, ""},
+		"so was one of two, and the other is undone": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			_, _, in := intake(t, s, 3, muga18, 2)
+			ok(t, s.Edit(bottle, barolo, 2))
+			_, err := s.Undo(in)
+			ok(t, err)
+		}, "Muga"},
+		"so was one of two, and the other is drunk": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			_, _, in := intake(t, s, 3, muga18, 2)
+			_, err := s.Undo(in)
+			ok(t, err)
+			_, other, _ := intake(t, s, 4, muga18, 2)
+			_, err = s.RemoveBottle(other)
+			ok(t, err)
+			ok(t, s.Edit(bottle, barolo, 2))
+		}, ""},
+		"so were two, and both are corrected": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, in := intake(t, s, 2, muga, 2)
+			_, err := s.AddAnother(in, "t")
+			ok(t, err)
+			ok(t, s.EditAll(bottle, barolo, 2))
+		}, "Muga"},
+		"and both are set back": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, in := intake(t, s, 2, muga, 2)
+			_, err := s.AddAnother(in, "t")
+			ok(t, err)
+			ok(t, s.EditAll(bottle, barolo, 2))
+			ok(t, s.EditAll(bottle, muga, 2))
+		}, ""},
+		"the wish is for one at home": {func(t *testing.T, s *Store, c *clock) {
+			_, home, _ := intake(t, s, 2, barolo, 2)
+			c.add(time.Minute)
+			ok(t, s.AddWish(home, 0, ""))
+			c.add(time.Minute)
+			_, bottle, _ := intake(t, s, 3, barolo, 3)
+			ok(t, s.Edit(bottle, cynanque, 3)) // the one at home is not the one that came
+		}, "Vinory Muga"},
+		"and gets a new name with the one that came": {func(t *testing.T, s *Store, c *clock) {
+			_, home, _ := intake(t, s, 2, barolo, 2)
+			c.add(time.Minute)
+			ok(t, s.AddWish(home, 0, ""))
+			c.add(time.Minute)
+			intake(t, s, 3, barolo, 3)
+			ok(t, s.EditAll(home, cynanque, 2))
+		}, "Muga"},
+		"put back by hand, then another year": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			list, _, err := s.Wishes()
+			ok(t, err)
+			if len(list) != 0 {
+				t.Fatal("not crossed off")
+			}
+			_, done, err := s.Wishes()
+			ok(t, err)
+			ok(t, s.CrossOff(done[0].ID, false))
+			ok(t, s.Edit(bottle, muga18, 2))
+		}, "Muga"},
+		"the area is written in the name too": {func(t *testing.T, s *Store, c *clock) {
+			long := muga
+			long.Wine = "Rioja Reserva"
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			ok(t, s.Edit(bottle, long, 2))
+		}, ""},
+		"both were read wrong, and the drunk one is corrected first": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			ok(t, s.EditTasting(1, barolo, nil, time.Time{}))
+			ok(t, s.Edit(bottle, barolo, 2))
+		}, ""},
+		"only the area, and back": {func(t *testing.T, s *Store, c *clock) {
+			other := muga
+			other.Region = "Navarra"
+			_, bottle, _ := intake(t, s, 2, other, 2)
+			ok(t, s.Edit(bottle, muga, 2))
+			ok(t, s.Edit(bottle, other, 2))
+		}, "Muga"},
+		"another year or area of the wine that came": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, muga, 2)
+			other := muga18
+			other.Region = "Rioja Alta"
+			ok(t, s.Edit(bottle, other, 2))
+		}, ""},
+		"it was there before the wish": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, mugo, 2)
+			list, _, err := s.Wishes()
+			ok(t, err)
+			ok(t, s.CrossOff(list[0].ID, true))
+			c.add(time.Minute)
+			ok(t, s.AddWish(1, 0, ""))
+			ok(t, s.Edit(bottle, muga, 2))
+		}, "Muga"},
+		"the wish is for the bottle itself": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, mugo, 2)
+			intake(t, s, 3, mugo, 3)
+			c.add(time.Minute)
+			ok(t, s.AddWish(bottle, 0, "")) // one more of it
+			c.add(time.Minute)
+			_, last, _ := intake(t, s, 4, cynanque, 3)
+			ok(t, s.EditAll(bottle, barolo, 2))
+			ok(t, s.Edit(last, muga, 3))
+		}, "Vinory"},
+		"crossed off by hand": {func(t *testing.T, s *Store, c *clock) {
+			_, bottle, _ := intake(t, s, 2, mugo, 2)
+			list, _, err := s.Wishes()
+			ok(t, err)
+			ok(t, s.CrossOff(list[0].ID, true))
+			ok(t, s.Edit(bottle, muga, 2))
+			ok(t, s.Edit(bottle, mugo, 2))
+		}, ""},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			s, c := open(t)
+			s.groupKey = match.GroupKey // the simple one of the other tests does not know areas
+			_, first, _ := intake(t, s, 1, muga, 1)
+			_, err := s.RemoveBottle(first)
+			ok(t, err)
+			c.add(time.Minute)
+			ok(t, s.AddWish(first, 0, ""))
+			c.add(time.Minute)
+			tc.do(t, s, c)
+			list, _, err := s.Wishes()
+			ok(t, err)
+			var got []string
+			for _, w := range list {
+				got = append(got, w.Bottle.Wine.Producer)
+			}
+			if strings.Join(got, " ") != tc.want {
+				t.Errorf("on the list: %q, want %q", got, tc.want)
+			}
+		})
 	}
 }

@@ -289,6 +289,11 @@ func (s *Store) edit(bottle int64, wine label.Reading, shelf int, all bool) erro
 			}
 		}
 		for _, b := range same {
+			if err := s.renamed(tx, b, wine, same); err != nil {
+				return 0, err
+			}
+		}
+		for _, b := range same {
 			to := b.Shelf
 			if b.ID == bottle {
 				to = shelf
