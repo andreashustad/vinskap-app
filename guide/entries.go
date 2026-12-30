@@ -65,11 +65,11 @@ var first = []Entry{
 		Taste: "Tørr og avrundet, med pære, aprikos, hvite blomster, kamille og mandel",
 		Food:  "Stekte kamskjell med sitrus, ovnsstekt kylling og retter med nøtter eller salvie", Serve: "7 til 12 °C",
 		To: 5, Body: 3, Acid: 2, Main: []string{"arneis"}, words: []string{"roero", "arneis"}},
-	{ // riojawine.com grape-varieties and classification, for all four
+	{ // riojawine.com grape-varieties and classification, for all four; years: the middle of 33 windows of Gran Reserva and 43 of Reserva at dn.no/smak, 2026-12-30
 		Name: "Rioja Gran Reserva", Kind: "Rødvin", Country: "Spania", Region: "Rioja", Grapes: riojaGrapes,
 		Ageing: "Minst 5 år, 2 av dem på eikefat og 2 på flaske",
 		Taste:  riojaTaste, Food: riojaFood, Serve: "15 til 20 °C",
-		To: 20, Body: 4, Acid: 4, Tannin: 4, Main: []string{"tempranillo"}, Also: []string{"grenache", "graciano", "carignan"}, words: []string{"rioja", "gran", "reserva"}, not: pale},
+		To: 14, Body: 4, Acid: 4, Tannin: 4, Main: []string{"tempranillo"}, Also: []string{"grenache", "graciano", "carignan"}, words: []string{"rioja", "gran", "reserva"}, not: pale},
 	{
 		Name: "Rioja Reserva", Kind: "Rødvin", Country: "Spania", Region: "Rioja", Grapes: riojaGrapes,
 		Ageing: "Minst 3 år, 1 av dem på eikefat og 6 måneder på flaske",
@@ -84,21 +84,21 @@ var first = []Entry{
 		Name: "rød Rioja", Kind: "Rødvin", Country: "Spania", Region: "Rioja", Grapes: riojaGrapes,
 		Taste: riojaTaste, Food: riojaFood, Serve: "15 til 20 °C",
 		Body: 4, Acid: 4, Tannin: 4, Main: []string{"tempranillo"}, Also: []string{"grenache", "graciano", "carignan"}, words: []string{"rioja"}, not: pale, origin: label.Origin{Kind: "red"}},
-	{ // info.agriculture.gouv.fr cahier des charges Saint-Chinian; levels are those of a Rhône blend. No source for food
+	{ // info.agriculture.gouv.fr cahier des charges Saint-Chinian; levels are those of a Rhône blend. No source for food; years: the middle of only 6 windows at dn.no/smak, 2026-12-30. hachette-vins.com says 4 to 5
 		Name: "rød Saint-Chinian", Kind: "Rødvin", Country: "Frankrike", Region: "Languedoc",
 		Grapes: "Blanding av minst to druer, først og fremst Carignan, Cinsaut, Grenache, Mourvèdre og Syrah",
 		Taste:  "Mørk og røykpreget fra skiferjord, mer rød frukt fra kalkjord",
-		From:   2, To: 5, Body: 4, Acid: 3, Tannin: 4, Also: []string{"carignan", "cinsaut", "grenache", "mourvedre", "syrah"}, words: []string{"chinian"}, not: pale, origin: label.Origin{Kind: "red"}},
-	{ // info.agriculture.gouv.fr cahier des charges Muscadet Sèvre et Maine 2025, vinsvaldeloire.fr
+		From:   3, To: 9, Body: 4, Acid: 3, Tannin: 4, Also: []string{"carignan", "cinsaut", "grenache", "mourvedre", "syrah"}, words: []string{"chinian"}, not: pale, origin: label.Origin{Kind: "red"}},
+	{ // info.agriculture.gouv.fr cahier des charges Muscadet Sèvre et Maine 2025, vinsvaldeloire.fr; last year, for both: hachette-vins.com and the middle of 36 windows at dn.no/smak, 2026-12-30
 		Name: "Muscadet Sèvre et Maine sur lie", Kind: "Hvitvin", Country: "Frankrike", Region: "Loire", Grapes: "Melon de Bourgogne, også kalt Muscadet",
 		Ageing: "Sur lie betyr at vinen har ligget på bunnfallet fra gjæringen helt til den ble tappet, tidligst 1. mars året etter høstingen",
 		Taste:  muscadet + ". Et brødaktig preg fra bunnfallet",
 		Food:   "Østers, skalldyr, grillet fisk og fersk geitost", Serve: "8 til 10 °C",
-		From: 1, To: 3, Body: 1, Acid: 5, Main: []string{"melon"}, words: []string{"muscadet", "sevre", "maine", "lie"}},
+		From: 1, To: 5, Body: 1, Acid: 5, Main: []string{"melon"}, words: []string{"muscadet", "sevre", "maine", "lie"}},
 	{
 		Name: "Muscadet Sèvre et Maine", Kind: "Hvitvin", Country: "Frankrike", Region: "Loire", Grapes: "Melon de Bourgogne, også kalt Muscadet",
 		Taste: muscadet, Food: "Østers, skalldyr, grillet fisk og fersk geitost", Serve: "8 til 10 °C",
-		To: 3, Body: 1, Acid: 5, Main: []string{"melon"}, words: []string{"muscadet", "sevre", "maine"}},
+		To: 5, Body: 1, Acid: 5, Main: []string{"melon"}, words: []string{"muscadet", "sevre", "maine"}},
 	{ // info.agriculture.gouv.fr cahier des charges Crémant de Bourgogne, bourgogne-wines.com cremant-de-bourgogne
 		Name: "Crémant de Bourgogne", Kind: "Musserende vin", Country: "Frankrike", Region: "Bourgogne",
 		Grapes: "Blant annet Chardonnay, Pinot Noir, Pinot Blanc, Pinot Gris, Aligoté og Gamay. Blanc de noirs er hvit vin av blå druer",
@@ -106,12 +106,12 @@ var first = []Entry{
 		Taste:  "Frisk og mineralsk, med blomster og sitrus. Blanc de noirs har mer kirsebær, solbær og bringebær",
 		Food:   "Aperitiff, kamskjell og fugl. Blanc de noirs også til braisert oksehale og snegler", Serve: "4 til 9 °C",
 		Body: 1, Acid: 5, Also: []string{"chardonnay", "pinot-noir"}, words: []string{"cremant", "bourgogne"}, not: []string{"rose"}},
-	{ // chateauneuf.com cahier des charges (2011), inao.gouv.fr; taste, food and serving: hachette-vins.com. No ageing rule was found
+	{ // chateauneuf.com cahier des charges (2011), inao.gouv.fr; taste, food and serving: hachette-vins.com. No ageing rule was found; last year: the middle of 35 windows at dn.no/smak, 2026-12-30. hachette-vins.com says 5 to 20
 		Name: "rød Châteauneuf-du-Pape", Kind: "Rødvin", Country: "Frankrike", Region: "Rhône",
 		Grapes: "Grenache dominerer. Blant annet Syrah, Mourvèdre, Cinsaut og Counoise er også tillatt",
 		Taste:  "Kraftig, med moden frukt, solbær, lakris, pepper, kanel, trøffel, sopp og tørre urter",
 		Food:   "Oksegryte, pepperbiff, vilt og sopprisotto", Serve: "16 til 18 °C",
-		From: 3, To: 15, Body: 4, Acid: 3, Tannin: 3, Main: []string{"grenache"}, Also: []string{"syrah", "mourvedre", "cinsaut"}, words: []string{"chateauneuf", "pape"}, not: pale, origin: label.Origin{Kind: "red"}},
+		From: 3, To: 10, Body: 4, Acid: 3, Tannin: 3, Main: []string{"grenache"}, Also: []string{"syrah", "mourvedre", "cinsaut"}, words: []string{"chateauneuf", "pape"}, not: pale, origin: label.Origin{Kind: "red"}},
 	{ // irvos.it Terre Siciliane IGT (2025), winefolly.com frappato; food also from dn.no occhipinti-il-frappato
 		Name: "Frappato", Kind: "Rødvin", Country: "Italia", Region: "Sicilia",
 		Grapes: "Frappato. En Terre Siciliane med druenavnet på etiketten må ha minst 85 %",
