@@ -130,7 +130,7 @@ func (s *server) lore(b store.Bottle) (grapes []grapeCount, area *guide.Area, er
 }
 
 // stories is the lexicon for the table: one story per card, about the grapes of one wine, about one grape, or about
-// every grape that is in the cabinet. The stories about the area come after those about the grapes.
+// every grape that is in the cabinet, or in the whole lexicon when nothing there has a story. The stories about the area come after those about the grapes.
 func (s *server) stories(w http.ResponseWriter, r *http.Request, _ int64) error {
 	v := view{Title: "Historier", Back: "/druer"}
 	var slugs []string
@@ -196,6 +196,14 @@ func (s *server) stories(w http.ResponseWriter, r *http.Request, _ int64) error 
 		}
 		for _, g := range guide.Grapes() {
 			if len(mostly[g.Slug])+len(maybe[g.Slug]) > 0 {
+				slugs = append(slugs, g.Slug)
+			}
+		}
+		if len(slugs)+len(areas) == 0 { // a new home has no wine yet: the whole lexicon
+			for _, a := range all {
+				areas = append(areas, a.Area)
+			}
+			for _, g := range guide.Grapes() {
 				slugs = append(slugs, g.Slug)
 			}
 		}

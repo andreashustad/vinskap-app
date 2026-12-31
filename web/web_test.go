@@ -903,6 +903,9 @@ func TestPlacePages(t *testing.T) {
 
 func TestLexicon(t *testing.T) {
 	a := newApp(t)
+	if body := a.get("/bord"); !strings.Contains(body, "Tåkedruen") || !strings.Contains(body, "Flygende tallerkener forbudt") {
+		t.Error("a home without wine does not get the stories of the whole lexicon")
+	}
 	for i, w := range []label.Reading{
 		{Producer: "Vinory", Wine: "Barolo", Vintage: 2021},
 		{Producer: "Bodega", Wine: "Rioja Reserva", Vintage: 2020},
@@ -957,7 +960,9 @@ func TestLexicon(t *testing.T) {
 	if n := strings.Count(a.get("/bord?drue=melon"), "<h1>De er søsken</h1>"); n != 1 {
 		t.Error("told", n, "times")
 	}
-	has("/bord", "Tåkedruen", "Gracias, no", `class="busy"`, `class="wait"`) // app.js needs those elements on every page
+	if body := has("/bord", "Tåkedruen", "Gracias, no", `class="busy"`, `class="wait"`); strings.Contains(body, "Flygende tallerkener forbudt") { // app.js needs those elements on every page
+		t.Error("the stories are about an area without a wine in the cabinet")
+	}
 
 	if body := has("/omrader", "1 flaske hjemme"); strings.Index(body, "/omrade/piemonte") > strings.Index(body, "Flere områder") || strings.Index(body, "/omrade/pfalz") < strings.Index(body, "Flere områder") {
 		t.Error("the areas in the cabinet do not come first")

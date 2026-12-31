@@ -684,7 +684,7 @@
 <main class="deck" tabindex="0" role="region" aria-roledescription="karusell" aria-label="Historier om vinen">
 {{$back := .Back}}{{$all := .Stories}}{{range $i, $s := .Stories}}<section id="k{{inc $i}}" role="group" aria-roledescription="kort" aria-label="{{inc $i}} av {{len $all}}">
 <div class="deckbar"><span>{{inc $i}} av {{len $all}}</span><a class="button" href="{{$back}}">Lukk</a></div>
-<div class="pictures">{{with .Area}}<figure><img src="{{static (print "areas/" .Slug ".jpg")}}" alt="{{.Alt}}"><span class="tag">{{.Name}}</span></figure>{{end}}{{range .Pictures}}<figure{{if not .Plate}} class="dark"{{end}}>{{template "grapepic" .}}<span class="tag">{{.Name}}</span></figure>{{end}}</div>
+<div class="pictures">{{with .Area}}<figure><img src="{{static (print "areas/" .Slug ".jpg")}}" alt="{{.Alt}}" loading="lazy"><span class="tag">{{.Name}}</span></figure>{{end}}{{range .Pictures}}<figure{{if not .Plate}} class="dark"{{end}}>{{template "grapepic" .}}<span class="tag">{{.Name}}</span></figure>{{end}}</div>
 <h1>{{.Title}}</h1>
 <p>{{.Text}}</p>
 <small>Kilde: {{.Source}}{{with .Area}}<br>{{.Credit}}{{end}}</small>
