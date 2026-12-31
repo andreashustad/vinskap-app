@@ -388,6 +388,10 @@ func TestSameFileIsNotDecodedAgain(t *testing.T) {
 	if _, err := a.st.AddAnother(1, "token"); err != nil {
 		t.Fatal(err)
 	}
+	gin := a.read(store.In, "2", muga) // photo 2
+	if err := errors.Join(a.st.SuggestDrink(gin, label.Drink{Maker: "Gin", Kind: "gin"}), a.st.PlaceDrink(1, "Bar")); err != nil {
+		t.Fatal(err)
+	}
 	both, out := []byte("sent in both directions"), []byte("sent only out")
 	add := func(d store.Direction, file []byte) {
 		t.Helper()
@@ -395,10 +399,13 @@ func TestSameFileIsNotDecodedAgain(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	add(store.In, both)  // photo 2
-	add(store.Out, both) // photo 3
-	add(store.Out, out)  // photo 4
+	add(store.In, both)  // photo 3
+	add(store.Out, both) // photo 4
+	add(store.Out, out)  // photo 5
 	if _, err := a.st.AddBack(1, sha256.Sum256(both), picture(4, 4), picture(2, 2)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := a.st.AddDrinkBack(1, sha256.Sum256(out), picture(4, 4), picture(2, 2)); err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range []struct {
@@ -406,16 +413,18 @@ func TestSameFileIsNotDecodedAgain(t *testing.T) {
 		file []byte
 		to   string // empty when the file is new there, so that it is decoded and refused
 	}{
-		{"/upload/in", both, "/photo/2?ny=1&allerede=1"},
-		{"/upload/out", both, "/photo/3?ny=1&allerede=1"},
-		{"/upload/ute", both, "/photo/2?ny=1&allerede=1"}, // was used for "Inn" before
-		{"/event/1/photo", both, "/photo/2?ny=1&allerede=1"},
+		{"/upload/in", both, "/photo/3?ny=1&allerede=1"},
+		{"/upload/out", both, "/photo/4?ny=1&allerede=1"},
+		{"/upload/ute", both, "/photo/3?ny=1&allerede=1"}, // was used for "Inn" before
+		{"/event/1/photo", both, "/photo/3?ny=1&allerede=1"},
 		{"/bottle/1/back?kvittering=1", both, "/back/1?kvittering=1"},
-		{"/upload/out", out, "/photo/4?ny=1&allerede=1"},
+		{"/upload/out", out, "/photo/5?ny=1&allerede=1"},
 		{"/upload/in", out, ""},
 		{"/upload/ute", out, ""},
 		{"/event/1/photo", out, ""},
 		{"/bottle/2/back", both, ""}, // another bottle
+		{"/annet/1/back", out, "/back/2"},
+		{"/annet/1/back", both, ""}, // of the wine with the same number
 	} {
 		code := 303
 		if c.to == "" {
@@ -456,6 +465,12 @@ func TestWaitingPhotosInBothDirections(t *testing.T) {
 	a.do(post(photoURL(second)+"/confirm", form))
 	if strings.Contains(a.get(photoURL(out)), why) {
 		t.Error("the explanation stays after the last intake is confirmed")
+	}
+	// Straight from the camera, the receipt comes first: the next bottle is in the hand.
+	third, _ := a.read(store.In, "4", muga), a.read(store.In, "5", muga)
+	form.Set("ny", "1")
+	if at := a.do(post(photoURL(third)+"/confirm", form)).Header().Get("Location"); at != "/event/3" {
+		t.Error("the camera leads to", at)
 	}
 }
 
@@ -999,6 +1014,13 @@ func TestLexicon(t *testing.T) {
 	}
 	has("/wine/3", `href="/bord?vin=3"`)
 	has("/bord?vin=3", "22 skilling i 1435")
+	cape := label.Reading{Producer: "Kapp", Wine: "Cuvée Spesial", Region: "Stellenbosch"} // the model has not said what it is
+	event, err := a.st.ConfirmIn(a.read(store.In, "cape", cape), cape, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e, _ := a.st.Event(event)
+	has(wineURL(e.Bottle.ID), `href="/omrade/`, "Fortell om vinen")
 }
 
 // The way in from the internet. The login itself is tested in package access: here a token is the address it stands for.
@@ -1291,6 +1313,12 @@ func TestWineToADish(t *testing.T) {
 		t.Errorf("suggests what they disliked, from %q: %s", model.wines, body)
 	}
 	say(3, 4, "")
+	evening := func(score int, words string) store.Tasting {
+		return store.Tasting{ID: int64(score), Scores: map[int64]store.Score{1: {Score: score, Words: words}}}
+	}
+	if on := about(store.Verdict{All: []store.Tasting{evening(5, "Nydelig"), evening(2, "Skulle passa til lutefisk")}}, "Lutefisk"); on.ID != 0 {
+		t.Error("a bad evening with the dish brings up the wine")
+	}
 	model.picks = []label.Pick{{Wine: 1, Why: "Frisk"}}
 
 	corrected := label.Reading{Producer: "Bretonnière", Wine: "Muscadet Sèvre et Maine", Vintage: 2023}
@@ -1314,7 +1342,7 @@ func TestCheapWine(t *testing.T) {
 	for text, want := range map[string]bool{
 		"Sangria": true, "Hvit sangria til åtte": true, "hyttetur": true, "Pizza på hytta": true, "Pølser på tur": true, "Telttur i helga": true, "BILLIG vin til taco": true,
 		"noe rimelig": true, "Pasta, men spar de dyre flaskene": true, "Laks, ikke for dyrt": true, "Gløgg": true,
-		"": false, "Taco": false, "Noe dyrt til jubileet": false, "Ikke billig vin": false, "Turkish delight": false, "Dyrestek": false, "Naturvin": false, "Kalkun": false,
+		"": false, "Taco": false, "Noe dyrt til jubileet": false, "Ikke billig vin": false, "Turkish delight": false, "Dyrestek": false, "Dyrestek uten fløtesaus": false, "Dyrekjøtt, ikke for tung vin": false, "Naturvin": false, "Kalkun": false,
 	} {
 		if got := thrifty(text); got != want {
 			t.Errorf("%q: %v", text, got)
@@ -2297,6 +2325,7 @@ func TestBoxOfWine(t *testing.T) {
 	send(box+"/boks", "price", "400", "opened", "", "was", "") // a page from before it was opened
 	has(box, true, "åpnet i dag")
 	send(box+"/boks", "price", "400", "opened", today, "was", today) // only the price is new
+	send(box+"/igjen", "level", "1")
 	send(box+"/igjen", "level", "3")
 	has(box, false, "åpnet i dag")
 	send(box+"/boks", "opened", "2020-01-02")
@@ -2334,6 +2363,15 @@ func TestBoxOfWine(t *testing.T) {
 	if drunk() != 0 {
 		t.Error("a box that is not empty was drunk")
 	}
+	send(box+"/igjen", "level", "0")
+	send(box + "/fjern")
+	if drunk() != 0 {
+		t.Error("a box that was never there was drunk")
+	}
+	if send(photoURL(photo) + "/restore"); drunk() != 1 {
+		t.Error("the empty box came back, but not under Drukket")
+	}
+	send(box+"/igjen", "level", "1")
 	tasting = send(box+"/igjen", "level", "0")
 	send(tasting+"/poeng", "person", "1", "score", "5")
 	send(box+"/igjen", "level", "1")
@@ -2348,6 +2386,13 @@ func TestBoxOfWine(t *testing.T) {
 		t.Error("the same box was drunk twice:", again)
 	}
 	has("/handleliste", true, "Tomt for, og godt likt")
+	evening, err := number(strings.TrimPrefix(tasting, "/drukket/"))
+	if err := errors.Join(err, a.st.EditTasting(evening, label.Reading{}, nil, time.Date(2024, 5, 17, 0, 0, 0, 0, time.Local))); err != nil {
+		t.Fatal(err)
+	}
+	send(box + "/fjern")
+	send(photoURL(photo) + "/restore")
+	has(tasting, true, "17. mai 2024")
 	send("/handleliste", "drukket", strings.TrimPrefix(tasting, "/drukket/"))
 	has("/handleliste", true, "2 ting")
 

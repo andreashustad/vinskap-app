@@ -37,8 +37,8 @@ document.addEventListener("submit", (event) => {
 });
 
 // A form is sent from here, so that "back" leads to the page before and not to the same page once more: a page that comes again
-// takes the place of the old one, and a page for editing leads back to the one it was opened from. A form that is refused, or
-// that meets the login, saved nothing. The browser sends it again and shows the answer.
+// takes the place of the old one, and a page for editing leads back to the one it was opened from. A form that is refused saved
+// nothing. The browser sends it again and shows the answer.
 let saving, refused;
 async function save(form, button) {
   saving = form;
@@ -53,6 +53,11 @@ async function save(form, button) {
     alert("Fikk ikke svar. Det kan være lagret likevel, så se etter før du prøver igjen.");
     return;
   }
+  if (answer.type === "opaqueredirect") { // the login has run out. The page leads there and back again, and gets its text back
+    remember(form, true);
+    location.reload();
+    return;
+  }
   if (answer.status !== 204) {
     ready();
     refused = form;
@@ -64,7 +69,7 @@ async function save(form, button) {
   const behind = before && new URL(before);
   if (to.pathname !== location.pathname) {
     if (behind && behind.pathname === to.pathname && (!to.search || to.search === behind.search)) history.back();
-    else if (/^\/(bottle|back|sted)\//.test(location.pathname)) location.replace(to); // a page for editing is done with
+    else if (/^\/(bottle|back|sted|photo)\//.test(location.pathname)) location.replace(to); // a page for editing is done with
     else location.assign(to);
   } else if (to.hash) {
     history.replaceState(null, "", to); // to replace the page with a place on it would only scroll
@@ -139,9 +144,9 @@ async function smaller(photo, taken) {
 // A form that is refused gets back what was typed. The browser forgets it, because the fields ask it not to suggest old words.
 // Kept in this tab only, until the next page that is not the error page.
 const typed = (form) => [...form.elements].filter((e) => e.name && !["hidden", "file", "submit", "button"].includes(e.type));
-function remember(form) {
+function remember(form, refused) {
   const fields = typed(form).map((e) => [e.name, e.value, e.checked]);
-  sessionStorage.setItem("skjema", JSON.stringify({ page: location.href, form: [...document.forms].indexOf(form), fields }));
+  sessionStorage.setItem("skjema", JSON.stringify({ page: location.href, form: [...document.forms].indexOf(form), fields, refused }));
 }
 document.addEventListener("submit", (event) => {
   if (!event.defaultPrevented) remember(event.target);

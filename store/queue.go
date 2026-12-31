@@ -257,6 +257,15 @@ func (s *Store) Restore(photo int64) error {
 			WHERE id = ? AND state = 'discarded'`, photo); err != nil {
 			return 0, err
 		}
+		empty, err := drinks(tx, `photo_id = ? AND level = 0 AND kind = ? AND NOT EXISTS (SELECT 1 FROM tasting t WHERE t.photo_id = drink.photo_id)`, photo, label.Boxed)
+		if err != nil {
+			return 0, err
+		}
+		for _, d := range empty { // it was drunk, and removing it took that away
+			if err := drunk(tx, d, d.Since.UnixMilli()); err != nil {
+				return 0, err
+			}
+		}
 		return 0, standsAgain(tx, photo)
 	})
 	return err

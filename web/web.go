@@ -63,8 +63,9 @@ var pages = template.Must(template.New("").Funcs(template.FuncMap{
 	"year":       year,
 	"when":       func(t time.Time) string { return when(t, time.Now()) },
 	"recent":     func(t time.Time) bool { return time.Since(t) < 24*time.Hour },
-	"percent":    percent,
+	"backFacts":  backFacts,
 	"comma":      comma,
+	"quantity":   quantity,
 	"drinkMaker": drinkMaker,
 	"drinkTitle": drinkTitle,
 	"drinkFacts": drinkFacts,
@@ -75,7 +76,7 @@ var pages = template.Must(template.New("").Funcs(template.FuncMap{
 	"megabytes":  func(n int64) int64 { return (n + 1<<20 - 1) >> 20 },
 	"sizes":      func() any { return sizes },
 	"levelName":  levelName,
-	"join":       func(words []string) string { return strings.Join(words, ", ") },
+	"missing":    missing,
 	"day":        func(t time.Time) string { return t.Format("02.01.2006") },
 	"isoDay":     func(t time.Time) string { return t.Format(time.DateOnly) },
 	"now":        time.Now,
@@ -176,7 +177,13 @@ func capital(w string) string {
 	return prefix + string(unicode.ToUpper(first)) + w[size:]
 }
 
-func percent(v float64) string { return comma(v) + " %" }
+// quantity is a number with its unit, or empty for one that is not known.
+func quantity(v float64, unit string) string {
+	if v == 0 {
+		return ""
+	}
+	return comma(v) + " " + unit
+}
 
 func comma(v float64) string {
 	return strings.Replace(strconv.FormatFloat(v, 'f', -1, 64), ".", ",", 1)
@@ -313,6 +320,7 @@ func New(homes *Homes, config Config) http.Handler {
 	mux.HandleFunc("POST /bottle/{id}", form((*server).edit))
 	mux.HandleFunc("POST /bottle/{id}/back", page((*server).addBack))
 	mux.HandleFunc("POST /back/{id}/vintage", form((*server).useBack))
+	mux.HandleFunc("POST /back/{id}/annet", form((*server).useDrinkBack))
 	mux.HandleFunc("POST /bottle/{id}/vindu", form((*server).setWindow))
 	mux.HandleFunc("POST /bottle/{id}/spar", form((*server).keep))
 	mux.HandleFunc("POST /bottle/{id}/remove", form((*server).removeBottle))
@@ -321,6 +329,7 @@ func New(homes *Homes, config Config) http.Handler {
 	mux.HandleFunc("POST /event/{id}/vintage", form((*server).setVintage))
 	mux.HandleFunc("POST /event/{id}/photo", page((*server).anotherPhoto))
 	mux.HandleFunc("POST /annet/{id}", form((*server).editDrink))
+	mux.HandleFunc("POST /annet/{id}/back", page((*server).addDrinkBack))
 	mux.HandleFunc("POST /annet/{id}/sted", form((*server).placeDrink))
 	mux.HandleFunc("POST /annet/{id}/igjen", form((*server).levelDrink))
 	mux.HandleFunc("POST /annet/{id}/boks", form((*server).setBox))
@@ -484,9 +493,10 @@ type view struct {
 	Stories []tale
 	Back    string
 
-	Label   *store.Back // the photo of the back label of Bottle, or nil
+	Label   *store.Back // the photo of the back label of Bottle or Drink, or nil
 	AddBack string      // where a new one is sent
 	Query   string      // carries the receipt along
+	Changes []backChange
 
 	Dish string // what they will eat
 

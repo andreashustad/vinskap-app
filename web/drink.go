@@ -79,16 +79,11 @@ func drinkFacts(d store.Drink) string {
 	if d.Boxed() && !d.Draft {
 		parts = boxFacts(d)
 	}
-	if d.Age != 0 {
-		parts = append(parts, strconv.Itoa(d.Age)+" år")
+	parts = append(parts, quantity(float64(d.Age), "år"), quantity(d.Alcohol, "%"))
+	if !d.Boxed() {
+		parts = append(parts, quantity(d.Size, "cl"))
 	}
-	if d.Alcohol != 0 {
-		parts = append(parts, percent(d.Alcohol))
-	}
-	if d.Size != 0 && !d.Boxed() {
-		parts = append(parts, comma(d.Size)+" cl")
-	}
-	return strings.Join(parts, " · ")
+	return strings.Join(slices.DeleteFunc(parts, func(p string) bool { return p == "" }), " · ")
 }
 
 // spot is a place where bottles stand.
@@ -204,7 +199,10 @@ func (s *server) drink(w http.ResponseWriter, r *http.Request, id int64) error {
 	if err != nil {
 		return err
 	}
-	v := view{Title: drinkTitle(d), Class: "docked bleed", Dock: "-", Drink: &d, Spirit: spiritOf(d), Spots: spots(where)}
+	v := view{Title: drinkTitle(d), Class: "docked bleed", Dock: "-", Drink: &d, Spirit: spiritOf(d), Spots: spots(where), AddBack: addDrinkBackURL(d)}
+	if v.Label, err = newest(s.st.BackOfDrink(id)); err != nil {
+		return err
+	}
 	if d.Draft {
 		v.Title, v.Class, v.Saved = "Sett inn", "docked task", s.saved(r)
 		v.Known = known(d, all)
@@ -346,7 +344,7 @@ func (s *server) boxes() (out []card, err error) {
 
 func (s *server) boxCard(d store.Drink) (card, error) {
 	origin, _, err := s.st.Origin(d.Wine())
-	return card{Bottle: store.Bottle{Wine: d.Wine(), PhotoID: d.PhotoID}, Type: typeOf(d.Wine(), origin), Price: d.PerBottle(), Box: &d}, err
+	return card{Bottle: store.Bottle{Wine: d.Wine(), PhotoID: d.PhotoID}, origin: origin, Type: typeOf(d.Wine(), origin), Price: d.PerBottle(), Box: &d}, err
 }
 
 func (s *server) levelDrink(w http.ResponseWriter, r *http.Request, id int64) error {

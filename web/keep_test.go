@@ -2,7 +2,9 @@ package web
 
 import (
 	"crypto/sha256"
+	"errors"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -50,6 +52,50 @@ func TestTypeInByHand(t *testing.T) {
 		t.Error("the photo still waits")
 	}
 }
+
+// A page that loads itself again would throw away what somebody types, and could do it while the camera is open.
+func TestPagesThatRefreshThemselves(t *testing.T) {
+	a := newApp(t)
+	if _, err := a.st.SetOwner("a@example.com"); err != nil {
+		t.Fatal(err)
+	}
+	wine := label.Reading{Producer: "Muga"}
+	if _, err := a.st.ConfirmIn(a.read(store.In, "1", wine), wine, 1); err != nil {
+		t.Fatal(err)
+	}
+	_, err := a.st.AddBack(1, [32]byte{1}, picture(4, 4), picture(2, 2))
+	in, _, err2 := a.st.AddPhoto(store.In, [32]byte{2}, picture(4, 4), picture(2, 2))
+	if err := errors.Join(err, err2, a.st.SetShelf(in, 4)); err != nil {
+		t.Fatal(err)
+	}
+	a.do(upload("/upload/ute", picture(8, 9)))
+	if err := a.st.SetScore(1, 1, 4); err != nil {
+		t.Fatal(err)
+	}
+	here := photoURL(in)
+	for _, on := range []bool{false, true} {
+		if on {
+			a.h = New(one(a.st, awake{}), Config{Hosts: []string{"example.com"}})
+		}
+		for path, refreshes := range map[string]bool{here: true, here + "?selv=1": false, "/drukket/1": true, "/back/1": true, "/wine/1": false} {
+			body := a.get(path)
+			if got := strings.Contains(body, `http-equiv="refresh"`); got != (refreshes && on) {
+				t.Errorf("%s with the model on %v: refreshes %v", path, on, got)
+			}
+			if path == "/drukket/1" && !strings.Contains(body, `href="/drukket"`) {
+				t.Error(path, "has no way out")
+			}
+			if refreshes && on && regexp.MustCompile(`capture=|<textarea|<select|<input (id|name)=`).MatchString(body) {
+				t.Errorf("%s has a camera or a field, and refreshes: %s", path, body)
+			}
+		}
+	}
+}
+
+// awake is a worker whose model is on, but has not answered yet.
+type awake struct{ noModel }
+
+func (awake) ModelOK() bool { return true }
 
 func TestSavedForAnOccasion(t *testing.T) {
 	a := newApp(t)

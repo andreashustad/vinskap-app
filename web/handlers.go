@@ -626,7 +626,7 @@ func (s *server) receipt(w http.ResponseWriter, r *http.Request, id int64) error
 			return err
 		}
 		v.Price = said(e.Bottle.Wine).Price
-		if v.Label, err = s.label(e.Bottle.ID); err != nil {
+		if v.Label, err = newest(s.st.BackOf(e.Bottle.ID)); err != nil {
 			return err
 		}
 		if e.Bottle.InCabinet {
@@ -879,7 +879,7 @@ func (s *server) wine(w http.ResponseWriter, r *http.Request, id int64) error {
 	}
 	v := view{Title: title(b.Wine), Class: "docked bleed", Dock: "-", Bottle: b, Places: places(same),
 		Guide: guide.For(b.Wine, origin), Kind: guide.Kind(origin), Country: guide.Country(origin), Planted: guide.Planted(origin), Serve: guide.Serve(origin), Told: origin.Sure}
-	if v.Label, err = s.label(id); err != nil {
+	if v.Label, err = newest(s.st.BackOf(id)); err != nil {
 		return err
 	}
 	if v.People, err = s.st.People(); err != nil {

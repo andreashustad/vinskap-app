@@ -210,11 +210,7 @@ func (s *server) suggest(w http.ResponseWriter, r *http.Request, _ int64) error 
 func (s *server) pair(ctx context.Context, dish string, cards []card) ([]label.Pick, error) {
 	var list []string
 	for _, c := range cards {
-		line, err := s.describe(c)
-		if err != nil {
-			return nil, err
-		}
-		list = append(list, line)
+		list = append(list, describe(c))
 	}
 	if len(list) == 0 {
 		return nil, nil
@@ -256,8 +252,10 @@ func thrifty(text string) bool {
 	if slices.ContainsFunc(words, func(w string) bool { return slices.Contains(trips, w) }) || has("sangria", "gløgg", "hytte", "hytta") >= 0 {
 		return true
 	}
-	return has("dyr") >= 0 && has("ikke", "spar", "uten") >= 0
+	return slices.ContainsFunc(words, func(w string) bool { return slices.Contains(dear, w) }) && has("ikke", "spar", "uten") >= 0
 }
+
+var dear = strings.Fields("dyr dyrt dyre dyrere dyrest dyreste") // whole words: dyrestek is venison
 
 var trips = strings.Fields("tur turen telttur skitur fjelltur båttur gåtur piknik")
 
@@ -316,21 +314,17 @@ func about(on store.Verdict, dish string) store.Tasting {
 }
 
 // describe is one wine in words for the model: the name, and what the guide says about its type.
-func (s *server) describe(c card) (string, error) {
+func describe(c card) string {
 	wine := c.Bottle.Wine
-	origin, _, err := s.st.Origin(wine)
-	if err != nil {
-		return "", err
-	}
 	line := join(name(wine), year(wine.Vintage)) + ", " + c.Type.Label
-	if e := guide.For(wine, origin); e != nil {
+	if e := guide.For(wine, c.origin); e != nil {
 		line += ". " + e.Name + ": " + e.Taste
 		if e.Food != "" {
 			line += ". Passer til: " + e.Food
 		}
-		return line, nil
+		return line
 	}
-	return line + ". " + pretty(wine.Region), nil
+	return line + ". " + pretty(wine.Region)
 }
 
 // picked is the wine of a suggestion as it is now: the bottles that are left, or what is in the box.

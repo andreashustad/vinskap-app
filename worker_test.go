@@ -1083,6 +1083,94 @@ func TestBackLabel(t *testing.T) {
 	}
 }
 
+// The back of a bottle under Annet says how large it is. What nobody has said is saved by one tap, and the rest is asked about.
+func TestBackOfADrink(t *testing.T) {
+	r := newRigWith(t, hosted{names: "one", limit: 100}, "k3y")
+	r.model.set(func() {
+		r.model.kind, r.model.second = "whisky", `{"maker":"Talisker","name":"Skye","age":null,"alcohol":45.8}`
+	})
+	page, body := r.get(r.snap("in"))
+	if strings.Contains(body, "Bilde av baksiden") {
+		t.Error("the intake asks for the back")
+	}
+	_, body = r.get(r.post(page+"/sted", "place", "Barskapet"))
+	want(t, body, "Bilde av baksiden", `action="/annet/1/back"`)
+	now := func() store.Drink {
+		t.Helper()
+		d, err := r.st.Drink(1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return d
+	}
+	says := func(answer string) string {
+		t.Helper()
+		r.model.set(func() { r.model.answer, r.model.second = answer, "" })
+		at, body := r.get(r.snapTo("/annet/1/back"))
+		want(t, body, "Skye", "Baksiden")
+		return at
+	}
+
+	// The size and the age are missing, and the percentage is another one.
+	at := says(`{"size":"700 ml","alcohol":40,"age":10}`)
+	_, body = r.get(at)
+	want(t, body, "10 år · 40 % · 70 cl", "Lagre 70 cl og 10 år", `name="felt" value="alcohol">Endre fra 45,8 % til 40 %`, "Ikke lagre")
+	if d := now(); d.Size != 0 || d.Age != 0 {
+		t.Fatalf("the photo changed the bottle by itself: %+v", d)
+	}
+	if to := r.post(at + "/annet"); to != at { // one is left to answer
+		t.Error("leads to", to)
+	}
+	if d := now(); d.Size != 70 || d.Age != 10 || d.Alcohol != 45.8 || d.Name != "Skye" || d.Place != "Barskapet" {
+		t.Fatalf("%+v", d)
+	}
+	_, body = r.get(at)
+	want(t, body, "Behold det som står")
+	if strings.Contains(body, "Lagre 70 cl") {
+		t.Error("offers what is saved")
+	}
+	if to := r.post(at+"/annet", "felt", "alcohol"); to != "/annet/1" || now().Alcohol != 40 {
+		t.Error(to, now().Alcohol)
+	}
+	_, body = r.get("/annet/1")
+	want(t, body, `href="/back/1"`, "10 år · 40 % · 70 cl")
+	_, body = r.get(at)
+	want(t, body, "Stemmer med det som er lagret")
+
+	// A page that is old: somebody has said another size in the meantime, and it is not lost.
+	at = says(`{"size":"35 cl","alcohol":null,"age":null}`)
+	if r.post(at + "/annet"); now().Size != 70 {
+		t.Error("a size that somebody gave was replaced:", now().Size)
+	}
+
+	// Nothing there, and a box has a form of its own.
+	_, body = r.get(says(`{"size":null,"alcohol":null,"age":null}`))
+	want(t, body, "Ingen størrelse, alder eller prosent", "Nytt bilde av baksiden")
+	if strings.Contains(body, `/annet"`) || strings.Contains(body, "Stemmer") {
+		t.Error("offers to save nothing")
+	}
+	r.post("/annet/1", "maker", "Talisker", "kind", label.Boxed)
+	for _, path := range []string{"/annet/1", at} {
+		if _, body := r.get(path); strings.Contains(body, `action="/annet/1/back"`) || strings.Contains(body, at+`/annet"`) || strings.Contains(body, "Stemmer") {
+			t.Error("a box is asked about its back on", path)
+		}
+	}
+
+	// An old page of a bottle that somebody has taken off the list.
+	r.post("/annet/1", "maker", "Talisker", "kind", "whisky", "size", "70")
+	r.post("/annet/1/fjern")
+	if r.post(at+"/annet", "felt", "size"); now().Size != 70 {
+		t.Error("a bottle that is off the list was changed")
+	}
+	res, err := r.http.Post(r.url+"/annet/1/back", "multipart/form-data; boundary=x", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Body.Close(); res.StatusCode != http.StatusNotFound {
+		t.Error("a photo of a bottle that is off the list:", res.StatusCode)
+	}
+}
+
 // A bottle that is not wine goes the same way in, and ends in the other half of Skapet.
 func TestNotWine(t *testing.T) {
 	r := newRig(t)

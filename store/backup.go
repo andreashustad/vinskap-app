@@ -15,6 +15,14 @@ import (
 // The app may run meanwhile. dir must exist: on a disk that is not mounted it does not, and a copy that ends up on
 // the wrong disk is worse than an error.
 func Backup(path, dir string, day time.Time, keep int) (file string, err error) {
+	// A file: address cannot hold a relative path: SQLite takes the first folder for the name of a computer.
+	path, err = filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	if dir, err = filepath.Abs(dir); err != nil {
+		return "", err
+	}
 	if info, err := os.Stat(dir); err != nil {
 		return "", err
 	} else if !info.IsDir() || keep < 1 {

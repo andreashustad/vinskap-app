@@ -34,7 +34,7 @@ A list of wines is only right as long as somebody keeps it up to date, and typin
 - **Remembers what you drank,** with a score and a few words from each person, and keeps a shopping list.
 - **Says when to drink it,** and what is typical for that type of wine.
 - **Has a lexicon:** 36 grapes, 24 wine areas and 40 types of spirits, with short stories to tell guests.
-- **Keeps track of the rest:** spirits and boxes of wine, where they stand and how much is left.
+- **Keeps track of the rest:** spirits and boxes of wine, where they stand and how much is left. A photo of the back label fills in the size, the percentage and the age.
 - **Serves several homes,** each with its own database file and its own people. No home can see what is in another.
 
 ## Good to know

@@ -213,8 +213,15 @@ func (s *Store) SetLevel(id int64, level int) error {
 			return 0, fmt.Errorf("%w: drink %d is off the list", ErrConflict, id)
 		}
 		now := s.now().UnixMilli()
-		if err := change(tx, "drink", id, `UPDATE drink SET level = ?1, level_at = ?2, opened = CASE WHEN ?1 < ?3 THEN coalesce(opened, ?2)
-			WHEN opened <> level_at THEN opened END WHERE id = ?4 AND level IS NOT NULL`, level, now, FullLevel, id); err != nil {
+		opened := int64(0)
+		switch {
+		case !d.Opened.IsZero() && (level < FullLevel || said(d.Opened)):
+			opened = d.Opened.UnixMilli()
+		case level < FullLevel:
+			opened = now
+		}
+		if err := change(tx, "drink", id, `UPDATE drink SET level = ?, level_at = ?, opened = nullif(?, 0) WHERE id = ? AND level IS NOT NULL`,
+			level, now, opened, id); err != nil {
 			return 0, err
 		}
 		if d.Level == 0 { // not empty after all
@@ -226,14 +233,25 @@ func (s *Store) SetLevel(id int64, level int) error {
 			return 0, nil
 		}
 		if level == 0 {
-			w := d.Wine()
-			_, err = tx.Exec(`INSERT INTO tasting (photo_id, at, place, producer, wine, region, vintage) VALUES (?, ?, 'hjemme', ?, ?, ?, nullif(?, 0))
-				ON CONFLICT (photo_id) DO UPDATE SET at = excluded.at`, d.PhotoID, now, w.Producer, w.Wine, w.Region, w.Vintage)
+			err = drunk(tx, d, now)
 		} else if d.Level == 0 {
 			err = notDrunk(tx, d)
 		}
 		return 0, err
 	})
+	return err
+}
+
+// said tells whether a person gave the day that a box was opened: it comes from a form as a day, without a time.
+func said(opened time.Time) bool {
+	return opened.Equal(time.Date(opened.Year(), opened.Month(), opened.Day(), 0, 0, 0, 0, time.Local))
+}
+
+// drunk gives an empty box its row among the tastings.
+func drunk(tx *sql.Tx, d Drink, at int64) error {
+	w := d.Wine()
+	_, err := tx.Exec(`INSERT INTO tasting (photo_id, at, place, producer, wine, region, vintage) VALUES (?, ?, 'hjemme', ?, ?, ?, nullif(?, 0))
+		ON CONFLICT (photo_id) DO UPDATE SET at = excluded.at`, d.PhotoID, at, w.Producer, w.Wine, w.Region, w.Vintage)
 	return err
 }
 

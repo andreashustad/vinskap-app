@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 NO_ANSWER = 'Fikk ikke svar.'
 SLOW_WORDS = 'Treg forbindelse, venter fortsatt'
 DRINK, BOTTLE, WISH = 'form[action="/annet/1"]', 'form[action="/bottle/1"]', 'form[action="/handleliste"]'
+INTAKE = 'form[action="/photo/3/confirm"]'
 
 
 class Tab:
@@ -122,8 +123,8 @@ class Bench:
         db.execute('UPDATE home SET ready = 1')
         place, = db.execute('SELECT id FROM place LIMIT 1').fetchone()
         shelf, = db.execute('SELECT id FROM shelf LIMIT 1').fetchone()
-        for i in (1, 2):
-            insert('photo', id=i, direction='in', upload_hash=f'h{i}', state='done', created_at=now)
+        for i in (1, 2, 3):
+            insert('photo', id=i, direction='in', upload_hash=f'h{i}', state='done' if i < 3 else 'ready', shelf=shelf, created_at=now)
         insert('drink', id=1, photo_id=1, maker='Testhuset', name='Prøve XO', kind='cognac or brandy', level=3, level_at=now, place_id=place)
         insert('bottle', id=1, producer='Testgården', wine='Prøvevin', vintage=2020, shelf=shelf, photo_id=2, in_cabinet=1)
         insert('event', id=1, at=now, kind='in', bottle_id=1, photo_id=2, token='t1')
@@ -144,7 +145,7 @@ class Bench:
                 bench.posts += self.command == 'POST'
                 if not self.path.startswith('/static'):
                     time.sleep(bench.delay)
-                if bench.answer and self.headers.get('X-Save'):
+                if bench.answer and (self.headers.get('X-Save') or bench.answer == 302 and self.command == 'POST'):
                     status, data = bench.answer, b''
                     heads = [('Location', 'https://login.example/')] if status == 302 else []
                 else:
@@ -321,6 +322,13 @@ def wine(b):
     b.check('edited after a wish', b.has('Etter ønske'))
     b.back()
     b.check('one back, with a place on the page behind', b.path, '/', 3)
+    b.follow('/', '/photo/3')
+    b.fill(INTAKE, 'wine', 'Rett inn')
+    b.save(INTAKE)
+    b.check('a new bottle leads to its receipt', lambda: (b.path() or '').startswith('/event/'))
+    b.check('which has the name', b.has('Rett inn'))
+    b.back()
+    b.check('one back is Flasker, and not the receipt again', b.path, '/', 3)
     b.go('/history')
     b.go('/bottle/1')
     b.fill(BOTTLE, 'wine', 'Fra siste')
@@ -368,10 +376,16 @@ def refused(b):
     b.save(DRINK)
     b.check('and it can be sent again', b.has('20 cl'))
     time.sleep(.3)
-    b.answer = 302
+    b.answer, b.posts = 302, 0
     b.fill(DRINK, 'size', '23')
+    b.js('window.old = true')
     b.save(DRINK)
-    b.check('the login has run out: the browser takes over', b.has('23 cl'))
+    b.check('the login has run out: the page is loaded again, for the login', lambda: b.js('!window.old && document.readyState'), 'complete')
+    b.check('the text is still there', b.value(DRINK, 'size'), '23')
+    b.check('it was sent once', b.posts, 1)
+    b.answer = None
+    b.save(DRINK)
+    b.check('and it can be saved', b.has('23 cl'))
     time.sleep(.3)
     b.answer, b.posts = 502, 0
     b.fill(DRINK, 'size', '24')

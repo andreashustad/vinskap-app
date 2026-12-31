@@ -69,9 +69,14 @@ func TestKeep(t *testing.T) {
 			ok(t, err)
 		}
 	}
-	in(muga)
+	_, again := in(muga)
 	saved(false, false)
-	if events, err := s.Events(0); err != nil || len(events) != 10 {
+	_, err = s.RemoveBottle(again)
+	ok(t, err)
+	_, err = s.AddAnother(1, "one more of the first") // the first one had the mark when it was drunk
+	ok(t, err)
+	saved(false, false)
+	if events, err := s.Events(0); err != nil || len(events) != 12 {
 		t.Errorf("%d events, %v: the mark is not history", len(events), err)
 	}
 }

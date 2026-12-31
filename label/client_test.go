@@ -296,6 +296,37 @@ func TestReadBack(t *testing.T) {
 	}
 }
 
+func TestReadDrinkBack(t *testing.T) {
+	for content, want := range map[string]Back{
+		`{"size":"70 cl","alcohol":"40% vol","age":12}`:       {Size: 70, Alcohol: 40, Age: 12},
+		`{"size":"700MLE","alcohol":37.5,"age":null}`:         {Size: 70, Alcohol: 37.5}, // the sign for an average content is read as an E
+		`{"size":"1Le","alcohol":null,"age":null}`:            {Size: 100},
+		`{"size":"0,35 L","alcohol":null,"age":0}`:            {Size: 35},
+		`{"size":".7 L","alcohol":null,"age":null}`:           {Size: 70},
+		`{"size":"Vol.1L","alcohol":null,"age":null}`:         {Size: 100},
+		`{"size":"375 mL (12.7 FL OZ)","alcohol":80,"age":1}`: {Size: 37.5, Alcohol: 80, Age: 1},
+		`{"size":"25.4 FL OZ 750 ml","alcohol":750,"age":-1}`: {Size: 75},
+		`{"size":70,"alcohol":null,"age":1824}`:               {}, // no unit
+		`{"size":"50000 ml","alcohol":null,"age":null}`:       {}, // no such bottle
+		`{"size":"5 ml","alcohol":null,"age":null}`:           {},
+		`{"size":null,"alcohol":null,"age":null}`:             {},
+	} {
+		srv := httptest.NewServer(completionOf(content, 1600))
+		got, from, err := hosted(srv.URL, &budget{left: 1}).ReadDrinkBack(context.Background(), []byte{0xff})
+		srv.Close()
+		if err != nil || from.Raw != content || got.Size != want.Size || got.Alcohol != want.Alcohol || got.Age != want.Age {
+			t.Errorf("%s: %+v, %v", content, got, err)
+		}
+	}
+	if _, _, err := serve(t, answer(`null`)).ReadDrinkBack(context.Background(), []byte{0xff}); err == nil {
+		t.Error("accepted null")
+	}
+	// The model on this machine invents percentages, see TestReadDrink.
+	if b, _, err := serve(t, answer(`{"size":"70 cl","alcohol":40,"age":null}`)).ReadDrinkBack(context.Background(), []byte{0xff}); err != nil || b.Alcohol != 0 || b.Size != 70 {
+		t.Errorf("%+v, %v", b, err)
+	}
+}
+
 // budget counts like the store does, in memory.
 type budget struct{ left, taken, returned int }
 

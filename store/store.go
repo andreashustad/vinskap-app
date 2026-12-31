@@ -366,9 +366,19 @@ UPDATE drink SET size = whole_size;
 ALTER TABLE drink DROP COLUMN whole_size;
 `
 
+// drinkBackSchema came with version 20: a bottle under Annet can have a photo of its back label too. vintage is null until the model
+// has answered, here as well. The new columns are behind the images, so they are read for one row at a time.
+const drinkBackSchema = `
+ALTER TABLE back ALTER COLUMN bottle_id DROP NOT NULL;
+ALTER TABLE back ADD COLUMN drink_id INTEGER REFERENCES drink (id) CHECK ((bottle_id IS NULL) <> (drink_id IS NULL));
+ALTER TABLE back ADD COLUMN size REAL NOT NULL DEFAULT 0;
+ALTER TABLE back ADD COLUMN age INTEGER NOT NULL DEFAULT 0;
+CREATE UNIQUE INDEX back_of_drink ON back (drink_id, upload_hash);
+`
+
 // changes holds what each version added, in order: a database of version n needs those from n on.
 var changes = []string{schema, typeSchema, doubtSchema, personSchema, backSchema, ownerSchema, tastingSchema, drinkSchema, useSchema,
-	priceSchema, keepSchema, windowSchema, wishSchema, boxSchema, placeSchema, homeSchema, saidSchema, sizeSchema, halfSchema}
+	priceSchema, keepSchema, windowSchema, wishSchema, boxSchema, placeSchema, homeSchema, saidSchema, sizeSchema, halfSchema, drinkBackSchema}
 
 const schema = `
 CREATE TABLE photo (

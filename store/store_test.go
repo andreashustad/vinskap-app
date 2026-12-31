@@ -314,6 +314,53 @@ func check(t testing.TB, s *Store) {
 	}
 }
 
+// nineteen makes the table of the back labels what it was before version 20.
+const nineteen = `DROP INDEX back_of_drink; ALTER TABLE back DROP COLUMN drink_id; ALTER TABLE back DROP COLUMN size; ALTER TABLE back DROP COLUMN age;
+	ALTER TABLE back ALTER COLUMN bottle_id SET NOT NULL; PRAGMA user_version = 19;`
+
+// Before version 20 only a wine had a back label. The photos and what was read stay, and a bottle that is not wine gets its own.
+func TestBacksOfOldBottles(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "v.db")
+	s, err := Open(path)
+	ok(t, err)
+	_, bottle, _ := intake(t, s, 1, muga, 3)
+	for seed := range 2 {
+		_, err := s.AddBack(bottle, [32]byte{byte(seed)}, []byte("image"), []byte("thumb"))
+		ok(t, err)
+	}
+	ok(t, s.FinishBack(1, label.Back{Vintage: 2020, Grapes: []string{"Tempranillo"}, Alcohol: 14}, "m", "raw"))
+	rows := func(s *Store) (out string) {
+		ok(t, s.db.QueryRow(`SELECT group_concat(concat_ws('|', id, bottle_id, hex(upload_hash), attempts, model, raw, coalesce(vintage, 'null'), grapes, alcohol, created_at, image, thumb), ';') FROM back`).Scan(&out))
+		return out
+	}
+	before := rows(s)
+	_, err = s.db.Exec(nineteen)
+	ok(t, err)
+	if _, err := s.db.Exec(`INSERT INTO back (upload_hash, created_at, image, thumb) VALUES ('', 0, '', '')`); err == nil {
+		t.Fatal("this is not how it was before")
+	}
+	ok(t, s.Close())
+	s, err = Open(path)
+	ok(t, err)
+	defer s.Close()
+	if got := rows(s); got != before {
+		t.Errorf("before %s\nafter %s", before, got)
+	}
+	if b, err := s.Back(1); err != nil || b.BottleID != bottle || b.DrinkID != 0 || b.Label.Size != 0 {
+		t.Errorf("%+v, %v", b, err)
+	}
+	for _, bad := range []string{
+		`INSERT INTO back (upload_hash, created_at, image, thumb) VALUES ('x', 0, '', '')`,                                            // of nothing
+		`INSERT INTO back (bottle_id, upload_hash, created_at, image, thumb) SELECT 1, upload_hash, 0, '', '' FROM back WHERE id = 1`, // twice
+		`DELETE FROM back`, `UPDATE back SET vintage = 1999 WHERE id = 1`,
+	} {
+		if _, err := s.db.Exec(bad); err == nil {
+			t.Error("accepted", bad)
+		}
+	}
+}
+
 // Before version 18 every bottle under Annet had the size of a box. Only the boxes keep it.
 func TestSizeOfOldBottles(t *testing.T) {
 	t.Parallel()
@@ -322,7 +369,7 @@ func TestSizeOfOldBottles(t *testing.T) {
 	ok(t, err)
 	upload(t, s, In, 1)
 	upload(t, s, In, 2)
-	_, err = s.db.Exec(`ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER NOT NULL DEFAULT 300 CHECK (size > 0);
+	_, err = s.db.Exec(nineteen + `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER NOT NULL DEFAULT 300 CHECK (size > 0);
 		INSERT INTO drink (photo_id, maker, name, kind, level, level_at) VALUES (1, 'Talisker', '', 'whisky', 3, 1);
 		INSERT INTO drink (photo_id, maker, name, kind, level, level_at, size, price) VALUES (2, 'Concha y Toro', '', 'boxed wine', 3, 1, 500, 430);
 		PRAGMA user_version = 17;`)
@@ -346,7 +393,7 @@ func TestSizeWithDecimals(t *testing.T) {
 	for n := range 3 {
 		upload(t, s, In, n+1)
 	}
-	_, err = s.db.Exec(`ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER CHECK (size > 0);
+	_, err = s.db.Exec(nineteen + `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER CHECK (size > 0);
 		INSERT INTO drink (photo_id, maker, name, kind, level, level_at, size) VALUES (1, 'Talisker', '', 'whisky', 3, 1, 70), (2, 'Linie', '', 'aquavit', 3, 1, null);
 		INSERT INTO drink (photo_id, maker, name, kind, level, level_at, size, price) VALUES (3, 'Concha y Toro', '', 'boxed wine', 3, 1, 225, 299);
 		PRAGMA user_version = 18;`)
@@ -403,7 +450,7 @@ func TestOpen(t *testing.T) {
 			t.Errorf("%s has mode %o, want %o", file, got, want)
 		}
 	}
-	for pragma, want := range map[string]string{"journal_mode": "wal", "synchronous": "2", "foreign_keys": "1", "user_version": "19"} {
+	for pragma, want := range map[string]string{"journal_mode": "wal", "synchronous": "2", "foreign_keys": "1", "user_version": "20"} {
 		var got string
 		ok(t, s.db.QueryRow(`PRAGMA `+pragma).Scan(&got))
 		if got != want {
@@ -428,7 +475,7 @@ func TestOpen(t *testing.T) {
 		t.Errorf("the photo is gone after a reopen: %v", err)
 	}
 	// A database from an older version gets the new tables and keeps its data.
-	const eighteen = `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER CHECK (size > 0); PRAGMA user_version = 18;`
+	const eighteen = nineteen + `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER CHECK (size > 0); PRAGMA user_version = 18;`
 	const seventeen = eighteen + `ALTER TABLE drink DROP COLUMN size; ALTER TABLE drink ADD COLUMN size INTEGER NOT NULL DEFAULT 300 CHECK (size > 0); PRAGMA user_version = 17;`
 	const sixteen = seventeen + `ALTER TABLE wine_type DROP COLUMN said; PRAGMA user_version = 16;`
 	const fifteen = sixteen + `DROP TABLE home; PRAGMA user_version = 15;`
@@ -445,7 +492,7 @@ func TestOpen(t *testing.T) {
 	const three = four + `PRAGMA foreign_keys = OFF; DROP TRIGGER person_kept; ALTER TABLE event DROP COLUMN person_id;
 		ALTER TABLE photo DROP COLUMN person_id; DROP TABLE person; PRAGMA foreign_keys = ON; PRAGMA user_version = 3;`
 	// Each change makes a copy of the database as it was. This is what each copy must not have yet.
-	newer := map[int]string{16: "said", 15: "home", 14: "place_id", 13: "opened", 12: "wish", 11: "drink_to", 10: "keep", 9: "price", 8: "model_use", 4: "back", 3: "person", 2: "doubt", 1: "wine_type"}
+	newer := map[int]string{19: "drink_id", 16: "said", 15: "home", 14: "place_id", 13: "opened", 12: "wish", 11: "drink_to", 10: "keep", 9: "price", 8: "model_use", 4: "back", 3: "person", 2: "doubt", 1: "wine_type"}
 	copies := func() (names []string) {
 		t.Helper()
 		files, err := filepath.Glob(path + ".version-*")
@@ -458,7 +505,7 @@ func TestOpen(t *testing.T) {
 	}
 	ok(t, errors.Join(os.WriteFile(path+".version-old", nil, 0o600), os.WriteFile(path+"2.version-3", nil, 0o600))) // not made by the app
 	last := ""
-	for _, old := range []string{seventeen, sixteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, four, three, three + `DROP TABLE doubt; PRAGMA user_version = 2`, three + `DROP TABLE doubt; DROP TABLE wine_type; PRAGMA user_version = 1`} {
+	for _, old := range []string{nineteen, seventeen, sixteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, four, three, three + `DROP TABLE doubt; PRAGMA user_version = 2`, three + `DROP TABLE doubt; DROP TABLE wine_type; PRAGMA user_version = 1`} {
 		_, err = s.db.Exec(old)
 		ok(t, err)
 		var version int
@@ -472,7 +519,7 @@ func TestOpen(t *testing.T) {
 		var is, photos, there int
 		ok(t, before.QueryRow(`SELECT (SELECT user_version FROM pragma_user_version), (SELECT count(*) FROM photo),
 			(SELECT count(*) FROM sqlite_master WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('bottle') WHERE name = ?1)
-			+ (SELECT count(*) FROM pragma_table_info('wine_type') WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('drink') WHERE name = ?1 AND ?1 <> 'price')`, newer[version]).Scan(&is, &photos, &there))
+			+ (SELECT count(*) FROM pragma_table_info('wine_type') WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('back') WHERE name = ?1) + (SELECT count(*) FROM pragma_table_info('drink') WHERE name = ?1 AND ?1 <> 'price')`, newer[version]).Scan(&is, &photos, &there))
 		ok(t, before.Close())
 		if info, err := os.Stat(file); err != nil || info.Mode().Perm() != 0o600 || is != version || photos != 1 || there != 0 {
 			t.Errorf("the copy of version %d: version %d, %d photos, %q there: %d, %v", version, is, photos, newer[version], there, err)
@@ -1993,9 +2040,9 @@ func TestBackLabel(t *testing.T) {
 	wantErr(t, err, ErrNotFound)
 
 	// Read once, oldest first. What is not printed stays apart from what is not read yet.
-	id, image, found, err := s.BackToRead()
-	if ok(t, err); id != first || !found || string(image) != "image" {
-		t.Error(id, found, string(image))
+	job, found, err := s.BackToRead()
+	if ok(t, err); job.ID != first || !found || job.Drink || string(job.Image) != "image" {
+		t.Errorf("%+v, %v", job, found)
 	}
 	ok(t, s.FinishBack(first, label.Back{Vintage: 3000, Alcohol: 12.5}, "m", "raw"))
 	if b, err := s.Back(first); err != nil || !b.Read || b.Label.Vintage != 0 || b.Label.Alcohol != 12.5 || len(b.Label.Grapes) != 0 {
@@ -2008,12 +2055,12 @@ func TestBackLabel(t *testing.T) {
 
 	// Three bad answers, and it rests. The photo is still there.
 	for range maxAttempts {
-		if id, _, found, _ := s.BackToRead(); id != second || !found {
-			t.Fatal(id, found)
+		if job, found, _ := s.BackToRead(); job.ID != second || !found {
+			t.Fatal(job.ID, found)
 		}
 		ok(t, s.FailBack(second))
 	}
-	if _, _, found, err := s.BackToRead(); found || err != nil {
+	if _, found, err := s.BackToRead(); found || err != nil {
 		t.Error("read a fourth time", err)
 	}
 	if b, err := s.BackOf(other); err != nil || b.Read || !b.Failed {
@@ -2021,6 +2068,36 @@ func TestBackLabel(t *testing.T) {
 	}
 	if _, err := s.db.Exec(`DELETE FROM back`); err == nil {
 		t.Error("a photo was deleted")
+	}
+
+	// A bottle that is not wine has its own, also with the same number and the same picture. A suggestion has none: it can go away.
+	photo, _ := read(t, s, In, 3, barolo)
+	ok(t, s.SuggestDrink(photo, label.Drink{Maker: "Talisker", Kind: "whisky"}))
+	_, err = s.AddDrinkBack(1, [32]byte{1}, []byte("whisky"), []byte("thumb"))
+	wantErr(t, err, ErrInvalid)
+	ok(t, s.PlaceDrink(1, "Bar"))
+	_, err = s.AddDrinkBack(99, [32]byte{1}, []byte("whisky"), []byte("thumb"))
+	wantErr(t, err, ErrNotFound)
+	whisky, err := s.AddDrinkBack(1, [32]byte{1}, []byte("whisky"), []byte("thumb"))
+	ok(t, err)
+	if again, err := s.AddDrinkBack(1, [32]byte{1}, []byte("whisky"), []byte("thumb")); err != nil || again != whisky || whisky == first {
+		t.Error(again, whisky, first, err)
+	}
+	if id, err := s.DrinkBackByUpload(1, [32]byte{1}); err != nil || id != whisky {
+		t.Error(id, err)
+	}
+	if job, found, err := s.BackToRead(); err != nil || !found || !job.Drink || job.ID != whisky || string(job.Image) != "whisky" {
+		t.Errorf("%+v, %v", job, err)
+	}
+	ok(t, s.FinishBack(whisky, label.Back{Size: 37.5, Age: 10, Alcohol: 45.8}, "m", "raw"))
+	if b, err := s.BackOfDrink(1); err != nil || b.ID != whisky || b.DrinkID != 1 || b.BottleID != 0 || !b.Read || b.Label.Size != 37.5 || b.Label.Age != 10 || b.Label.Alcohol != 45.8 {
+		t.Errorf("%+v, %v", b, err)
+	}
+	if b, err := s.BackOf(bottle); err != nil || b.ID != first {
+		t.Errorf("the wine has the back of the whisky: %+v, %v", b, err)
+	}
+	if d, err := s.Drink(1); err != nil || d.Size != 0 || d.Age != 0 {
+		t.Errorf("a reading changed the bottle: %+v, %v", d, err)
 	}
 
 	// The newest photo counts.

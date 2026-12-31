@@ -102,6 +102,19 @@ func TestBackup(t *testing.T) {
 	}
 	ok(t, errors.Join(os.Remove(homes), os.Rename(homes+"-away", homes)))
 
+	// Typed by hand, a path is often relative.
+	here, err := os.Getwd()
+	ok(t, err)
+	from, err := filepath.Rel(here, path)
+	ok(t, err)
+	to, err := filepath.Rel(here, t.TempDir())
+	ok(t, err)
+	if file, err := Backup(from, to, day, 1); err != nil {
+		t.Error("relative paths:", err)
+	} else if _, err := os.Stat(file); err != nil {
+		t.Error(err)
+	}
+
 	// Anything wrong leaves the good copies alone.
 	broken := filepath.Join(t.TempDir(), "broken.db")
 	ok(t, os.WriteFile(broken, []byte("this is not a database, only text that is long enough"), 0o600))

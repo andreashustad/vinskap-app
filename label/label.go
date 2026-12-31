@@ -12,11 +12,14 @@ type Reading struct {
 	Vintage  int
 }
 
-// Back is what a back label says. A zero Vintage or Alcohol and an empty list mean that it is not printed there.
+// Back is what a back label says. Zero and an empty list mean that it is not printed there. The vintage and the grapes are asked
+// about for a wine, the size and the age for any other bottle.
 type Back struct {
 	Vintage int
 	Grapes  []string
 	Alcohol float64 // percent by volume
+	Size    float64 // in centilitres
+	Age     int     // years
 }
 
 // Origin is what kind of wine a name stands for and where it is from, in English. An empty field is not known.

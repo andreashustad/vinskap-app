@@ -89,7 +89,7 @@ func (w *worker) run(ctx context.Context) {
 			w.sleep(ctx, 0)
 		case queued == 0 && !w.readBack(ctx) && !w.classify(ctx):
 			var again time.Duration // a back label that waits is tried again, a type is not worth waking up for
-			if _, _, waits, err := w.st.BackToRead(); waits || err != nil {
+			if _, waits, err := w.st.BackToRead(); waits || err != nil {
 				again = w.retry
 			}
 			w.sleep(ctx, again)
@@ -213,26 +213,30 @@ func (w *worker) notWine(ctx context.Context, job store.Job, first label.Reading
 
 // readBack reads one photo of a back label. false means: nothing to do, or not now.
 func (w *worker) readBack(ctx context.Context) bool {
-	id, image, found, err := w.st.BackToRead()
+	job, found, err := w.st.BackToRead()
 	if err != nil {
 		w.report(err)
 	}
 	if !found || !w.CheckModel(ctx) {
 		return false
 	}
-	read, from, err := w.model.ReadBack(ctx, image)
+	ask := w.model.ReadBack
+	if job.Drink {
+		ask = w.model.ReadDrinkBack
+	}
+	read, from, err := ask(ctx, job.Image)
 	switch {
 	case errors.Is(err, label.ErrUnavailable):
 		w.ok.Store(false)
 		return false
 	case err != nil:
-		log.Printf("worker: back %d: %v", id, err) // fixed texts, never the answer
-		if err := w.st.FailBack(id); err != nil {
+		log.Printf("worker: back %d: %v", job.ID, err) // fixed texts, never the answer
+		if err := w.st.FailBack(job.ID); err != nil {
 			w.report(err)
 		}
 		return false // a pause, as for the other photos
 	}
-	if err := w.st.FinishBack(id, read, from.Model, from.Raw); err != nil {
+	if err := w.st.FinishBack(job.ID, read, from.Model, from.Raw); err != nil {
 		w.report(err)
 		return false
 	}

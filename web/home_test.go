@@ -158,6 +158,9 @@ func (t *town) fill(st *store.Store, secret string) {
 	gin := photo(store.In, "2", true)
 	check(st.SuggestDrink(gin, label.Drink{Maker: secret, Kind: "gin"}))
 	check(st.PlaceDrink(1, "Bar "+secret))
+	back, err = st.AddDrinkBack(1, [32]byte{1}, []byte(secret+" back"), []byte(secret+" back"))
+	check(err)
+	check(st.FinishBack(back, label.Back{Size: 70}, "m", "{}"))
 	photo(store.In, "3", true)
 	photo(store.Out, "4", false)
 }

@@ -137,8 +137,17 @@ func (s *Store) AddAnother(intake int64, token string) (event int64, err error) 
 		case undone:
 			return 0, fmt.Errorf("%w: event %d was undone", ErrConflict, intake)
 		}
+		list, err := bottles(tx, `b.id = ?`, bottle)
+		if err != nil {
+			return 0, err
+		}
+		wine := list[0].Wine
+		same, err := s.sameWine(tx, wine, `b.in_cabinet = 1`)
+		if err != nil {
+			return 0, err
+		}
 		res, err := tx.Exec(`INSERT INTO bottle (producer, wine, cuvee, region, vintage, shelf, photo_id, in_cabinet, keep)
-			SELECT producer, wine, cuvee, region, vintage, shelf, photo_id, 1, keep FROM bottle WHERE id = ?`, bottle)
+			SELECT producer, wine, cuvee, region, vintage, shelf, photo_id, 1, ? FROM bottle WHERE id = ?`, isKept(same), bottle)
 		if err != nil {
 			return 0, err
 		}
@@ -153,11 +162,7 @@ func (s *Store) AddAnother(intake int64, token string) (event int64, err error) 
 		if err := bringBack(tx, copied); err != nil {
 			return 0, err
 		}
-		list, err := bottles(tx, `b.id = ?`, copied)
-		if err != nil {
-			return 0, err
-		}
-		return written(event, s.bought(tx, list[0].Wine, event))
+		return written(event, s.bought(tx, wine, event))
 	})
 }
 

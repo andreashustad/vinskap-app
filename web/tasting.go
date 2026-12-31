@@ -266,7 +266,9 @@ func (s *server) tasting(w http.ResponseWriter, r *http.Request, id int64) error
 			return err
 		}
 		unread := v.Photo.State == store.StateQueued || v.Photo.State == store.StateReading
-		v.Refresh = unread && v.ModelOK
+		if v.Refresh = unread && v.ModelOK; v.Refresh {
+			v.Dock = "" // no camera on a page that refreshes itself
+		}
 	}
 	render(w, r, http.StatusOK, "tasting", v)
 	return nil

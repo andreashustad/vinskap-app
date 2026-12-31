@@ -40,16 +40,11 @@ func (s *server) grapeWines() (mostly, maybe map[string][]card, err error) {
 	}
 	mostly, maybe = map[string][]card{}, map[string][]card{}
 	for _, wine := range wines {
-		b := wine.Bottles[0]
-		origin, _, err := s.st.Origin(b.Wine)
+		c, err := s.cardOf(wine.Bottles)
 		if err != nil {
 			return nil, nil, err
 		}
-		main, also := guide.GrapesOf(b.Wine, origin)
-		c := card{Bottle: b, Count: len(wine.Bottles)}
-		for _, p := range places(wine.Bottles) {
-			c.Shelves = append(c.Shelves, p.Where)
-		}
+		main, also := guide.GrapesOf(c.Bottle.Wine, c.origin)
 		for _, slug := range main {
 			mostly[slug] = append(mostly[slug], c)
 		}
@@ -120,7 +115,7 @@ func (s *server) lore(b store.Bottle) (grapes []grapeCount, area *guide.Area, er
 	}
 	main, also := guide.GrapesOf(b.Wine, origin)
 	if len(main)+len(also) == 0 { // the front does not tell, but the back may
-		back, err := s.label(b.ID)
+		back, err := newest(s.st.BackOf(b.ID))
 		if err != nil {
 			return nil, nil, err
 		}
@@ -137,7 +132,7 @@ func (s *server) lore(b store.Bottle) (grapes []grapeCount, area *guide.Area, er
 // stories is the lexicon for the table: one story per card, about the grapes of one wine, about one grape, or about
 // every grape that is in the cabinet. The stories about the area come after those about the grapes.
 func (s *server) stories(w http.ResponseWriter, r *http.Request, _ int64) error {
-	v := view{Title: "Historier", Class: "table", Back: "/druer"}
+	v := view{Title: "Historier", Back: "/druer"}
 	var slugs []string
 	var areas []*guide.Area
 	of := func(b store.Bottle) error {
@@ -249,19 +244,14 @@ func (s *server) areaWines() ([]areaCount, error) {
 		out[i].Area = guide.AreaBySlug(a.Slug)
 	}
 	for _, wine := range wines {
-		b := wine.Bottles[0]
-		origin, _, err := s.st.Origin(b.Wine)
+		c, err := s.cardOf(wine.Bottles)
 		if err != nil {
 			return nil, err
 		}
-		area := guide.AreaOf(b.Wine, origin)
+		area := guide.AreaOf(c.Bottle.Wine, c.origin)
 		i := slices.IndexFunc(out, func(a areaCount) bool { return a.Area == area })
 		if i < 0 {
 			continue
-		}
-		c := card{Bottle: b, Count: len(wine.Bottles)}
-		for _, p := range places(wine.Bottles) {
-			c.Shelves = append(c.Shelves, p.Where)
 		}
 		out[i].Cards, out[i].Count = append(out[i].Cards, c), out[i].Count+c.Count
 	}
