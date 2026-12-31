@@ -79,7 +79,7 @@ Copying only the `.db` file while the app runs can miss the newest changes. Use 
 
     vinskap -backup /path/to/folder
 
-When your database is not the default one, add `-db` with its path. Write whole paths for both: a relative path gives an error. Other homes than the first get their copies in `homes/<number>/` in the same folder.
+When your database is not the default one, add `-db` with its path. Other homes than the first get their copies in `homes/<number>/` in the same folder.
 
 The folder must exist. On a disk that is not mounted it does not, and the command then fails instead of filling the wrong disk.
 
