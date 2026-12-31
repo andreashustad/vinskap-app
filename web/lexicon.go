@@ -135,12 +135,13 @@ func (s *server) stories(w http.ResponseWriter, r *http.Request, _ int64) error 
 	v := view{Title: "Historier", Back: "/druer"}
 	var slugs []string
 	var areas []*guide.Area
+	everything := false
 	of := func(b store.Bottle) error {
 		grapes, area, err := s.lore(b)
 		for _, g := range grapes {
 			slugs = append(slugs, g.Grape.Slug)
 		}
-		if area != nil {
+		if area != nil && !slices.Contains(areas, area) {
 			areas = append(areas, area)
 		}
 		return err
@@ -181,27 +182,27 @@ func (s *server) stories(w http.ResponseWriter, r *http.Request, _ int64) error 
 		}
 		v.Back = "/omrade/" + q.Get("omrade")
 	default:
-		all, err := s.areaWines()
+		everything = true
+		switch from := q.Get("fra"); from {
+		case "omrader", "ord", "brennevin":
+			v.Back = "/" + from
+		case "glass":
+			v.Back = "/druer?vis=glass"
+		}
+		wines, err := s.st.Wines()
 		if err != nil {
 			return err
 		}
-		for _, a := range all {
-			if a.Count > 0 {
-				areas = append(areas, a.Area)
-			}
-		}
-		mostly, maybe, err := s.grapeWines()
-		if err != nil {
-			return err
-		}
-		for _, g := range guide.Grapes() {
-			if len(mostly[g.Slug])+len(maybe[g.Slug]) > 0 {
-				slugs = append(slugs, g.Slug)
+		for _, wine := range wines {
+			for _, b := range wine.Bottles { // any of them can have the photo of the back
+				if err := of(b); err != nil {
+					return err
+				}
 			}
 		}
 		if len(slugs)+len(areas) == 0 { // a new home has no wine yet: the whole lexicon
-			for _, a := range all {
-				areas = append(areas, a.Area)
+			for _, a := range guide.Areas() {
+				areas = append(areas, &a)
 			}
 			for _, g := range guide.Grapes() {
 				slugs = append(slugs, g.Slug)
@@ -234,7 +235,7 @@ func (s *server) stories(w http.ResponseWriter, r *http.Request, _ int64) error 
 	if len(v.Stories) == 0 {
 		return store.ErrNotFound
 	}
-	if v.Back == "/druer" { // about everything: not the same first card every time
+	if everything { // not the same first card every time
 		rand.Shuffle(len(v.Stories), func(i, j int) { v.Stories[i], v.Stories[j] = v.Stories[j], v.Stories[i] })
 	}
 	render(w, r, http.StatusOK, "stories", v)

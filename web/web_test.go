@@ -960,9 +960,19 @@ func TestLexicon(t *testing.T) {
 	if n := strings.Count(a.get("/bord?drue=melon"), "<h1>De er søsken</h1>"); n != 1 {
 		t.Error("told", n, "times")
 	}
-	if body := has("/bord", "Tåkedruen", "Gracias, no", `class="busy"`, `class="wait"`); strings.Contains(body, "Flygende tallerkener forbudt") { // app.js needs those elements on every page
-		t.Error("the stories are about an area without a wine in the cabinet")
+	if body := has("/bord", "Tåkedruen", "Gracias, no", `class="busy"`, `class="wait"`); strings.Contains(body, "Flygende tallerkener forbudt") || strings.Contains(body, "De er søsken") { // app.js needs those elements on every page
+		t.Error("the stories are about an area or a grape without a wine in the cabinet")
 	}
+	for _, path := range []string{"/bord?drue=riesling", "/bord?omrade=rhone"} { // a painting and a photo
+		if first, rest, _ := strings.Cut(a.get(path), `id="k2"`); !strings.Contains(first, "<img") || strings.Contains(first, `loading="lazy"`) || !strings.Contains(rest, `loading="lazy"`) {
+			t.Error(path, "the picture on the first card waits, or the others do not")
+		}
+	}
+	for from, page := range map[string]string{"omrader": "/omrader", "ord": "/ord", "brennevin": "/brennevin", "glass": "/druer?vis=glass"} {
+		has(page, `href="/bord?fra=`+from+`"`)
+		has("/bord?fra="+from, `href="`+page+`">Lukk`)
+	}
+	has("/bord?fra=/example.com", `href="/druer">Lukk`)
 
 	if body := has("/omrader", "1 flaske hjemme"); strings.Index(body, "/omrade/piemonte") > strings.Index(body, "Flere områder") || strings.Index(body, "/omrade/pfalz") < strings.Index(body, "Flere områder") {
 		t.Error("the areas in the cabinet do not come first")
@@ -1026,6 +1036,54 @@ func TestLexicon(t *testing.T) {
 	}
 	e, _ := a.st.Event(event)
 	has(wineURL(e.Bottle.ID), `href="/omrade/`, "Fortell om vinen")
+
+	// Homes with two bottles of one wine. The whole lexicon is only for a home with nothing to tell about.
+	const grape, area = "Tåkedruen", "Flygende tallerkener forbudt"
+	for _, c := range []struct {
+		wine, back string
+		drunk      bool
+		want, not  []string
+	}{
+		{wine: "Syrah", not: []string{grape, area}},
+		{wine: "Pfalz", want: []string{"Rytteren som kom for sent"}, not: []string{grape, area}},
+		{wine: "Table Wine", want: []string{grape, area}},
+		{wine: "Table Wine", back: "Riesling", want: []string{"22 skilling i 1435"}, not: []string{grape, area}},
+		{wine: "Syrah", drunk: true, want: []string{grape, area}},
+	} {
+		t.Run(c.wine+c.back, func(t *testing.T) {
+			a := newApp(t)
+			for i := range 2 {
+				w := label.Reading{Producer: "Nobody", Wine: c.wine}
+				if _, err := a.st.ConfirmIn(a.read(store.In, strconv.Itoa(i), w), w, 1); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if c.back != "" { // on the second bottle
+				back, err := a.st.AddBack(2, [32]byte{1}, picture(4, 4), picture(2, 2))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := a.st.FinishBack(back, label.Back{Grapes: []string{c.back}}, "test", "{}"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if c.drunk {
+				a.do(post("/bottle/1/remove", nil))
+				a.do(post("/bottle/2/remove", nil))
+			}
+			body := a.get("/bord")
+			for _, s := range c.want {
+				if n := strings.Count(body, "<h1>"+s+"</h1>"); n != 1 {
+					t.Errorf("%q is told %d times", s, n)
+				}
+			}
+			for _, s := range c.not {
+				if strings.Contains(body, s) {
+					t.Errorf("has %q", s)
+				}
+			}
+		})
+	}
 }
 
 // The way in from the internet. The login itself is tested in package access: here a token is the address it stands for.

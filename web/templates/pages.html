@@ -562,7 +562,7 @@
 {{define "lands"}}<ul class="lands">{{range .}}<li><a href="/omrade/{{.Area.Slug}}"><img src="{{static (print "areas/" .Area.Slug ".jpg")}}" alt="" loading="lazy"><strong>{{.Area.Name}}</strong><small>{{if .Count}}{{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}} hjemme{{else}}{{.Area.Lead}}{{end}}</small></a></li>{{end}}</ul>{{end}}
 
 {{define "areas"}}{{template "head" .}}
-<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<header><h1>Leksikon</h1><a class="button" href="/bord?fra=omrader">Historier</a></header>
 <main>
 {{template "lexicon" .Title}}
 {{template "lands" .Areas}}
@@ -588,7 +588,7 @@
 {{template "foot" .}}{{end}}
 
 {{define "terms"}}{{template "head" .}}
-<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<header><h1>Leksikon</h1><a class="button" href="/bord?fra=ord">Historier</a></header>
 <main>
 {{template "lexicon" .Title}}
 {{range .Terms}}<h2>{{.Name}}</h2>{{with .Lead}}<p>{{.}}</p>{{end}}{{template "termlist" .Terms}}{{end}}
@@ -598,7 +598,7 @@
 {{template "foot" .}}{{end}}
 
 {{define "spirits"}}{{template "head" .}}
-<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<header><h1>Leksikon</h1><a class="button" href="/bord?fra=brennevin">Historier</a></header>
 <main>
 {{template "lexicon" .Title}}
 {{range .Spirits}}<h2>{{.Name}}</h2>
@@ -642,7 +642,7 @@
 <small>{{if .Count}}{{.Count}} {{if eq .Count 1}}flaske{{else}}flasker{{end}}{{else if .Maybe}}Kan være i {{.Maybe}}{{else}}{{.Grape.Notes}}{{end}}</small></a></li>{{end}}</ul>{{end}}
 
 {{define "grapes"}}{{template "head" .}}
-<header><h1>Leksikon</h1><a class="button" href="/bord">Historier</a></header>
+<header><h1>Leksikon</h1><a class="button" href="/bord{{if .Glass}}?fra=glass{{end}}">Historier</a></header>
 <main>
 {{template "lexicon" .Title}}
 <nav class="sort" aria-label="Visning"><a href="/druer"{{if not .Glass}} aria-current="true"{{end}}>Malerier</a><a href="/druer?vis=glass"{{if .Glass}} aria-current="true"{{end}}>I glasset</a></nav>
@@ -681,10 +681,10 @@
 {{template "foot" .}}{{end}}
 
 {{define "stories"}}{{template "head" .}}
-<main class="deck" tabindex="0" role="region" aria-roledescription="karusell" aria-label="Historier om vinen">
+<main class="deck" tabindex="0" role="region" aria-roledescription="karusell" aria-label="Historier">
 {{$back := .Back}}{{$all := .Stories}}{{range $i, $s := .Stories}}<section id="k{{inc $i}}" role="group" aria-roledescription="kort" aria-label="{{inc $i}} av {{len $all}}">
 <div class="deckbar"><span>{{inc $i}} av {{len $all}}</span><a class="button" href="{{$back}}">Lukk</a></div>
-<div class="pictures">{{with .Area}}<figure><img src="{{static (print "areas/" .Slug ".jpg")}}" alt="{{.Alt}}" loading="lazy"><span class="tag">{{.Name}}</span></figure>{{end}}{{range .Pictures}}<figure{{if not .Plate}} class="dark"{{end}}>{{template "grapepic" .}}<span class="tag">{{.Name}}</span></figure>{{end}}</div>
+<div class="pictures">{{with .Area}}<figure><img src="{{static (print "areas/" .Slug ".jpg")}}" alt="{{.Alt}}"{{if $i}} loading="lazy"{{end}}><span class="tag">{{.Name}}</span></figure>{{end}}{{range .Pictures}}<figure{{if not .Plate}} class="dark"{{end}}>{{if .Plate}}<img src="{{static (print "plates/" .Slug ".jpg")}}" alt="Maleri av {{.Name}}"{{if $i}} loading="lazy"{{end}}>{{else}}<i class="glass {{.Slug}}"></i>{{end}}<span class="tag">{{.Name}}</span></figure>{{end}}</div>
 <h1>{{.Title}}</h1>
 <p>{{.Text}}</p>
 <small>Kilde: {{.Source}}{{with .Area}}<br>{{.Credit}}{{end}}</small>
